@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Sundial, Petržalka - Brutalba.</title>
+  <meta name="description" content="A monumental concrete sundial on Dolnozemská cesta in Petržalka - a hidden place of brutalist Bratislava.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Unbounded:wght@900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Leaflet (saved locally in js/vendor): library for the interactive map, OpenStreetMap data -->
+  <link rel="stylesheet" href="js/vendor/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== HEADER + NAVIGATION (same on every page) ===== -->
+<header class="top">
+  <a class="logo slab" href="index.html">Brutalba.</a>
+  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="main-nav" id="mainNav" aria-label="Main">
+    <ul>
+      <li><a href="sundial.html" aria-current="page">Sundial.</a></li>
+      <li><a href="medena.html">Medená.</a></li>
+      <li><a href="vents.html">Vents.</a></li>
+      <li><a href="#map">Map.</a></li>
+      <li><a href="index.html#archive">Archive.</a></li>
+    </ul>
+  </nav>
+  <span class="count tiny">Hidden place 01 / 03</span>
+</header>
+
+<!-- on desktop <main> is a horizontal track: every .panel is one screen (js/main.js part 5) -->
+<main class="hscroll" id="track">
+  <article>
+    <!-- ===== TITLE ===== -->
+    <section class="d-intro panel" aria-label="Title">
+    <div class="d-head">
+      <a class="tiny" href="index.html#places">← All hidden places</a>
+      <span class="tiny grey">Sculpture · Petržalka · Standing</span>
+    </div>
+    <div class="d-title">
+      <h1 class="slab">The Sundial.</h1>
+      <span class="num tiny grey">(01) - Petržalka</span>
+    </div>
+    <div class="d-actions" role="group" aria-label="Tools for your visit">
+      <button class="map-btn" data-audio>▶ Listen.</button>
+      <button class="map-btn" data-checkin="0">Collect stamp.</button>
+      <button class="map-btn" data-share>Share.</button>
+      <a class="map-btn" href="#map">Map.</a>
+      <p class="tiny grey"><span class="audio-status"></span> <span class="stamp-msg" aria-live="polite"></span></p>
+    </div>
+    <figure class="strip d-strip parallax"><img src="https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" alt="The curved concrete dial and steel gnomon of the Petržalka sundial"><figcaption class="credit">Photo: Matej Hakár, 2024 · <a href="https://umeniemesta.sk/diela/recODrbae3QmdVL6T" target="_blank" rel="noopener">umeniemesta.sk</a></figcaption></figure>
+    </section>
+
+    <!-- ===== FACTS + STORY ===== -->
+    <section class="d-body panel" aria-label="Facts and story">
+      <dl class="facts">
+        <div><dt class="tiny">Type</dt><dd>Monumental equatorial sundial - sculpture in public space</dd></div>
+        <div><dt class="tiny">Where</dt><dd>Dolnozemská cesta, by the Prístavný most bridge, Petržalka</dd></div>
+        <div><dt class="tiny">Author & year</dt><dd>Štefan Prokop with L. Beisetzer, J. Šimek, J. Jakubík · 1988 (modified 2015), as an art addition to Prístavný most</dd></div>
+        <div><dt class="tiny">Context</dt><dd>One of around 150 artworks in Petržalka, most of them made while the estate was built (until 1990)</dd></div>
+        <div><dt class="tiny">GPS</dt><dd>48.12949, 17.13086</dd></div>
+      </dl>
+      <div class="d-text spaced">
+        <p class="lead">A giant concrete sundial standing by the road next to the Prístavný bridge. Thousands of drivers pass it every day. Almost nobody stops to read the time.</p>
+        <p>Petržalka is known as Slovakia's largest panel housing estate - grey, endless, repetitive. But while the blocks were being built, artists were commissioned to add sculptures, fountains, mosaics and reliefs between them. Local guide Martin Kleibl counts around 150 artworks in Petržalka, and most of them were made during the construction of the estate.</p>
+        <p class="quote">“A clock that only works when the sun is out - next to the busiest road in the city.”</p>
+        <p>The sundial on Dolnozemská cesta is probably the most visible of them - and still one of the most overlooked. It is often called the largest sundial in Slovakia. Its curved concrete dial and the long gnomon turn the sun's movement into a shadow you can read as time.</p>
+        <p>It is a monument to something very un-socialist: slowness. A clock that only works when the sun is out, standing next to one of the busiest roads of the city.</p>
+        <p class="tiny src">Sources: TASR – Ulicami Bratislavy podcast (Petržalka, M. Kleibl); visitbratislava.com – The Petržalka Loop; umeniemesta.sk – Sundial.</p>
+      </div>
+    </section>
+
+    <!-- ===== LIVE SUNDIAL - JavaScript feature (js/main.js, part 3) ===== -->
+    <section class="dial-wrap panel" aria-labelledby="dialTitle">
+      <div class="dial" id="dial" role="img" aria-label="Sundial showing the current solar time in Bratislava">
+        <span class="shadow"></span>
+        <span class="gnomon"></span>
+      </div>
+      <div class="dial-read">
+        <h2 class="tiny grey" id="dialTitle">Live sundial · solar time in Bratislava</h2>
+        <p class="time slab" id="solarTime" aria-live="polite">--:--</p>
+        <p class="spaced" id="solarNote"></p>
+        <p class="spaced grey">Solar time is not your phone's clock: it depends on longitude (17.11° E) and on the season. The shadow moves 15° every hour.</p>
+      </div>
+    </section>
+
+    <!-- ===== VISIT ===== -->
+    <section class="visit panel" aria-labelledby="visitTitle">
+      <h2 class="slab" id="visitTitle">Go there.</h2>
+      <div class="tips">
+        <div class="tip"><h3 class="tiny">How to get there</h3><p class="spaced">From the Old Town cross the Danube over Starý most and follow the dam path east, or cycle the Petržalka Loop. The sundial stands right by Prístavný most.</p></div>
+        <div class="tip"><h3 class="tiny">Best time</h3><p class="spaced">A clear day between 10:00 and 15:00 - the shadow is sharp and you can check the dial against your phone. Late afternoon gives long dramatic shadows for photos.</p></div>
+        <div class="tip"><h3 class="tiny">Photo tip</h3><p class="spaced">Shoot low, from the side of the dial, with the bridge in the background - concrete against concrete.</p></div>
+        <div class="tip"><h3 class="tiny">Nearby</h3><p class="spaced">Sad Janka Kráľa with the Drinking Doves fountain and the Danube dam.</p></div>
+        <div class="tip"><h3 class="tiny">Map</h3><a class="map tiny" href="https://www.google.com/maps/search/?api=1&query=48.1294870,17.1308640" target="_blank" rel="noopener">Open in Google Maps</a></div>
+      </div>
+    </section>
+    <!-- ===== CAN I GO THERE? (survey: "where can I visit it, is it publicly accessible") ===== -->
+    <section class="access panel" aria-labelledby="accessTitle">
+      <h2 class="slab" id="accessTitle">Can I go there?</h2>
+      <div class="badges"><span class="badge yes">Publicly accessible</span><span class="badge yes">24/7 · free</span><span class="badge half">Needs sun to work</span></div>
+      <dl class="facts"><div><dt class="tiny">Public?</dt><dd>Yes - open public space, free</dd></div><div><dt class="tiny">When</dt><dd>Any time · the dial works on sunny days 7:00 - 17:00</dd></div><div><dt class="tiny">Where exactly</dt><dd>Sosnová 41 / Dolnozemská cesta - edge of the University of Economics campus, by Prístavný most, Petržalka side of the Danube</dd></div><div><dt class="tiny">On site</dt><dd>Gravel square, benches nearby, a spot for climbing and slackline</dd></div><div><dt class="tiny">Protection</dt><dd>Listed landmark (pamätihodnosť) of Petržalka and of Bratislava · owner: Národná diaľničná spoločnosť</dd></div></dl>
+    </section>
+
+    <!-- ===== HISTORY (survey: "history, why it was built, who designed it") ===== -->
+    <section class="history panel" aria-labelledby="histTitle">
+      <h2 class="slab" id="histTitle">History.</h2>
+      <ol class="timeline"><li><b class="slab">1977 - 1985</b><p class="spaced">The motorway and railway bridge is built. Until 1993 it is called Most hrdinov Dukly, today Prístavný most.</p></li><li><b class="slab">1988</b><p class="spaced">Sculptor Štefan Prokop - with architects Ladislav Beisetzer, Juraj Šimek and Juraj Jakubík - creates a monumental equatorial sundial as the art addition to the bridge. 11 × 13.45 m, concrete and metal.</p></li><li><b class="slab">Design idea</b><p class="spaced">The half-ring dial lies parallel to the equator, the three-rod stylus parallel to the Earth's axis. Roman numerals split the dial into twelve parts; ten round discs show the sun rising and setting; a relief of a standing figure sits in the middle.</p></li><li><b class="slab">2015</b><p class="spaced">Volunteers from OZ Na hrane clean the site. A place for climbing, slackline and sport appears - climbing holds now cover the back side.</p></li><li><b class="slab">Today</b><p class="spaced">In good condition after repairs, with some graffiti and algae. Still the largest sundial in Slovakia - and it still works.</p></li></ol>
+    </section>
+
+    <!-- ===== FROM SKETCH TO 3D (survey: "first designs, drawings, a 3D model") - js/extras.js parts C + D ===== -->
+    <section class="build panel" id="model" aria-labelledby="buildTitle">
+      <h2 class="slab" id="buildTitle">From sketch to 3D.</h2>
+      <div class="steps">
+        <figure class="step"><span class="tiny grey">(01) First sketch</span><div class="drawing" data-draw="sketch" data-model="sundial"></div><figcaption class="tiny grey">Quick hand sketch of the main shape.</figcaption></figure>
+        <figure class="step"><span class="tiny grey">(02) Drawing</span><div class="drawing" data-draw="tech" data-model="sundial"></div><figcaption class="tiny grey">Elevation with the main dimensions.</figcaption></figure>
+        <figure class="step step-3d"><span class="tiny grey">(03) 3D model · drag to rotate</span>
+          <div class="model3d" data-model3d="sundial" role="img" aria-label="Interactive 3D model"></div>
+          <div class="map-actions">
+            <button class="map-btn on" data-3d="spin">Spin.</button>
+            <button class="map-btn" data-3d="wire">Wireframe.</button>
+            <button class="map-btn" data-3d="in">+</button>
+            <button class="map-btn" data-3d="out">−</button>
+            <button class="map-btn" data-3d="reset">Reset.</button>
+          </div>
+        </figure>
+      </div>
+      <p class="tiny grey">Sketch, drawing and 3D model: my own simplified reconstruction based on photos and published dimensions - not the original architects' plans. Original documentation: <a href="https://umeniemesta.sk/diela/recODrbae3QmdVL6T" target="_blank" rel="noopener">umeniemesta.sk - Slnečné hodiny ↗</a></p>
+    </section>
+
+    <!-- ===== MINI MAP - Leaflet, js/main.js part 4 ===== -->
+    <section class="mapsec panel" id="map" aria-labelledby="miniMapTitle">
+      <div class="map-txt">
+        <h2 class="slab" id="miniMapTitle">On the map.</h2>
+        <p class="spaced">Dolnozemská cesta, by Prístavný most - on the Petržalka side of the Danube.</p>
+        <div class="map-actions">
+          <button class="map-btn" data-map="focus">This place.</button>
+          <button class="map-btn" data-map="all">All three.</button>
+          <button class="map-btn" data-map="locate">Where am I?</button>
+          <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=48.1294870,17.1308640" target="_blank" rel="noopener">Directions ↗</a>
+        </div>
+        <p class="tiny grey map-msg" aria-live="polite"></p>
+      </div>
+      <div class="map-box" id="mapBox" data-focus="0" role="region" aria-label="Interactive map"></div>
+    </section>
+  </article>
+
+  <!-- ===== PREVIOUS / NEXT PLACE ===== -->
+  <nav class="d-nav panel" aria-label="Other hidden places">
+    <a href="vents.html"><span class="tiny">← Previous</span><b>The Vents.</b></a>
+    <a href="medena.html"><span class="tiny">Next →</span><b>The Block on Medená.</b></a>
+  </nav>
+  <footer class="panel">
+  <span class="slab">Brutalba.</span>
+  <p class="spaced">Designed &amp; coded by Nina Mondočková · Multimedia Design, Business Academy Aarhus 2026. Photographs of the three places: umeniemesta.sk (Galéria mesta Bratislavy) and Wikimedia Commons - credited on each photo. Map data &copy; OpenStreetMap contributors.</p>
+</footer>
+</main>
+
+<script src="js/vendor/leaflet.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/OrbitControls.js"></script>
+<script src="js/main.js"></script>
+<script src="js/extras.js"></script>
+</body>
+</html>

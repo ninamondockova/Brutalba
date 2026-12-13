@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brutalba. - Hidden places of concrete Bratislava</title>
+  <meta name="description" content="Three hidden places of brutalist Bratislava: a monumental sundial in Petržalka, a residential block on Medená street and the concrete vents behind Prior.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Archivo (headlines) + Space Mono (text) -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Unbounded:wght@900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Leaflet: small open-source library for the interactive map (OpenStreetMap data) -->
+  <link rel="stylesheet" href="js/vendor/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+
+<!-- ===== HEADER + NAVIGATION (same on every page) ===== -->
+<header class="top">
+  <a class="logo slab" href="index.html">Brutalba.</a>
+  <!-- burger only shows on mobile; js/main.js opens/closes the menu -->
+  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="main-nav" id="mainNav" aria-label="Main">
+    <ul>
+      <li><a href="sundial.html">Sundial.</a></li>
+      <li><a href="medena.html">Medená.</a></li>
+      <li><a href="vents.html">Vents.</a></li>
+      <li><a href="#map">Map.</a></li>
+      <li><a href="#archive">Archive.</a></li>
+    </ul>
+  </nav>
+  <span class="count tiny">03 hidden places</span>
+</header>
+
+<!-- on desktop <main> is a horizontal track: every .panel is one screen (js/main.js part 5) -->
+<main class="hscroll" id="track">
+  <!-- ===== HERO - first screen (poster style) ===== -->
+  <section class="hero panel" aria-labelledby="heroTitle">
+    <!-- the name is split into 3 stacked lines so it reads big and clear next to the photo -->
+    <h1 id="heroTitle" aria-label="Brutalba."><span aria-hidden="true">BRU</span><span aria-hidden="true">TAL</span><span aria-hidden="true">BA.</span></h1>
+    <div class="intro-txt">
+      <p class="ruled">Hidden in concrete.<br>Three places, one city.<br>A different perspective.</p>
+      <a class="arrow" href="#places">explore</a>
+    </div>
+    <div class="collage">
+      <!-- photo with parallax (part 6) and clickable details (part 7) -->
+      <figure class="photo parallax">
+        <div class="ph-inner">
+          <img src="img/hidden-in-concrete.jpg" alt="Looking up at a massive concrete overhang resting on a column">
+          <button class="spot" style="--x:45%; --y:12%" data-title="Béton brut." data-text="Raw concrete left exactly as it came out of the formwork. The small round holes are tie-holes from the bolts that held the wooden boards together - brutalism gets its name from the French béton brut.">+</button>
+          <button class="spot" style="--x:58%; --y:38%" data-title="Cantilever." data-text="The heavy slab sticks out far beyond its support and is carried only on one side. A favourite brutalist trick: tons of concrete that seem to float.">+</button>
+          <button class="spot" style="--x:66%; --y:68%" data-title="Column." data-text="A massive pier that carries the load straight down. No decoration, no cladding - the structure is shown honestly, exactly as it works.">+</button>
+          <button class="spot" style="--x:86%; --y:52%" data-title="Light & shadow." data-text="The deep overhang casts a hard, black shadow. Brutalist architects designed with the sun: mass, light and shadow are the only ornament.">+</button>
+        </div>
+      </figure>
+      <div class="spot-card" id="spotCard" role="dialog" aria-live="polite" hidden>
+        <button class="spot-close" aria-label="Close detail">×</button>
+        <h3 class="slab" id="spotTitle"></h3>
+        <p class="spaced" id="spotText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THE 3 HIDDEN PLACES - each links to its own subpage ===== -->
+  <section class="places" id="places" aria-label="The three hidden places">
+    <a class="place panel" href="sundial.html">
+      <figure class="strip"><img src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" alt="The concrete sundial by Štefan Prokop on Dolnozemská cesta, Petržalka" loading="lazy"><figcaption class="credit">Photo: Matej Hakár, 2024 · umeniemesta.sk</figcaption></figure>
+      <div class="body">
+        <div class="head"><span class="tiny grey">(01)</span><h3 class="slab">The Sundial.</h3></div>
+        <p class="spaced">A giant concrete sundial by the road next to Prístavný most - often called the largest in Slovakia. It still tells the time, if the sun is out.</p>
+        <p class="meta tiny grey">Dolnozemská cesta · Petržalka</p>
+        <span class="more tiny">Open</span>
+      </div>
+    </a>
+
+    <a class="place panel" href="medena.html">
+      <figure class="strip"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Meden%C3%A1_%282%29.jpg/1280px-Meden%C3%A1_%282%29.jpg" alt="Medená street in the Old Town with its long residential block" loading="lazy"><figcaption class="credit">Photo: Wizzard, public domain · Wikimedia Commons</figcaption></figure>
+      <div class="body">
+        <div class="head"><span class="tiny grey">(02)</span><h3 class="slab">The Block on Medená.</h3></div>
+        <p class="spaced">A residential building from 1969 - 1974, squeezed into a narrow Old Town street - by an architect of the upside-down pyramid.</p>
+        <p class="meta tiny grey">Medená ulica · Old Town</p>
+        <span class="more tiny">Open</span>
+      </div>
+    </a>
+
+    <a class="place panel" href="vents.html">
+      <figure class="strip"><img src="https://umeniemesta.sk/storage/media/1787/responsive-images/6sT3pSb7EjWYwbw5yThmQrYuNMlbsYtzkgm628_ZIj4___media_library_original_2000_3125.jpeg" alt="Three tall steel vents with flared heads in the car park behind Prior" loading="lazy"><figcaption class="credit">Photo: Nikoleta Bukovská, 2025 · umeniemesta.sk</figcaption></figure>
+      <div class="body">
+        <div class="head"><span class="tiny grey">(03)</span><h3 class="slab">The Vents.</h3></div>
+        <p class="spaced">Monumental concrete air vents in the car park behind the old Prior department store. Pure function that looks like sculpture.</p>
+        <p class="meta tiny grey">Behind Prior · Kamenné námestie</p>
+        <span class="more tiny">Open</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- ===== INTERACTIVE MAP - built with Leaflet in js/main.js (part 4) ===== -->
+  <section class="mapsec panel" id="map" aria-labelledby="mapTitle">
+    <div class="map-txt">
+      <h2 class="slab" id="mapTitle">The map.</h2>
+      <p class="spaced">All three hidden places in one city. Pick a route and walk it stop by stop - every stop has a short audio story. Click the map to zoom with the scroll wheel.</p>
+      <ol class="map-list" id="mapList">
+        <li><button data-place="0"><span class="tiny grey">(01)</span><b class="slab">The Sundial.</b><span class="tiny grey">Dolnozemská cesta · Petržalka <i class="dist"></i></span></button></li>
+        <li><button data-place="1"><span class="tiny grey">(02)</span><b class="slab">The Block on Medená.</b><span class="tiny grey">Medená 21 - 29 · Old Town <i class="dist"></i></span></button></li>
+        <li><button data-place="2"><span class="tiny grey">(03)</span><b class="slab">The Vents.</b><span class="tiny grey">Kamenné námestie · Old Town <i class="dist"></i></span></button></li>
+      </ol>
+      <div class="map-actions">
+        <button class="map-btn" data-map="all">Show all.</button>
+        <button class="map-btn" data-route="0">Route: Old Town in 20 min.</button>
+        <button class="map-btn" data-route="1">Route: Concrete afternoon.</button>
+        <button class="map-btn" data-map="locate">Where am I?</button>
+        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=48.1452410,17.1151858&amp;waypoints=48.1418473,17.1124993&amp;destination=48.1294870,17.1308640" target="_blank" rel="noopener">Route in Google Maps ↗</a>
+      </div>
+      <p class="tiny grey map-msg" aria-live="polite"></p>
+      <!-- step-by-step stations, built by js/extras.js part B -->
+      <div class="route-panel" id="routePanel" aria-live="polite" hidden></div>
+      <div class="stamps" role="group" aria-label="Your collected places">
+        <p class="tiny grey">Collect all three. Stamps unlock only when you are really there.</p>
+        <ol>
+          <li data-stamp="0"><span>01</span>Sundial</li>
+          <li data-stamp="1"><span>02</span>Medená</li>
+          <li data-stamp="2"><span>03</span>Vents</li>
+        </ol>
+        <p class="tiny"><b class="stamp-count">0 / 3</b> collected</p>
+        <p class="tiny stamps-done" hidden>All three found. You know concrete Bratislava better than most locals.</p>
+      </div>
+    </div>
+    <div class="map-box" id="mapBox" role="region" aria-label="Interactive map of the three hidden places"></div>
+  </section>
+
+  <!-- ===== WIDER ARCHIVE (context) ===== -->
+  <section class="archive panel" id="archive" aria-labelledby="archiveTitle">
+    <h2 class="slab" id="archiveTitle">The archive. <span class="grey" id="cnt">09</span></h2>
+    <p class="spaced">The bigger concrete picture - smaller works of socialist-era public art around the three hidden places. Click a row to read more.</p>
+    <div class="tools">
+      <label class="visually-hidden" for="q">Search the archive</label>
+      <input id="q" type="search" placeholder="Search a building, architect or year">
+      <div class="filters" role="group" aria-label="Filter archive">
+        <button data-f="all" class="on">All.</button>
+        <button data-f="art">Public art.</button>
+      </div>
+    </div>
+    <!-- rows are built from the data array in js/main.js -->
+    <div class="rows" id="rows"></div>
+    <p class="spaced" id="nores">Nothing found. Try another word.</p>
+  </section>
+  <footer class="panel">
+  <span class="slab">Brutalba.</span>
+  <p class="spaced">Designed &amp; coded by Nina Mondočková · Multimedia Design, Business Academy Aarhus 2026. Photographs of the three places: umeniemesta.sk (Galéria mesta Bratislavy) and Wikimedia Commons - credited on each photo. Map data &copy; OpenStreetMap contributors.</p>
+</footer>
+</main>
+
+
+<script src="js/vendor/leaflet.js"></script>
+<script src="js/main.js"></script>
+<script src="js/extras.js"></script>
+</body>
+</html>

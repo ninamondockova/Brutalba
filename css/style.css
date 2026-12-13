@@ -1,0 +1,607 @@
+/* =========================================================
+   BRUTALBA. - Hidden places of concrete Bratislava
+   Shared stylesheet: frontpage + 3 place subpages.
+   Clean white layout, heavy wide grotesk headlines (Archivo)
+   + monospace text (Space Mono), photocopied black & white photo strips.
+   The frontpage starts with a poster-style hero (section 12).
+   Mobile-first: the 12-column grid starts at 821px.
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --ink: #0b0b0b;     /* text + lines */
+  --grey: #8c8c8c;    /* secondary text */
+  --line: #e6e6e6;    /* thin dividers */
+  --bg: #ffffff;
+  --track: .19em;     /* letter-spacing of body text */
+  --side: 6vw;        /* page margin left/right */
+  --display: "Archivo", "Arial Black", sans-serif;  /* headlines: heavy, wide grotesk */
+  --body: "Space Mono", ui-monospace, monospace;     /* text, labels, nav */
+  --serif: var(--display);
+  --mono: var(--body);
+}
+
+/* ---------- 2. Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* text styles */
+.slab   { font-family: var(--display); font-weight: 800; font-stretch: 125%; letter-spacing: -.03em; }
+.spaced { font-size: 12px; line-height: 1.7; letter-spacing: .01em; font-weight: 400; }
+.tiny   { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.grey   { color: var(--grey); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 3. Header + responsive navigation ---------- */
+.top {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, .94); backdrop-filter: blur(6px);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  padding: 18px var(--side) 12px;
+}
+.logo { font-size: 44px; line-height: 1; }
+.burger { display: flex; flex-direction: column; gap: 5px; padding: 10px 2px; }
+.burger span { width: 26px; height: 2px; background: var(--ink); transition: transform .25s, opacity .2s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.main-nav { width: 100%; max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+.main-nav.open { max-height: 320px; }
+.main-nav ul { list-style: none; display: flex; flex-direction: column; gap: 10px; padding: 18px 0 8px; }
+.main-nav a { font-family: var(--display); font-weight: 800; font-stretch: 125%; font-size: 20px; letter-spacing: -.02em; transition: opacity .2s; }
+.main-nav a:hover { opacity: .45; }
+.main-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.top .count { display: none; }
+
+/* ---------- 4. Photocopied photo strip ---------- */
+.strip { position: relative; aspect-ratio: 4 / 1; overflow: hidden; background: #111; margin: 0; }
+.strip img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(1) contrast(1.75) brightness(.95);
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .4s;
+}
+.strip::before { /* photocopy grit */
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: url(../img/grunge-inv.jpg) center / cover; mix-blend-mode: multiply; opacity: .45;
+}
+.strip::after { /* torn tile seams */
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(25.6% - 1px), rgba(255,255,255,.85) 25.6%, transparent calc(25.6% + 1px)),
+    linear-gradient(90deg, transparent calc(52% - 1px), rgba(255,255,255,.7) 52%, transparent calc(52% + 1px)),
+    linear-gradient(90deg, transparent calc(77.5% - 1px), rgba(255,255,255,.8) 77.5%, transparent calc(77.5% + 1px)),
+    linear-gradient(0deg, transparent calc(62% - 1px), rgba(255,255,255,.55) 62%, transparent calc(62% + 1px));
+}
+/* placeholder until my own photo is added */
+.strip.ph { background: #fff; border: 1px solid var(--line); }
+.strip.ph::before { opacity: .22; }
+.strip.ph figcaption {
+  position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 10px; color: var(--grey);
+}
+
+/* ---------- 5. Intro (frontpage) ---------- */
+.intro { padding: 10vh var(--side) 6vh; display: grid; gap: 28px; align-items: center; }
+.intro h1 { font-size: clamp(34px, 9vw, 64px); line-height: 1; margin-bottom: 18px; }
+
+/* ---------- 6. The 3 hidden places (zig-zag rows) ---------- */
+.places { padding: 0 var(--side) 6vh; }
+.place { display: grid; gap: 22px; align-items: center; padding: 7vh 0; }
+.place .head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+.place h3 { font-size: clamp(22px, 2.2vw, 32px); transition: letter-spacing .3s; }
+.place:hover h3 { letter-spacing: .02em; }
+.place:hover .strip img { transform: scale(1.05); }
+.place .meta { margin-top: 14px; }
+.place .more { display: inline-block; margin-top: 16px; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+
+/* ---------- 7. Wider archive ---------- */
+.archive { padding: 10vh var(--side); border-top: 1px solid var(--line); }
+.archive h2 { font-size: clamp(30px, 4vw, 56px); line-height: 1; }
+.archive > p { margin: 14px 0 28px; max-width: 520px; }
+.tools { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; margin-bottom: 26px; }
+.tools input {
+  flex: 1 1 280px; border: 0; border-bottom: 1.5px solid var(--ink); padding: 8px 0; outline: none;
+  font: 400 14px var(--body); letter-spacing: 0; background: transparent;
+}
+.tools input::placeholder { color: #b5b5b5; }
+.filters { display: flex; gap: 18px; flex-wrap: wrap; }
+.filters button { font-family: var(--display); font-weight: 800; font-stretch: 125%; font-size: 13px; color: #b5b5b5; transition: color .15s; }
+.filters button.on, .filters button:hover { color: var(--ink); }
+.rows { border-top: 1px solid var(--ink); }
+.row { border-bottom: 1px solid var(--line); }
+.row > button {
+  width: 100%; display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: baseline;
+  text-align: left; padding: 16px 0;
+}
+.row .rname { font-family: var(--display); font-weight: 800; font-stretch: 125%; letter-spacing: -.02em; font-size: 18px; transition: letter-spacing .3s; }
+.row > button:hover .rname, .row.open .rname { letter-spacing: .02em; }
+.row.gone .rname { text-decoration: line-through; text-decoration-thickness: 2px; }
+.row .rarch { display: none; }
+.row .text { max-height: 0; overflow: hidden; transition: max-height .35s ease; } /* accordion */
+.row.open .text { max-height: 300px; }
+.row .text p { padding: 0 0 20px 48px; max-width: 760px; }
+.row.hide { display: none; }
+.src-link { border-bottom: 1px solid currentColor; margin-left: 6px; white-space: nowrap; }
+.src-link:hover { opacity: .5; }
+#nores { display: none; padding: 6vh 0; }
+#nores.show { display: block; }
+
+/* ---------- 8. Footer ---------- */
+footer { display: grid; gap: 20px; padding: 12vh var(--side) 6vh; border-top: 1px solid var(--line); align-items: end; }
+footer .slab { font-size: clamp(46px, 6.6vw, 96px); line-height: 1; }
+footer .spaced { color: var(--grey); font-size: 11px; }
+
+/* =========================================================
+   9. PLACE SUBPAGE
+   ========================================================= */
+.d-head { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: baseline; padding: 4vh var(--side) 0; }
+.d-head a { border-bottom: 1px solid currentColor; }
+.d-title { padding: 6vh var(--side) 5vh; display: grid; gap: 10px; align-items: end; }
+.d-title h1 { font-size: clamp(44px, 9vw, 120px); line-height: .95; }
+.d-strip { margin: 0 var(--side); aspect-ratio: 2.4 / 1; }
+.d-body { display: grid; gap: 40px; padding: 10vh var(--side); }
+.lead { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.4; margin-bottom: 30px; }
+.facts div { padding: 12px 0; border-top: 1px solid var(--ink); }
+.facts div:last-child { border-bottom: 1px solid var(--ink); }
+.facts dt { color: var(--grey); margin-bottom: 4px; }
+.facts dd { font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: 15px; line-height: 1.35; }
+.d-text p { margin-bottom: 1.6em; }
+.d-text .quote { font-family: var(--display); font-weight: 800; font-stretch: 125%; font-style: normal; text-transform: uppercase; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.25; letter-spacing: 0; margin: 5vh 0; }
+.d-text .src { color: var(--grey); }
+
+/* visit tips */
+.visit { padding: 10vh var(--side); border-top: 1px solid var(--line); display: grid; gap: 30px; }
+.visit h2 { font-size: clamp(30px, 4vw, 56px); line-height: 1; }
+.tips { display: grid; gap: 0 2vw; }
+.tip { padding: 14px 0 22px; border-top: 1px solid var(--ink); }
+.tip h3 { margin-bottom: 8px; color: var(--grey); }
+.map { display: inline-block; margin-top: 8px; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+
+/* previous / next place */
+.d-nav { display: flex; justify-content: space-between; gap: 20px; padding: 6vh var(--side) 8vh; border-top: 1px solid var(--line); }
+.d-nav a { display: flex; flex-direction: column; gap: 6px; }
+.d-nav a:last-child { text-align: right; align-items: flex-end; }
+.d-nav b { font-family: var(--display); font-weight: 800; font-stretch: 125%; letter-spacing: -.02em; font-size: clamp(18px, 2vw, 30px); }
+.d-nav a:hover b { text-decoration: underline; text-underline-offset: 6px; }
+
+/* ---------- 10. Live sundial (sundial.html) ---------- */
+.dial-wrap { display: grid; gap: 34px; align-items: center; padding: 10vh var(--side); border-top: 1px solid var(--line); }
+.dial { position: relative; width: min(78vw, 380px); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--ink); justify-self: center; }
+.dial .tick { position: absolute; left: 50%; top: 50%; width: 1px; height: 50%; background: var(--line); transform-origin: top center; }
+.dial .tick b { position: absolute; bottom: 8px; left: -10px; width: 20px; text-align: center; font: 600 10px var(--body); letter-spacing: .1em; }
+.dial .gnomon { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--ink); z-index: 2; }
+.dial .shadow { /* rotated by JavaScript */
+  position: absolute; left: 50%; top: 50%; width: 4px; height: 44%; margin-left: -2px;
+  background: linear-gradient(var(--ink), rgba(11, 11, 11, .1)); transform-origin: top center; transition: transform 1s ease;
+}
+.dial-read .time { font-size: clamp(56px, 9vw, 120px); line-height: 1; margin: 10px 0 18px; }
+.dial-read p { max-width: 440px; margin-bottom: 1em; }
+
+/* =========================================================
+   11. DESKTOP (from 821px) - 12-column layouts
+   ========================================================= */
+@media (min-width: 821px) {
+  .top { display: grid; grid-template-columns: repeat(12, 1fr); align-items: baseline; padding: 26px var(--side) 18px; }
+  .burger { display: none; }
+  .main-nav { grid-column: 1 / 5; grid-row: 1; width: auto; max-height: none; overflow: visible; }
+  .main-nav ul { flex-direction: row; gap: 2.4vw; padding: 0; }
+  .main-nav a { font-size: clamp(16px, 1.5vw, 22px); }
+  .logo { grid-column: 5 / 10; grid-row: 1; font-size: clamp(46px, 6.6vw, 96px); margin-left: 3vw; }
+  .top .count { display: block; grid-column: 10 / 13; justify-self: end; color: var(--grey); }
+
+  .intro { grid-template-columns: repeat(12, 1fr); gap: 0 2vw; padding: 16vh var(--side) 10vh; }
+  .intro .strip { grid-column: 1 / 7; }
+  .intro .txt { grid-column: 8 / 12; }
+
+  .place { grid-template-columns: repeat(12, 1fr); gap: 0 2vw; padding: 12vh 0; }
+  .place .strip { grid-column: 1 / 5; grid-row: 1; }
+  .place .body { grid-column: 5 / 10; grid-row: 1; }
+  .place:nth-child(even) .strip { grid-column: 9 / 13; }
+  .place:nth-child(even) .body { grid-column: 4 / 9; text-align: right; }
+  .place:nth-child(even) .head { justify-content: flex-end; }
+
+  .row > button { grid-template-columns: 60px 4fr 2fr 4fr; }
+  .row .rarch { display: block; }
+  .row .rname { font-size: clamp(18px, 1.6vw, 24px); }
+  .row .text p { padding-left: 76px; }
+
+  footer { grid-template-columns: repeat(12, 1fr); gap: 0 2vw; }
+  footer .slab { grid-column: 1 / 6; }
+  footer .spaced { grid-column: 7 / 13; }
+
+  .d-title { grid-template-columns: repeat(12, 1fr); gap: 0 2vw; padding: 10vh var(--side) 6vh; }
+  .d-title h1 { grid-column: 1 / 10; }
+  .d-title .num { grid-column: 10 / 13; justify-self: end; }
+  .d-body { grid-template-columns: repeat(12, 1fr); gap: 0 2vw; }
+  .d-body .facts { grid-column: 1 / 5; }
+  .d-body .d-text { grid-column: 6 / 12; }
+
+  .visit { grid-template-columns: repeat(12, 1fr); gap: 0 2vw; }
+  .visit h2 { grid-column: 1 / 5; }
+  .visit .tips { grid-column: 6 / 13; grid-template-columns: 1fr 1fr; }
+
+  .dial-wrap { grid-template-columns: repeat(12, 1fr); gap: 0 2vw; }
+  .dial-wrap .dial { grid-column: 1 / 6; }
+  .dial-wrap .dial-read { grid-column: 7 / 12; }
+
+  .spaced { font-size: 13px; letter-spacing: .01em; }
+}
+
+/* =========================================================
+   12. HERO - first screen of the frontpage (poster style)
+   Big serif "Brutalba." + photo with a diagonal cut.
+   ========================================================= */
+.hero { position: relative; display: grid; gap: 28px; padding: 30px var(--side) 50px; overflow: hidden; }
+.hero h1 { font-family: var(--display); font-weight: 900; font-stretch: 125%; letter-spacing: -.05em; line-height: .9; font-size: 17vw; position: relative; z-index: 3; }
+.hero .ruled { font-family: var(--mono); font-size: 14px; line-height: 1.6; border-left: 1px solid var(--ink); padding-left: 20px; }
+.hero .arrow { display: inline-flex; gap: 10px; align-items: center; margin-top: 30px; border-bottom: 1px solid var(--ink); padding-bottom: 2px; font: 400 13px var(--mono); }
+.hero .arrow::after { content: "→"; transition: transform .25s; }
+.hero .arrow:hover::after { transform: translateX(5px); }
+.hero .collage { position: relative; display: block; height: 110vw; }
+.hero .photo { position: absolute; inset: 0; margin: 0; overflow: hidden; background: #9c9a95;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 24% 100%, 24% 46%); } /* the diagonal cut */
+.hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.15) brightness(.95); }
+
+/* on the frontpage the small header logo only appears after scrolling past the big title */
+.home .top .logo { opacity: 0; pointer-events: none; transition: opacity .3s; }
+.home .top.scrolled .logo { opacity: 1; pointer-events: auto; }
+@media (min-width: 821px) {
+  .hero { grid-template-columns: repeat(12, 1fr); min-height: calc(100vh - 110px); padding: 0 0 50px var(--side); align-items: end; gap: 0 2vw; }
+  .hero .collage { grid-column: 6 / 13; grid-row: 1 / 3; height: 100%; min-height: calc(100vh - 110px); align-self: stretch; }
+  .hero h1 { grid-column: 1 / 11; grid-row: 1; font-size: clamp(90px, 10.5vw, 190px); align-self: center; margin-top: 12vh; }
+  .hero .intro-txt { grid-column: 1 / 5; grid-row: 2; }
+  .hero .arrow { margin-top: 70px; }
+}
+
+/* ---------- Hero title split into stacked letters: Bru / tal / ba. ---------- */
+.hero h1 span { display: block; }
+.hero h1 { font-size: 30vw; line-height: .82; letter-spacing: -.04em; }
+@media (min-width: 821px) {
+  .hero h1 { grid-column: 1 / 6; font-size: clamp(120px, 14vw, 250px); line-height: .8; margin-top: 6vh; align-self: start; }
+  .hero h1 span:nth-child(2) { padding-left: .35em; }   /* small steps, like stacked concrete blocks */
+  .hero h1 span:nth-child(3) { padding-left: .7em; }
+  .hero .intro-txt { grid-column: 1 / 5; }
+}
+
+/* ---------- Interactive map (Leaflet) ---------- */
+.mapsec { display: grid; gap: 30px; padding: 10vh var(--side); border-top: 1px solid var(--line); }
+.mapsec h2 { font-size: clamp(30px, 4vw, 56px); line-height: 1; }
+.map-txt > p { margin: 14px 0 26px; max-width: 420px; }
+.map-list { list-style: none; border-top: 1px solid var(--ink); }
+.map-list li { border-bottom: 1px solid var(--line); }
+.map-list button { width: 100%; display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; text-align: left; padding: 16px 0; }
+.map-list b { font-size: 20px; transition: padding .25s; }
+.map-list .tiny:last-child { grid-column: 2; }
+.map-list button:hover b, .map-list button.on b { padding-left: 8px; }
+.map-box { height: 70vh; min-height: 380px; border: 1px solid var(--ink); background: #eee; }
+.map-box .leaflet-tile-pane { filter: grayscale(1) contrast(1.05); }          /* black & white map */
+.pin { display: flex; align-items: center; justify-content: center; background: var(--ink); color: #fff; font: 700 11px var(--body); border: 2px solid #fff; }
+.leaflet-popup-content-wrapper { border-radius: 0; box-shadow: none; border: 1px solid var(--ink); }
+.leaflet-popup-tip { box-shadow: none; border: 1px solid var(--ink); }
+.leaflet-popup-content { margin: 14px 16px; display: flex; flex-direction: column; gap: 6px; font: 400 12px var(--body); }
+.leaflet-popup-content b { font: 800 16px var(--display); font-stretch: 125%; letter-spacing: -.02em; }
+.leaflet-popup-content a { color: var(--ink); border-bottom: 1px solid var(--ink); align-self: flex-start; }
+.leaflet-container { font-family: var(--body); }
+@media (min-width: 821px) {
+  .mapsec { grid-template-columns: repeat(12, 1fr); gap: 0 2vw; align-items: start; }
+  .map-txt { grid-column: 1 / 5; }
+  .map-box { grid-column: 6 / 13; }
+}
+
+/* =========================================================
+   13. HORIZONTAL SCROLL (desktop with mouse/trackpad only)
+   <main class="hscroll"> becomes a horizontal track of full
+   screens (.panel). js/main.js part 5 turns the mouse wheel
+   into sideways movement. Phones keep normal vertical scroll.
+   ========================================================= */
+@media (min-width: 821px) and (hover: hover) {
+  html, body { height: 100%; overflow: hidden; }
+  body { display: flex; flex-direction: column; }
+  .top { position: relative; flex: 0 0 auto; }
+  .hscroll { flex: 1 1 auto; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .hscroll::-webkit-scrollbar { display: none; }
+  .hscroll article, .hscroll .places { display: contents; }       /* their children become panels */
+  .panel { flex: 0 0 100vw; height: 100%; overflow-y: auto; overflow-x: hidden; border-top: 0 !important; border-left: 1px solid var(--line); scrollbar-width: thin; }
+  .panel:first-child { border-left: 0; }
+
+  /* panel-specific sizes */
+  .hero.panel { min-height: 0; padding-bottom: 6vh; }
+  .hero.panel .collage { min-height: 0; height: 100%; }
+  .place.panel { padding: 0 var(--side); align-content: center; }
+  .mapsec.panel { align-content: center; padding: 6vh var(--side); }
+  .mapsec.panel .map-box { height: 72vh; }
+  .archive.panel { padding: 8vh var(--side); }
+  footer.panel { flex-basis: 70vw; align-content: center; }
+  .d-intro.panel { display: flex; flex-direction: column; justify-content: center; padding-bottom: 6vh; }
+  .d-intro.panel .d-title { padding-top: 4vh; padding-bottom: 4vh; }
+  .d-intro.panel .d-strip { aspect-ratio: auto; flex: 1 1 auto; min-height: 200px; max-height: 46vh; }
+  .d-body.panel, .visit.panel, .dial-wrap.panel { align-content: center; }
+  .d-nav.panel { flex-basis: 60vw; align-items: center; }
+}
+
+/* thin progress line at the bottom (made by JS on desktop) */
+.hprogress { position: fixed; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); z-index: 60; pointer-events: none; }
+
+/* =========================================================
+   14. PARALLAX - photos move slower than the page
+   (--sx / --sy are set by js/main.js part 6)
+   ========================================================= */
+.photo.parallax { container-type: size; }
+.photo.parallax .ph-inner {
+  position: absolute; left: 50%; top: 50%;
+  width: max(100cqw, 100cqh * 1095 / 1302); aspect-ratio: 1095 / 1302;   /* "cover", but keeps the hotspot positions exact */
+  transform: translate(-50%, -45%) translate(var(--sx, 0px), var(--sy, 0px)) scale(1.08);
+  will-change: transform;
+}
+.photo.parallax .ph-inner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.strip.parallax::before, .place .strip::before { transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(1.25); }
+.place .strip img { transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(1.15); }
+
+/* =========================================================
+   15. CLICKABLE ARCHITECTURAL DETAILS on the hero photo
+   ========================================================= */
+.spot {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  width: 30px; height: 30px; border-radius: 50%;
+  background: #fff; color: var(--ink); border: 1px solid var(--ink);
+  font: 700 16px/1 var(--body); display: flex; align-items: center; justify-content: center; z-index: 2;
+  transition: transform .25s, background .2s, color .2s;
+}
+.spot::after { /* soft pulse so people notice the details */
+  content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid #fff; animation: pulse 2.2s infinite;
+}
+@keyframes pulse { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+.spot:hover, .spot.on { background: var(--ink); color: #fff; transform: translate(-50%, -50%) rotate(45deg); }
+.spot-card {
+  position: absolute; z-index: 5; left: 0; bottom: 4%; width: min(320px, 86%);
+  background: #fff; border: 1px solid var(--ink); padding: 18px 20px 20px;
+}
+.spot-card[hidden] { display: none; }
+.spot-card h3 { font-size: 22px; margin-bottom: 8px; }
+.spot-close { position: absolute; right: 10px; top: 6px; font-size: 22px; line-height: 1; }
+
+/* =========================================================
+   16. CUSTOM CURSOR - a small ball (js/main.js part 8)
+   Only for a real mouse; touch screens keep their normal behaviour.
+   ========================================================= */
+@media (hover: hover) and (pointer: fine) {
+  html, body, a, button, input, label, .leaflet-container, .leaflet-interactive, .leaflet-grab { cursor: none !important; }
+}
+.cursor {
+  position: fixed; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; mix-blend-mode: difference;      /* black on white, white on dark photos */
+  pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+  transition: width .2s, height .2s, opacity .2s;
+}
+.cursor.big { width: 46px; height: 46px; }
+.cursor.hide { opacity: 0; }
+
+/* header with 5 links: smaller logo so nothing overlaps */
+@media (min-width: 821px) {
+  .main-nav { grid-column: 1 / 6; }
+  .logo { grid-column: 6 / 10; font-size: clamp(36px, 4.2vw, 64px); margin-left: 0; justify-self: center; }
+}
+/* horizontal mode: each place is a narrower screen with a big photo */
+@media (min-width: 821px) and (hover: hover) {
+  .place.panel { flex-basis: 78vw; grid-template-columns: repeat(12, 1fr); }
+  .place.panel .strip { grid-column: 1 / 8; aspect-ratio: 4 / 3; }
+  .place.panel .body { grid-column: 8 / 13; text-align: left; }
+  .place.panel:nth-child(even) .strip { grid-column: 6 / 13; }
+  .place.panel:nth-child(even) .body { grid-column: 1 / 6; text-align: right; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; animation: none !important; }
+}
+
+/* ---------- Hero title in Unbounded Black: BRU / TAL / BA., flush left ---------- */
+.hero h1 { font-family: "Unbounded", var(--display); font-weight: 900; font-stretch: normal; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.12; font-size: 21vw; }
+.hero h1 span:nth-child(2), .hero h1 span:nth-child(3) { padding-left: 0; }
+@media (min-width: 821px) {
+  .hero h1 { font-size: clamp(90px, 11.5vw, 200px); line-height: 1.12; }
+}
+
+/* subpage photo moves with the parallax too */
+.d-strip.parallax img { transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(1.15); }
+
+/* ---------- Header: logo sits right after the menu, nothing can overlap ---------- */
+@media (min-width: 821px) {
+  .top { display: flex; align-items: baseline; gap: 3.5vw; flex-wrap: nowrap; }
+  .top .main-nav { flex: 0 0 auto; order: 1; }
+  .top .logo { order: 2; flex: 0 0 auto; margin: 0; justify-self: auto; font-size: clamp(32px, 3.6vw, 56px); white-space: nowrap; }
+  .top .count { order: 3; margin-left: auto; white-space: nowrap; }
+}
+
+/* ---------- Every "Brutalba." (header logo, footer) in Unbounded Black ---------- */
+.logo, footer .slab { font-family: "Unbounded", var(--display); font-weight: 900; font-stretch: normal; letter-spacing: -.02em; }
+@media (min-width: 821px) {
+  .top .logo { font-size: clamp(26px, 2.9vw, 46px); }
+}
+
+/* ---------- Placeholder map (drawn) - shown under the real map and when it can't load ---------- */
+.map-box { position: relative; background: #ececec url(../img/map-placeholder.svg) center / cover no-repeat; overflow: hidden; }
+.fake-pin { position: absolute; width: 34px; height: 34px; transform: translate(-50%, -50%); transition: transform .25s; z-index: 2; }
+.fake-pin:hover, .fake-pin.on { transform: translate(-50%, -50%) scale(1.35); }
+
+/* =========================================================
+   17. RESPONSIVE TUNING - phones, short laptops, big monitors
+   ========================================================= */
+
+/* phones + tablets: photos taller so buildings are actually visible */
+@media (max-width: 820px) {
+  .place .strip { aspect-ratio: 3 / 2; }
+  .d-strip { aspect-ratio: 4 / 3; margin: 0 var(--side); }
+  .spot { width: 34px; height: 34px; }                 /* bigger touch target */
+  .spot-card { left: 4%; right: 4%; bottom: 4%; max-width: none; }
+  .map-box { height: 60vh; min-height: 320px; }
+  .hero h1 { font-size: min(21vw, 120px); }
+}
+@media (min-width: 560px) and (max-width: 820px) {
+  .d-strip { aspect-ratio: 16 / 9; }
+}
+
+/* desktop with a short screen (e.g. 1280x720, 1366x768): title shrinks with the height too */
+@media (min-width: 821px) and (hover: hover) {
+  .hero h1 { font-size: clamp(70px, min(11.5vw, 19vh), 200px); margin-top: 3vh; }
+  .hero .arrow { margin-top: 3vh; }
+  .d-title h1 { font-size: clamp(44px, min(9vw, 14vh), 160px); }
+}
+
+/* big monitors (1800px+): small text grows so it is still readable */
+@media (min-width: 1800px) {
+  .spaced { font-size: 15px; }
+  .tiny { font-size: 12px; }
+  .hero .ruled { font-size: 17px; }
+  .hero .arrow { font-size: 16px; }
+  .main-nav a { font-size: 26px; }
+  .lead { font-size: 23px; }
+  .facts dd { font-size: 19px; }
+  .row .rname { font-size: 23px; }
+  .filters button { font-size: 16px; }
+  .map-list b { font-size: 26px; }
+  #q { font-size: 17px; }
+  footer .spaced { font-size: 14px; }
+}
+@media (min-width: 2300px) {
+  .spaced { font-size: 18px; }
+  .tiny { font-size: 14px; }
+  .hero .ruled { font-size: 21px; }
+  .hero .arrow { font-size: 19px; }
+  .main-nav a { font-size: 32px; }
+  .lead { font-size: 28px; }
+  .facts dd { font-size: 23px; }
+  .row .rname { font-size: 28px; }
+  .filters button { font-size: 19px; }
+  .map-list b { font-size: 32px; }
+  #q { font-size: 20px; }
+  footer .spaced { font-size: 17px; }
+  .top .logo { font-size: 58px; }
+}
+@media (min-width: 821px) and (hover: hover) {
+  .hero h1 { font-size: clamp(70px, min(11.5vw, 19vh), 340px); }
+  .d-title h1 { font-size: clamp(44px, min(9vw, 14vh), 240px); }
+}
+@media (min-width: 2300px) {
+  .spot { width: 44px; height: 44px; }
+  .hero .ruled { font-size: 24px; }
+  .spaced { font-size: 20px; }
+}
+
+/* =========================================================
+   18. PHOTO CREDITS, MAP, SURVEY FEATURES
+   (audio guide, stamps, share, route - from the user survey)
+   ========================================================= */
+.strip .credit {
+  position: absolute; right: 0; bottom: 0; z-index: 5;
+  background: var(--ink); color: #fff; font: 400 10px/1.3 var(--body);
+  padding: 4px 8px; max-width: 90%;
+}
+.strip .credit a { color: #fff; border-bottom: 1px solid rgba(255,255,255,.5); }
+
+.map-actions, .d-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; align-items: center; }
+.d-actions { margin: 0 var(--side) 3vh; }
+.d-actions p { flex-basis: 100%; min-height: 1.3em; }
+.map-btn { border: 1.5px solid var(--ink); padding: 8px 12px; font: 700 12px var(--body); background: #fff; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+.map-btn:hover, .map-btn:focus-visible, .map-btn.on { background: var(--ink); color: #fff; }
+.map-btn:disabled { opacity: .4; cursor: default; }
+.map-msg { margin-top: 12px; min-height: 1.3em; }
+.mapsec .map-txt h2 + p { margin: 14px 0 0; max-width: 420px; }
+.map-list .dist { font-style: normal; }
+.map-box.is-active { outline: 3px solid var(--ink); outline-offset: -3px; }
+.pin { cursor: pointer; transition: transform .2s; }
+.pin:hover { transform: scale(1.15); }
+.pin-dim { opacity: .55; }
+.pin-here { font-size: 13px; box-shadow: 0 0 0 4px rgba(0,0,0,.18); }
+.pin-got::after { content: "✓"; position: absolute; top: -9px; right: -9px; width: 16px; height: 16px; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 50%; font: 700 10px/13px var(--body); text-align: center; }
+.leaflet-popup-content img { width: 100%; height: 110px; object-fit: cover; filter: grayscale(1) contrast(1.4); margin-bottom: 4px; display: block; }
+.leaflet-popup-content .gps { color: var(--grey); font-size: 11px; }
+
+/* stamps */
+.stamps { margin-top: 26px; border-top: 1px solid var(--ink); padding-top: 14px; }
+.stamps ol { list-style: none; display: flex; gap: 10px; margin: 12px 0; }
+.stamps li { width: 72px; height: 72px; border: 1.5px dashed var(--grey); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 10px var(--body); color: var(--grey); text-transform: uppercase; transform: rotate(-8deg); transition: all .3s; }
+.stamps li span { font: 800 18px var(--display); }
+.stamps li.got { border-style: solid; border-color: var(--ink); color: #fff; background: var(--ink); transform: rotate(6deg) scale(1.05); }
+
+/* =========================================================
+   19. ROUTES, ACCESS, HISTORY, SKETCH → 3D, MASCOT
+   ========================================================= */
+/* route stations panel (frontpage map) */
+.route-panel { margin-top: 20px; border: 1.5px solid var(--ink); padding: 16px; background: #fff; }
+.route-panel .legs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 14px; }
+.route-panel .legs li { font: 700 12px var(--body); color: var(--grey); display: flex; gap: 6px; align-items: center; }
+.route-panel .legs li span { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid currentColor; font-size: 10px; }
+.route-panel .legs li.on { color: var(--ink); }
+.route-panel .legs li.on span { background: var(--ink); color: #fff; border-color: var(--ink); }
+.route-panel .legs li.done { text-decoration: line-through; }
+.route-panel .map-actions { margin-top: 12px; }
+.pop-listen { margin-top: 6px; align-self: flex-start; padding: 5px 9px; }
+
+/* can I go there? */
+.access, .history, .build { padding: 10vh var(--side); border-top: 1px solid var(--line); display: grid; gap: 26px; align-content: center; }
+.access h2, .history h2, .build h2 { font-size: clamp(30px, 4vw, 56px); line-height: 1; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { font: 700 12px var(--body); padding: 7px 11px; border: 1.5px solid var(--ink); }
+.badge::before { margin-right: 6px; }
+.badge.yes { background: var(--ink); color: #fff; }
+.badge.yes::before { content: "✓"; }
+.badge.no::before { content: "✕"; }
+.badge.half { border-style: dashed; }
+.badge.half::before { content: "!"; }
+
+/* history timeline */
+.timeline { list-style: none; border-left: 1.5px solid var(--ink); padding-left: 22px; display: grid; gap: 22px; max-width: 760px; }
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; background: var(--ink); }
+.timeline b { display: block; font-size: 20px; margin-bottom: 4px; }
+
+/* sketch → drawing → 3D */
+.steps { display: grid; gap: 22px; }
+.step { margin: 0; display: grid; gap: 8px; align-content: start; }
+.drawing { border: 1px solid var(--ink); background: #fff; aspect-ratio: 400 / 260; }
+.drawing svg { width: 100%; height: 100%; display: block; }
+.drawing .gr { stroke: #111; stroke-width: 2; }
+.drawing .fill { fill: #fff; stroke: #111; stroke-width: 2; }
+.drawing .dark { fill: #333; stroke: #111; stroke-width: 1.5; }
+.drawing .trav { fill: #e8e2d3; stroke: #111; stroke-width: 1.5; }
+.drawing .band { fill: #fff; stroke: #111; stroke-width: 1.2; }
+.drawing .win { stroke: #111; stroke-width: 3; }
+.drawing .fin { stroke: #111; stroke-width: 1; }
+.drawing .rod, .drawing .line { stroke: #111; stroke-width: 2.5; fill: none; }
+.drawing .grille { stroke: #111; stroke-width: 2; stroke-dasharray: 2 3; }
+.drawing .dot { fill: #fff; stroke: #111; stroke-width: 1.5; }
+.drawing .sketch .fill, .drawing .sketch .band, .drawing .sketch .trav { fill: none; }
+.drawing .sketch .dark { fill: none; stroke-dasharray: 4 3; }
+.drawing .sketch { background: #fbfaf6; }
+.drawing .tech .dim { stroke: #111; stroke-width: 1; marker-start: none; }
+.drawing .tech text { font: 700 10px var(--body); text-anchor: middle; fill: #111; }
+.drawing .tech text.note { font-weight: 400; fill: #666; text-anchor: middle; }
+.model3d { aspect-ratio: 4 / 3; border: 1px solid var(--ink); background: #f2f2f2; cursor: grab; touch-action: pan-y; }
+.model3d:active { cursor: grabbing; }
+.model3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.step-3d .map-actions { margin-top: 0; }
+@media (min-width: 821px) {
+  .steps { grid-template-columns: 1fr 1fr 1.6fr; align-items: start; }
+  .access .facts, .timeline { max-width: 900px; }
+}
+@media (min-width: 821px) and (hover: hover) {
+  .build.panel { flex-basis: 100vw; }
+  .model3d { aspect-ratio: auto; height: 46vh; }
+}
+
+/* mascot Betónik */
+.mascot { position: fixed; left: 16px; bottom: 16px; z-index: 80; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; }
+.mascot-btn { width: 58px; height: 64px; pointer-events: auto; background: none; border: 0; padding: 0; cursor: pointer; order: 1; transition: transform .25s; }
+.mascot-btn:hover { transform: translateY(-4px) rotate(-6deg); }
+.mascot-btn svg { width: 100%; height: 100%; overflow: visible; }
+.mascot-btn .eye { animation: blink 4.5s infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.mascot-bubble { order: 2; pointer-events: auto; max-width: 240px; background: #fff; border: 1.5px solid var(--ink); padding: 10px 12px; margin-bottom: 40px; position: relative; font-size: 13px; }
+.mascot-bubble::before { content: ""; position: absolute; left: -9px; bottom: 12px; width: 14px; height: 14px; background: #fff; border-left: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .mascot-btn .eye { animation: none; } }
