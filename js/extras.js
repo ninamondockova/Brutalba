@@ -56,7 +56,7 @@ if (typeof brutalMap !== "undefined" && brutalMap && document.getElementById("ro
         ${next !== undefined ? '<button class="map-btn" data-step="1">Next stop →</button>' : ""}
       </div>`;
     panel.hidden = false;
-    map.flyTo([p.lat, p.lng], 16, { duration: 1 });
+    if (window.brutalFly) window.brutalFly([p.lat, p.lng]); else map.flyTo([p.lat, p.lng], 16, { duration: 1 });
     brutalMarkers[i].openPopup();
   }
 
@@ -68,7 +68,7 @@ if (typeof brutalMap !== "undefined" && brutalMap && document.getElementById("ro
       if (current === r) { current = null; panel.hidden = true; return; }   // second click hides the route
       current = r; step = 0;
       line = L.polyline(routes[r].stops.map(i => [places[i].lat, places[i].lng]),
-        { color: "#000", weight: 3, dashArray: "2 8", lineCap: "square" }).addTo(map);
+        { color: "#fff", weight: 3, dashArray: "2 8", lineCap: "square" }).addTo(map);
       draw();
     });
   });

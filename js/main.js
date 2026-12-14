@@ -290,19 +290,19 @@ if (mapBox && window.L) {
   map.on("click", () => { map.scrollWheelZoom.enable(); mapBox.classList.add("is-active"); });
   mapBox.addEventListener("mouseleave", () => { map.scrollWheelZoom.disable(); mapBox.classList.remove("is-active"); });
 
-  // 2. map tiles without an API key: Esri "Light Gray Canvas" (greyed even more by CSS).
+  // 2. map tiles without an API key: Esri "Dark Gray Canvas" (dark mode).
   //    If they fail to load, switch once to the standard OpenStreetMap tiles.
   const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-  let tiles = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+  let tiles = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
     attribution: 'Tiles &copy; Esri - Esri, HERE, Garmin, ' + osm, maxZoom: 16
   }).addTo(map);
-  // street names on top of the grey base
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+  // street names on top of the dark base
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
   let errors = 0;
   tiles.on("tileerror", () => {
     if (++errors !== 4) return;
     map.removeLayer(tiles);
-    tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: osm, maxZoom: 19 }).addTo(map);
+    tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: osm, maxZoom: 19, className: "osm-dark" }).addTo(map);
   });
   map.setMaxZoom(16);
 
@@ -323,20 +323,28 @@ if (mapBox && window.L) {
 
   // 4. starting view
   const all = L.latLngBounds(places.map(p => [p.lat, p.lng]));
-  const showAll = () => map.flyToBounds(all, { padding: [60, 60], duration: 1 });
-  const showFocus = () => { map.flyTo([places[focus].lat, places[focus].lng], 16, { duration: 1 }); brutalMarkers[focus].openPopup(); };
-  if (focus !== null) map.setView([places[focus].lat, places[focus].lng], 16);
-  else map.fitBounds(all, { padding: [60, 60] });
+  // on desktop the text card covers the left part of the map: keep the places to the right of it
+  const mapPad = () => {
+    const card = mapBox.parentElement.querySelector(".map-txt");
+    const over = card && getComputedStyle(card).position === "absolute";
+    return over ? { paddingTopLeft: [card.offsetLeft + card.offsetWidth + 50, 60], paddingBottomRight: [60, 60] } : { padding: [60, 60] };
+  };
+  const flyPoint = (ll, z = 16, d = 1) => map.flyToBounds(L.latLngBounds([ll, ll]), { ...mapPad(), maxZoom: z, duration: d });
+  window.brutalFly = flyPoint;
+  const showAll = () => map.flyToBounds(all, { ...mapPad(), duration: 1 });
+  const showFocus = () => { flyPoint([places[focus].lat, places[focus].lng]); brutalMarkers[focus].openPopup(); };
+  const fitStart = () => { if (focus !== null) map.fitBounds(L.latLngBounds([[places[focus].lat, places[focus].lng], [places[focus].lat, places[focus].lng]]), { ...mapPad(), maxZoom: 16 }); else map.fitBounds(all, mapPad()); };
+  fitStart();
 
   if ("ResizeObserver" in window) new ResizeObserver(() => map.invalidateSize()).observe(mapBox);
-  window.addEventListener("load", () => map.invalidateSize());
+  window.addEventListener("load", () => { map.invalidateSize(); fitStart(); });
 
   // 5. list of places flies the map to the marker
   const listButtons = document.querySelectorAll("#mapList button");
   listButtons.forEach(btn => {
     btn.addEventListener("click", () => {
       const i = Number(btn.dataset.place);
-      map.flyTo([places[i].lat, places[i].lng], 16, { duration: 1.2 });
+      flyPoint([places[i].lat, places[i].lng], 16, 1.2);
       brutalMarkers[i].openPopup();
       listButtons.forEach(b => b.classList.toggle("on", b === btn));
     });
@@ -347,10 +355,10 @@ if (mapBox && window.L) {
   function toggleRoute(btn) {
     if (route) { map.removeLayer(route); route = null; btn.classList.remove("on"); say(""); return; }
     route = L.polyline(routeOrder.map(i => [places[i].lat, places[i].lng]),
-      { color: "#000", weight: 3, dashArray: "2 8", lineCap: "square" }).addTo(map);
+      { color: "#fff", weight: 3, dashArray: "2 8", lineCap: "square" }).addTo(map);
     btn.classList.add("on");
     say("Afternoon route: Vents → Medená → over Starý most → Sundial. About 3.5 km, 50 min walking + stops.");
-    map.flyToBounds(route.getBounds(), { padding: [60, 60], duration: 1 });
+    map.flyToBounds(route.getBounds(), { ...mapPad(), duration: 1 });
   }
 
   // 7. buttons: all / this place / route / where am I?
@@ -367,7 +375,7 @@ if (mapBox && window.L) {
 
   map.on("locationfound", e => {
     if (me) map.removeLayer(me);
-    me = L.circleMarker(e.latlng, { radius: 8, color: "#fff", weight: 3, fillColor: "#000", fillOpacity: 1 })
+    me = L.circleMarker(e.latlng, { radius: 8, color: "#000", weight: 3, fillColor: "#fff", fillOpacity: 1 })
       .addTo(map).bindTooltip("You are here", { direction: "top" });
     const km = places.map(p => e.latlng.distanceTo([p.lat, p.lng]) / 1000);
     document.querySelectorAll("#mapList .dist").forEach((el, i) => { el.textContent = `, ${km[i].toFixed(1)} km`; });
@@ -376,7 +384,7 @@ if (mapBox && window.L) {
     say(focus !== null
       ? `You are ${km[focus].toFixed(1)} km from ${places[focus].name}`
       : `Closest to you: ${places[nearest].name} (${km[nearest].toFixed(1)} km)`);
-    map.flyToBounds(L.latLngBounds([e.latlng, [places[target].lat, places[target].lng]]), { padding: [60, 60], maxZoom: 16 });
+    map.flyToBounds(L.latLngBounds([e.latlng, [places[target].lat, places[target].lng]]), { ...mapPad(), maxZoom: 16 });
   });
   map.on("locationerror", () => say("Location is not available - allow it in the browser (needs https or localhost)."));
 }

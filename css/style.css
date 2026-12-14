@@ -695,3 +695,48 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .build.panel.flow .model3d { height: 40vh; }
   .build.panel.flow .drawing svg { max-height: 34vh; }
 }
+
+/* =========================================================
+   THE MAP: full screen width, dark mode
+   The map fills the whole screen, the text sits on it
+   as a dark card on the left.
+   ========================================================= */
+.mapsec { position: relative; background: #111; color: #fff; border-top: 0; }
+.mapsec .map-box, .mapsec .map-box.leaflet-container { background: #1b1b1b; border: 0 !important; }
+.mapsec .map-box .leaflet-tile-pane { filter: none !important; }
+.mapsec .map-box .osm-dark { filter: invert(1) grayscale(1) brightness(.85) contrast(1.1); }
+.mapsec .map-box.is-active { outline: 2px solid #fff; outline-offset: -2px; }
+.mapsec .grey, .mapsec .map-msg { color: #a9a9a9; }
+.mapsec .map-list { border-top-color: #fff; }
+.mapsec .map-list li { border-bottom-color: #3a3a3a; }
+.mapsec .map-list button { color: #fff; }
+.mapsec .map-btn { background: transparent; color: #fff; border-color: #fff; }
+.mapsec .map-btn:hover, .mapsec .map-btn.on { background: #fff; color: #111; }
+.mapsec .route-panel { color: #fff; }
+.mapsec .route-panel * { border-color: #555; }
+.mapsec .pin { background: #fff; color: #111; border-color: #111; }
+.mapsec .leaflet-bar a { background: #222; color: #fff; border-bottom-color: #444; }
+.mapsec .leaflet-bar a:hover { background: #fff; color: #111; }
+.mapsec .leaflet-control-attribution { background: rgba(17,17,17,.7); color: #888; }
+.mapsec .leaflet-control-attribution a { color: #bbb; }
+
+/* phones: map edge to edge under the text */
+@media (max-width: 820px), (hover: none) {
+  .mapsec .map-box { margin: 0 calc(-1 * var(--side)); height: 70vh; }
+}
+
+/* desktop: map covers the whole screen, text card on top */
+@media (min-width: 821px) and (hover: hover) {
+  .mapsec.panel { display: block; padding: 0 !important; overflow: hidden; }
+  .mapsec.panel .map-box { position: absolute; inset: 0; height: auto !important; min-height: 0; z-index: 0; }
+  .mapsec.panel .map-txt {
+    position: absolute; z-index: 500; left: var(--side); top: 50%; transform: translateY(-50%);
+    width: min(420px, 34vw); max-height: calc(100% - 8vh); overflow-y: auto; scrollbar-width: none;
+    background: rgba(17, 17, 17, .88); backdrop-filter: blur(6px);
+    padding: 32px 30px; border: 1px solid #333;
+  }
+  .mapsec.panel .leaflet-top.leaflet-left { left: auto; right: 0; }
+  .mapsec.panel .leaflet-top .leaflet-control { margin-top: 24px; margin-right: 24px; }
+}
+.mapsec .route-panel { background: transparent; border-color: #555; }
+.mapsec .route-panel .legs li.on { color: #fff; }
