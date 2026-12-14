@@ -639,3 +639,9 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .row .facts dd { font-size: 13px; line-height: 1.45; }
 .row .facts dd { margin: 0; text-transform: none; font-weight: 400; letter-spacing: 0; font-family: inherit; }
 @media (min-width: 900px) { .row .facts { padding-left: 76px; } }
+
+/* ---------- Medená drawing: yellow panels, windows, plants ---------- */
+.drawing .yel { fill: #e3cf55; stroke: #111; stroke-width: 1.2; }
+.drawing .win { fill: #cfd4d8; stroke: #111; stroke-width: .8; }
+.drawing .plant { fill: #8a9a6c; stroke: #111; stroke-width: 1; }
+.drawing .sketch .yel, .drawing .sketch .win, .drawing .sketch .plant { fill: none; }

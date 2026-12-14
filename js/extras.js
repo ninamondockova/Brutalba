@@ -123,23 +123,49 @@ const drawings = {
       <text x="125" y="40" class="note">grilles, travertine rings</text>`
   },
   medena: {
-    // front elevation: stepped terraces on the left, finned tower on the right, ground floor on pillars
-    shape: `
-      <line x1="10" y1="230" x2="390" y2="230" class="gr"/>
-      ${[...Array(8)].map((_, k) => `<rect x="${60 + k * 17}" y="${(190 - (k + 1) * 18.75).toFixed(1)}" width="${140 - k * 17}" height="18.75" class="fill"/><rect x="${60 + k * 17}" y="${(190 - (k + 1) * 18.75).toFixed(1)}" width="${140 - k * 17}" height="5" class="band"/>`).join("")}
-      <rect x="200" y="40" width="140" height="150" class="fill"/>
-      ${[...Array(8)].map((_, k) => `<rect x="206" y="${(44 + k * 18.75).toFixed(1)}" width="128" height="6" class="trav"/>`).join("")}
-      ${[...Array(8)].map((_, k) => `<line x1="${200 + k * 20}" y1="40" x2="${200 + k * 20}" y2="190" class="fin"/>`).join("")}
-      <rect x="36" y="134" width="40" height="20" class="fill"/><rect x="36" y="160" width="40" height="20" class="fill"/>
-      <rect x="64" y="190" width="276" height="10" class="fill"/>
-      ${[...Array(7)].map((_, k) => `<rect x="${206 + k * 20}" y="200" width="8" height="30" class="trav"/>`).join("")}
-      <rect x="64" y="200" width="130" height="30" class="dark"/>`,
+    // street elevation after the photos: ground floor on tall yellow pillars, finned facade with
+    // windows + yellow panels on the right, terraces stepping up to the right on the left side,
+    // a two-storey balcony box over the entrance, small balconies on the right edge
+    shape: (() => {
+      const G = 230, P = 34, FH = 16, N = 9, top = G - P - N * FH;     // floor height 16 px
+      const fy = i => G - P - (i + 1) * FH;                             // top of floor i (0 = first)
+      const L = i => 70 + i * 11;                                       // left edge of the stepped part
+      let s = `<line x1="10" y1="${G}" x2="390" y2="${G}" class="gr"/>`;
+      // ground floor: dark glazed hall set back, small entrance block, yellow pillars under the fins
+      s += `<rect x="78" y="${G - P}" width="250" height="${P}" class="dark"/>`;
+      s += `<rect x="62" y="${G - P + 6}" width="22" height="${P - 6}" class="fill"/><rect x="54" y="${G - P + 6}" width="8" height="${P - 6}" class="yel"/>`;
+      for (let k = 0; k < 6; k++) s += `<rect x="${185 + k * 30}" y="${G - P}" width="12" height="${P}" class="yel"/>`;
+      // stepped part on the left: each floor reaches a bit further left, deep horizontal parapets
+      for (let i = 0; i < N; i++) {
+        s += `<rect x="${L(i)}" y="${fy(i)}" width="${188 - L(i)}" height="${FH}" class="fill"/>`;
+      }
+      for (let i = 0; i < N; i++) {
+        const x = L(i), y = fy(i);
+        s += `<rect x="${x - 4}" y="${y + FH - 6}" width="${192 - x}" height="6" class="band"/>`;      // parapet
+        s += `<rect x="${x}" y="${y + 2}" width="${188 - x}" height="${FH - 9}" class="win"/>`;      // glass behind
+        s += `<line x1="${x}" y1="${y - 4}" x2="${x}" y2="${y + FH}" class="fin"/>`;
+        if (i % 2 === 1) s += `<circle cx="${x + 8}" cy="${y - 3}" r="4" class="plant"/><circle cx="${x + 16}" cy="${y - 2}" r="3" class="plant"/>`;
+      }
+      // two-storey balcony box over the entrance
+      s += `<rect x="44" y="${fy(1)}" width="66" height="${2 * FH}" class="fill"/><rect x="50" y="${fy(1) + 5}" width="54" height="${FH - 8}" class="dark"/><rect x="50" y="${fy(0) + 4}" width="54" height="${FH - 10}" class="dark"/>`;
+      // finned facade: 5 bays, every floor a window over a yellow panel
+      s += `<rect x="188" y="${top}" width="150" height="${N * FH}" class="fill"/>`;
+      for (let b = 0; b < 5; b++) for (let i = 0; i < N; i++) {
+        const x = 188 + b * 30, y = fy(i);
+        s += `<rect x="${x + 9}" y="${y + 1}" width="14" height="8" class="win"/><rect x="${x + 7}" y="${y + 9}" width="18" height="6" class="yel"/>`;
+      }
+      for (let k = 0; k < 6; k++) s += `<rect x="${185 + k * 30}" y="${top - 8}" width="7" height="${N * FH + 8}" class="fill"/>`;
+      // small balcony boxes on the right edge, and the roof with plants
+      for (let i = 0; i < N; i++) s += `<rect x="342" y="${fy(i) + 4}" width="12" height="${FH - 6}" class="band"/>`;
+      s += `<circle cx="214" cy="${top - 10}" r="5" class="plant"/><circle cx="270" cy="${top - 10}" r="6" class="plant"/><circle cx="300" cy="${top - 9}" r="4" class="plant"/>`;
+      return s;
+    })(),
     dims: `
-      <text x="120" y="26" class="note">stepped terraces with gardens</text>
-      <text x="290" y="26" class="note">deep fins, yellow panels</text>
-      <line x1="372" y1="230" x2="372" y2="40" class="dim"/><text x="372" y="135" transform="rotate(-90 372 135)">8 floors + pillars</text>
-      <text x="270" y="250" class="note">ground floor on tall pillars</text>
-      <text x="56" y="128" class="note">balcony boxes</text>`
+      <text x="110" y="22" class="note">terraces step up to the right</text>
+      <text x="280" y="22" class="note">deep fins, yellow panels</text>
+      <line x1="372" y1="230" x2="372" y2="44" class="dim"/><text x="372" y="140" transform="rotate(-90 372 140)">9 floors + pillars</text>
+      <text x="270" y="250" class="note">ground floor on tall yellow pillars</text>
+      <text x="76" y="250" class="note">balcony box over the entrance</text>`
   }
 };
 document.querySelectorAll("[data-draw]").forEach(box => {
@@ -254,30 +280,66 @@ if (modelBox && window.THREE) {
     }
 
     if (type === "medena") {
-      // tower with deep fins + yellow panels, stepped terraces on the left, ground floor on tall pillars
-      const yellow = new T.MeshStandardMaterial({ color: "#d6c25a", roughness: 0.85 });
+      // after the street photos: tall yellow pillars, finned facade with windows + yellow panels,
+      // terraces with planters stepping up to the right (and back), a two-storey balcony box,
+      // small balconies along the long side. Units: metres.
+      const light = new T.MeshStandardMaterial({ color: "#c8c5bf", roughness: 0.95 });
+      const yellow = new T.MeshStandardMaterial({ color: "#d9c552", roughness: 0.85 });
       const green = new T.MeshStandardMaterial({ color: "#6f7d5a", roughness: 1 });
-      const P = 6, F = 3, N = 8, W = 14, D = 12;                // pillar height, floor height, floors, tower size
-      add(new T.BoxGeometry(W + 10, 0.8, D), concrete, -5, P - 0.4, 0);            // slab over the pillars
-      for (let k = 0; k < 7; k++) add(new T.BoxGeometry(0.9, P - 0.8, 1.4), yellow, 0.8 + k * 2.1, (P - 0.8) / 2, D / 2 - 1);
-      add(new T.BoxGeometry(W + 8, P - 0.8, D - 4), glass, -4, (P - 0.8) / 2, -1.5);   // glass ground floor, set back
-      add(new T.BoxGeometry(W, N * F, D), darkC, W / 2, P + N * F / 2, 0);         // tower
+      const glass = new T.MeshStandardMaterial({ color: "#59636b", roughness: 0.25, metalness: 0.3 }); // lighter glass, as in the photo
+      const P = 6, F = 3, N = 9, BAYS = 5, BW = 3, DEPTH = 26;
+      const RX = 0, RW = BAYS * BW;                       // finned part: x 0..15
+      const top = P + N * F;
+      // finned part: body, windows, yellow panels, deep fins
+      add(new T.BoxGeometry(RW, N * F, DEPTH), light, RX + RW / 2, P + N * F / 2, -DEPTH / 2);
+      for (let b = 0; b < BAYS; b++) for (let i = 0; i < N; i++) {
+        const x = RX + b * BW + BW / 2, y = P + i * F;
+        add(new T.BoxGeometry(1.5, 1.5, 0.1), glass, x, y + 2.0, 0.05);
+        add(new T.BoxGeometry(2.0, 1.0, 0.15), yellow, x, y + 0.75, 0.08);
+      }
+      for (let k = 0; k <= BAYS; k++) {
+        const x = RX + k * BW;
+        add(new T.BoxGeometry(0.6, N * F + 1.2, 1.4), light, x, P + (N * F + 1.2) / 2, 0.6);           // fin
+        add(new T.BoxGeometry(1.0, P, 1.0), yellow, x, P / 2, 0.4);                                    // pillar below the fin
+        add(new T.BoxGeometry(1.0, P, 1.0), yellow, x, P / 2, -9);                                     // second row
+      }
+      add(new T.BoxGeometry(RW + 12, P - 0.6, DEPTH - 6), glass, RW / 2 - 6, (P - 0.6) / 2, -DEPTH / 2 - 2); // glass ground floor, set back
+      add(new T.BoxGeometry(RW + 12.4, 0.6, DEPTH), light, RW / 2 - 6.2, P - 0.3, -DEPTH / 2);            // slab over the pillars
+      // small balcony boxes along the long side (right)
+      for (let i = 0; i < N; i++) for (const z of [-4, -12, -20]) {
+        add(new T.BoxGeometry(1.4, 1.1, 2.6), white, RW + 0.7, P + i * F + 0.55, z);
+        add(new T.BoxGeometry(0.1, 1.8, 2.4), glass, RW + 0.05, P + i * F + 1.4, z);
+      }
+      // stepped terraces on the left: every floor higher up is narrower and set further back
       for (let i = 0; i < N; i++) {
-        const y = P + i * F;
-        add(new T.BoxGeometry(W - 0.6, 1.0, 0.2), yellow, W / 2, y + 0.6, D / 2 + 0.05);   // yellow panel
-        add(new T.BoxGeometry(W - 0.6, 1.5, 0.1), glass, W / 2, y + 1.95, D / 2 + 0.05);   // windows
+        const s = N - 1 - i;                                // 0 = top floor
+        const L = -1.4 - s * 1.2;                           // left edge: lower floors reach further left
+        const z = -i * 0.5;                                 // higher floors step back
+        const w = RX - L, y = P + i * F;
+        add(new T.BoxGeometry(w, F - 0.3, DEPTH + z - 2), glass, L + w / 2, y + (F - 0.3) / 2 + 0.3, (z - 2 - DEPTH) / 2 - 0); // glazed rooms, set back
+        add(new T.BoxGeometry(w + 0.4, 0.35, DEPTH + z), light, L + w / 2 - 0.2, y + 0.17, (z - DEPTH) / 2);             // floor slab
+        add(new T.BoxGeometry(w + 0.4, 1.1, 0.35), light, L + w / 2 - 0.2, y + 0.9, z - 0.17);                           // deep parapet
+        add(new T.BoxGeometry(0.45, F + 1.1, 4), light, L - 0.2, y + (F + 1.1) / 2, z - 2);                             // side wall of the step
+        if (i % 2 === 1) add(new T.SphereGeometry(0.55, 10, 8), green, L + 0.9, y + 1.6, z - 0.6);
       }
-      for (let k = 0; k <= 7; k++) add(new T.BoxGeometry(0.5, N * F + 1, 1.2), concrete, k * 2, P + (N * F + 1) / 2, D / 2 + 0.5); // deep fins
-      for (let i = 0; i < N; i++) {                                               // stepped terraces on the left
-        const left = -10 + i * 1.25, w = -left, y = P + i * F;
-        add(new T.BoxGeometry(w, F, D - 1), darkC, left + w / 2, y + F / 2, -0.5);
-        add(new T.BoxGeometry(w, 1.0, 0.5), concrete, left + w / 2, y + F + 0.5, D / 2 - 1);       // planter parapet
-        add(new T.BoxGeometry(0.5, 1.0, D - 1), concrete, left + 0.25, y + F + 0.5, -0.5);
-        if (i % 2 === 0) add(new T.SphereGeometry(0.6, 10, 8), green, left + 1, y + F + 1.1, D / 2 - 1.4);
-      }
-      [2, 3].forEach(i => add(new T.BoxGeometry(3.2, 2.6, 3.4), concrete, -11.2 + i * 0.2, P + i * F + 1.3, D / 2 - 1)); // balcony boxes
-      add(new T.BoxGeometry(60, 0.05, 10), new T.MeshStandardMaterial({ color: "#8d8d8d" }), 0, 0.03, D / 2 + 6);       // street
-      target.set(2, 15, 0); camPos.set(-26, 16, 42);
+      // roof planters
+      for (const x of [2, 6.5, 11]) add(new T.SphereGeometry(0.8, 10, 8), green, x, top + 0.6, -1.2);
+      add(new T.BoxGeometry(RW + 2, 1.0, 0.4), light, RW / 2 - 1, top + 0.5, -0.2);
+      // two-storey balcony box over the entrance, sticking out towards the street
+      const bx = -8.5, bw = 7, by = P, bh = 2 * F, bz = 1.4, bd = 3.6;
+      add(new T.BoxGeometry(bw, 0.4, bd), light, bx, by + 0.2, bz);                 // floor
+      add(new T.BoxGeometry(bw, 0.4, bd), light, bx, by + bh - 0.2, bz);            // roof
+      add(new T.BoxGeometry(bw, 0.3, bd), light, bx, by + F, bz);                   // middle slab
+      add(new T.BoxGeometry(0.4, bh, bd), light, bx - bw / 2 + 0.2, by + bh / 2, bz); // side walls
+      add(new T.BoxGeometry(0.4, bh, bd), light, bx + bw / 2 - 0.2, by + bh / 2, bz);
+      add(new T.BoxGeometry(bw, 1.0, 0.3), light, bx, by + 0.9, bz + bd / 2);         // parapets
+      add(new T.BoxGeometry(bw, 1.0, 0.3), light, bx, by + F + 0.8, bz + bd / 2);
+      // entrance block with a yellow pillar at the corner
+      add(new T.BoxGeometry(3, P - 1, 3), light, -10.5, (P - 1) / 2, -0.5);
+      add(new T.BoxGeometry(0.9, P - 1, 0.9), yellow, -12.4, (P - 1) / 2, 0.6);
+      add(new T.BoxGeometry(70, 0.05, 12), new T.MeshStandardMaterial({ color: "#8d8d8d" }), 0, 0.03, 9);   // street
+      add(new T.BoxGeometry(70, 0.18, 3), new T.MeshStandardMaterial({ color: "#a9a9a9" }), 0, 0.09, 3.5);  // pavement
+      target.set(0, 15, -6); camPos.set(22, 14, 62);
     }
 
     camera.position.copy(camPos);
