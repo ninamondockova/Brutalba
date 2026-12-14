@@ -595,3 +595,9 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .model3d { aspect-ratio: auto; height: 46vh; }
 }
 
+
+/* ---------- Medená: photos inside the story and the timeline ---------- */
+.story-photo { margin: 4vh 0; }
+.story-photo img, .tl-photo img { width: 100%; max-width: 560px; filter: grayscale(1) contrast(1.15); }
+.tl-photo::before { display: none; }
+.tl-photo figure { margin: 0; display: grid; gap: 6px; }

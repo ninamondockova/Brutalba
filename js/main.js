@@ -197,7 +197,7 @@ const places = [
   { name: "The Sundial.", where: "Dolnozemská cesta, Petržalka", page: "sundial.html", lat: 48.1294870, lng: 17.1308640,
     img: "https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" },
   { name: "The Block on Medená.", where: "Medená 21 - 29, Old Town", page: "medena.html", lat: 48.1418473, lng: 17.1124993,
-    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Meden%C3%A1_03.jpg/500px-Meden%C3%A1_03.jpg" },
+    img: "img/medena-street.jpg" },
   { name: "The Vents.", where: "Behind Prior, Kamenné námestie", page: "vents.html", lat: 48.1452410, lng: 17.1151858,
     img: "img/vents-card.jpg" }
 ];
@@ -495,38 +495,52 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
 }
 
 /* ---------- 9. AUDIO GUIDE (place pages) ---------- */
-// Survey: "an audio guide - stop at the place and hear a 5-minute story" (R2, R4, R8, R9)
-// The browser reads the story aloud (Web Speech API), so no audio files are needed.
+// Survey: "an audio guide - stop at the place and hear a short story" (R2, R4, R8, R9)
+// Recorded voice: ElevenLabs (voice "Solomon - Calm Narrator"), saved as mp3 files in audio/.
+const AUDIO_FILES = ["audio/01-sundial.mp3", "audio/02-medena.mp3", "audio/03-vents.mp3"];
+let guideAudio = null, guideBtn = null;                   // only one recording plays at a time
+function resetGuideBtn() {
+  if (!guideBtn) return;
+  guideBtn.classList.remove("on");
+  guideBtn.textContent = guideBtn.dataset.label || "▶ Listen.";
+  guideBtn = null;
+}
+function playGuide(i, btn) {
+  const same = guideBtn === btn && guideAudio && !guideAudio.paused;
+  if (guideAudio) { guideAudio.pause(); guideAudio.currentTime = 0; }
+  resetGuideBtn();
+  if (same) return;                                        // second click = stop
+  guideAudio = new Audio(AUDIO_FILES[i]);
+  btn.dataset.label = btn.dataset.label || btn.textContent;
+  btn.textContent = "■ Stop.";
+  btn.classList.add("on");
+  guideBtn = btn;
+  guideAudio.addEventListener("ended", resetGuideBtn);
+  guideAudio.play().catch(() => speakFallback(i, btn));   // no mp3 yet? the browser reads the text instead
+}
+// fallback: the browser's own voice reads the station text (js/extras.js part A)
+function speakFallback(i, btn) {
+  if (!("speechSynthesis" in window) || typeof stationText === "undefined") { resetGuideBtn(); return; }
+  const u = new SpeechSynthesisUtterance(stationText[i]);
+  u.lang = "en-GB"; u.rate = 0.95;
+  u.onend = resetGuideBtn;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+  guideAudio = { pause: () => speechSynthesis.cancel(), get paused() { return !speechSynthesis.speaking; }, set currentTime(v) {} };
+}
+
 const audioBtn = document.querySelector("[data-audio]");
 if (audioBtn) {
-  const story = document.querySelector(".d-text");
+  const here = Number((document.querySelector("[data-checkin]") || {}).dataset?.checkin || 0);
   const status = document.querySelector(".audio-status");
-  if (!("speechSynthesis" in window) || !story) {
-    audioBtn.disabled = true;
-    if (status) status.textContent = "Your browser can't read aloud.";
-  } else {
-    const text = [document.querySelector(".d-title h1"), ...story.querySelectorAll("p:not(.src)")]
-      .map(el => el.textContent.trim()).join(" ");
-    let playing = false;
-    const minutes = Math.max(1, Math.round(text.split(/\s+/).length / 150));
-    if (status) status.textContent = `≈ ${minutes} min, read by your browser`;
-    const stop = () => { speechSynthesis.cancel(); playing = false; audioBtn.textContent = "▶ Listen."; audioBtn.classList.remove("on"); };
-    audioBtn.addEventListener("click", () => {
-      if (playing) { stop(); return; }
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-GB";
-      u.rate = 0.95;
-      const voice = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("en"));
-      if (voice) u.voice = voice;
-      u.onend = stop;
-      speechSynthesis.cancel();
-      speechSynthesis.speak(u);
-      playing = true;
-      audioBtn.textContent = "■ Stop.";
-      audioBtn.classList.add("on");
-    });
-    window.addEventListener("pagehide", stop);
-  }
+  const probe = new Audio(AUDIO_FILES[here]);
+  probe.preload = "metadata";
+  probe.addEventListener("loadedmetadata", () => {
+    const m = Math.floor(probe.duration / 60), sec = String(Math.round(probe.duration % 60)).padStart(2, "0");
+    if (status) status.textContent = `${m}:${sec} min, narrated audio guide`;
+  });
+  audioBtn.addEventListener("click", () => playGuide(here, audioBtn));
+  window.addEventListener("pagehide", () => { if (guideAudio) guideAudio.pause(); });
 }
 
 /* ---------- 10. COLLECT THE PLACES - stamps (all pages) ---------- */

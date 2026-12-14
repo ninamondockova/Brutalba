@@ -5,11 +5,11 @@
    Archivo (headlines), Inter (text), IBM Plex Mono (technical data).
    ========================================================= */
 :root {
-  --concrete: #EAE8E1;
+  --concrete: #ffffff;
   --asphalt: #171717;
-  --signal: #D94B32;
+  --signal: #171717;
   --stone: #A5A49E;
-  --paper: #F4F3EE;                 /* a lighter concrete for cards / panels */
+  --paper: #ffffff;                 /* a lighter concrete for cards / panels */
   --ink: var(--asphalt);
   --bg: var(--concrete);
   --grey: #6b6a64;                  /* stone, darker so small text stays readable */
@@ -40,14 +40,6 @@ footer .slab { font-size: clamp(60px, 12vw, 220px); line-height: .85; }
 .sound-btn { display: none; border: 1px solid var(--ink); padding: 6px 10px; transition: background .2s, color .2s; }
 .sound-btn.on { background: var(--signal); border-color: var(--signal); color: var(--concrete); }
 @media (min-width: 821px) { .sound-btn { display: inline-block; order: 3; margin-left: auto; } .top .count { margin-left: 0; order: 4; } }
-
-/* ---------- Concrete cursor: a small block of concrete instead of a ball ---------- */
-.cursor {
-  width: 16px; height: 16px; border-radius: 0; mix-blend-mode: normal;
-  background: var(--stone); border: 1.5px solid var(--asphalt); box-shadow: 3px 3px 0 var(--asphalt);
-  transition: width .2s, height .2s, opacity .2s, transform .2s, background .2s;
-}
-.cursor.big { width: 30px; height: 30px; background: var(--signal); transform: translate(-50%, -50%) rotate(45deg); }
 
 /* ---------- HERO: the name dominates the screen ---------- */
 .hero { overflow: hidden; }
@@ -206,7 +198,7 @@ footer .slab { font-size: clamp(60px, 12vw, 220px); line-height: .85; }
 .bp-btn { position: absolute; left: 12px; bottom: 12px; z-index: 7; background: var(--concrete); }
 
 /* ---------- 20b. fine tuning after testing ---------- */
-.top { background: rgba(234, 232, 225, .94); border-bottom: 1px solid var(--line); }
+.top { background: rgba(255, 255, 255, .94); border-bottom: 1px solid var(--line); }
 .strip.ph, .spot, .spot-card, .pin-got::after { background: var(--paper); }
 .rdetail p { padding: 0 !important; }
 .place--sundial .big-num { top: 1vh; }

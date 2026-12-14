@@ -1,6 +1,6 @@
 /* =========================================================
    BRUTALBA. - extras.js  (ideas from the user survey)
-     A. Shared "read aloud" helper (audio stations)
+     A. Station texts + listen buttons (recorded mp3s)
      B. Routes with stations + step-by-step navigation (frontpage map)
      C. Drawings: sketch + technical drawing of each place (SVG)
      D. Interactive 3D model of each place (Three.js)
@@ -8,33 +8,16 @@
    Loaded after main.js, so it can use places, brutalMap, brutalMarkers.
    ========================================================= */
 
-/* ---------- A. READ ALOUD ---------- */
+/* ---------- A. STATION TEXTS (the same words are recorded in audio/0X-*.mp3) ---------- */
 const stationText = [
   "Station: the Sundial. You are standing in front of the largest sundial in Slovakia. Sculptor Štefan Prokop made it in 1988 as an art addition to the Prístavný bridge. The half-ring dial lies parallel to the equator, and the steel rod is parallel to the Earth's axis. On a sunny day its shadow tells the time from seven in the morning to five in the afternoon. Look for the ten round discs that show the sun rising and setting, and the relief of a standing figure in the middle.",
-  "Station: the block on Medená. This residential building was designed by Štefan Svetko and Julián Hauskrecht and built between 1969 and 1974. Svetko also co-designed the upside-down pyramid of the Slovak Radio, a few minutes from here. It is a private home, so look at it from the pavement. Follow the long horizontal bands of the balconies and count the storeys.",
+  "Station: the block on Medená. This residential building was designed by Štefan Svetko and Julián Hauskrecht and built between 1969 and 1974. Svetko also co-designed the upside-down pyramid of the Slovak Radio, a few minutes from here. Look up: on one side, terraces full of plants step back floor by floor like a giant staircase. Deep concrete fins cut the facade into vertical stripes, yellow panels sit between the windows, and the whole block stands on tall yellow pillars. It is a private home, so look at it from the pavement.",
   "Station: the Vents. Behind the triangular Prior department store, today Tesco, stand three tall vents. Each carries a T-shaped pipe with two flared mouths that look in opposite directions, one to the car park and one to the wall. Architect Ivan Matušík, who designed Prior itself, added them between 1994 and 1999, when the air system of the store was rebuilt. They breathe for the building, and they look like sculptures. Notice the travertine rings at their base: the same stone as on Prior."
 ];
-let speakingBtn = null;
-function speak(text, btn) {
-  if (!("speechSynthesis" in window)) return false;
-  const wasMe = speakingBtn === btn && speechSynthesis.speaking;
-  speechSynthesis.cancel();
-  if (speakingBtn) { speakingBtn.classList.remove("on"); speakingBtn.textContent = speakingBtn.dataset.label || "▶ Listen."; }
-  speakingBtn = null;
-  if (wasMe) return true;                       // second click = stop
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-GB"; u.rate = 0.95;
-  const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.startsWith("en"));
-  if (v) u.voice = v;
-  u.onend = () => { if (btn) { btn.classList.remove("on"); btn.textContent = btn.dataset.label || "▶ Listen."; } speakingBtn = null; };
-  if (btn) { btn.dataset.label = btn.dataset.label || btn.textContent; btn.classList.add("on"); btn.textContent = "■ Stop."; }
-  speakingBtn = btn;
-  speechSynthesis.speak(u);
-  return true;
-}
+// Every [data-listen] button plays the recorded station (audio guide in js/main.js part 9).
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-listen]");
-  if (b) speak(stationText[Number(b.dataset.listen)], b);
+  if (b) playGuide(Number(b.dataset.listen), b);
 });
 
 /* ---------- B. ROUTES + STATIONS + NAVIGATION ---------- */
@@ -150,16 +133,23 @@ const drawings = {
       <text x="125" y="40" class="note">grilles, travertine rings</text>`
   },
   medena: {
+    // front elevation: stepped terraces on the left, finned tower on the right, ground floor on pillars
     shape: `
       <line x1="10" y1="230" x2="390" y2="230" class="gr"/>
-      <rect x="40" y="40" width="320" height="190" class="fill"/>
-      <rect x="48" y="196" width="304" height="34" class="dark"/>
-      ${[...Array(7)].map((_, k) => `<rect x="34" y="${48 + k * 21}" width="332" height="7" class="band"/><line x1="44" y1="${62 + k * 21}" x2="356" y2="${62 + k * 21}" class="win"/>`).join("")}
-      ${[...Array(9)].map((_, k) => `<line x1="${76 + k * 32}" y1="44" x2="${76 + k * 32}" y2="196" class="fin"/>`).join("")}`,
+      ${[...Array(8)].map((_, k) => `<rect x="${60 + k * 17}" y="${(190 - (k + 1) * 18.75).toFixed(1)}" width="${140 - k * 17}" height="18.75" class="fill"/><rect x="${60 + k * 17}" y="${(190 - (k + 1) * 18.75).toFixed(1)}" width="${140 - k * 17}" height="5" class="band"/>`).join("")}
+      <rect x="200" y="40" width="140" height="150" class="fill"/>
+      ${[...Array(8)].map((_, k) => `<rect x="206" y="${(44 + k * 18.75).toFixed(1)}" width="128" height="6" class="trav"/>`).join("")}
+      ${[...Array(8)].map((_, k) => `<line x1="${200 + k * 20}" y1="40" x2="${200 + k * 20}" y2="190" class="fin"/>`).join("")}
+      <rect x="36" y="134" width="40" height="20" class="fill"/><rect x="36" y="160" width="40" height="20" class="fill"/>
+      <rect x="64" y="190" width="276" height="10" class="fill"/>
+      ${[...Array(7)].map((_, k) => `<rect x="${206 + k * 20}" y="200" width="8" height="30" class="trav"/>`).join("")}
+      <rect x="64" y="200" width="130" height="30" class="dark"/>`,
     dims: `
-      <line x1="40" y1="250" x2="360" y2="250" class="dim"/><text x="200" y="246">long street facade (≈ 5 houses: Medená 21 - 29)</text>
-      <line x1="378" y1="230" x2="378" y2="40" class="dim"/><text x="378" y="135" transform="rotate(-90 378 135)">8 floors</text>
-      <text x="200" y="30" class="note">balcony bands, shops on the ground floor</text>`
+      <text x="120" y="26" class="note">stepped terraces with gardens</text>
+      <text x="290" y="26" class="note">deep fins, yellow panels</text>
+      <line x1="372" y1="230" x2="372" y2="40" class="dim"/><text x="372" y="135" transform="rotate(-90 372 135)">8 floors + pillars</text>
+      <text x="270" y="250" class="note">ground floor on tall pillars</text>
+      <text x="56" y="128" class="note">balcony boxes</text>`
   }
 };
 document.querySelectorAll("[data-draw]").forEach(box => {
@@ -274,18 +264,30 @@ if (modelBox && window.THREE) {
     }
 
     if (type === "medena") {
-      const W = 46, D = 12, floors = 7, gf = 4, fh = 3;
-      add(new T.BoxGeometry(W - 1, gf, D - 2), glass, 0, gf / 2, -0.5);         // shops, set back
-      add(new T.BoxGeometry(W, floors * fh, D), darkC, 0, gf + floors * fh / 2, -1);
-      for (let i = 0; i < floors; i++) {
-        const y = gf + i * fh;
-        add(new T.BoxGeometry(W + 0.4, 1.0, 1.8), concrete, 0, y + 0.5, D / 2 - 0.2);   // balcony band
-        add(new T.BoxGeometry(W - 0.6, 1.5, 0.1), glass, 0, y + 1.9, D / 2 - 1.05);    // windows
+      // tower with deep fins + yellow panels, stepped terraces on the left, ground floor on tall pillars
+      const yellow = new T.MeshStandardMaterial({ color: "#d6c25a", roughness: 0.85 });
+      const green = new T.MeshStandardMaterial({ color: "#6f7d5a", roughness: 1 });
+      const P = 6, F = 3, N = 8, W = 14, D = 12;                // pillar height, floor height, floors, tower size
+      add(new T.BoxGeometry(W + 10, 0.8, D), concrete, -5, P - 0.4, 0);            // slab over the pillars
+      for (let k = 0; k < 7; k++) add(new T.BoxGeometry(0.9, P - 0.8, 1.4), yellow, 0.8 + k * 2.1, (P - 0.8) / 2, D / 2 - 1);
+      add(new T.BoxGeometry(W + 8, P - 0.8, D - 4), glass, -4, (P - 0.8) / 2, -1.5);   // glass ground floor, set back
+      add(new T.BoxGeometry(W, N * F, D), darkC, W / 2, P + N * F / 2, 0);         // tower
+      for (let i = 0; i < N; i++) {
+        const y = P + i * F;
+        add(new T.BoxGeometry(W - 0.6, 1.0, 0.2), yellow, W / 2, y + 0.6, D / 2 + 0.05);   // yellow panel
+        add(new T.BoxGeometry(W - 0.6, 1.5, 0.1), glass, W / 2, y + 1.95, D / 2 + 0.05);   // windows
       }
-      for (let k = 0; k <= 8; k++) add(new T.BoxGeometry(0.35, floors * fh, 1.8), concrete, -W / 2 + k * (W / 8), gf + floors * fh / 2, D / 2 - 0.2);
-      add(new T.BoxGeometry(W, 0.6, D + 0.4), concrete, 0, gf + floors * fh + 0.3, -1);
-      add(new T.BoxGeometry(W + 20, 0.05, 9), new T.MeshStandardMaterial({ color: "#8d8d8d" }), 0, 0.03, D / 2 + 5); // street
-      target.set(0, 11, 0); camPos.set(30, 14, 44);
+      for (let k = 0; k <= 7; k++) add(new T.BoxGeometry(0.5, N * F + 1, 1.2), concrete, k * 2, P + (N * F + 1) / 2, D / 2 + 0.5); // deep fins
+      for (let i = 0; i < N; i++) {                                               // stepped terraces on the left
+        const left = -10 + i * 1.25, w = -left, y = P + i * F;
+        add(new T.BoxGeometry(w, F, D - 1), darkC, left + w / 2, y + F / 2, -0.5);
+        add(new T.BoxGeometry(w, 1.0, 0.5), concrete, left + w / 2, y + F + 0.5, D / 2 - 1);       // planter parapet
+        add(new T.BoxGeometry(0.5, 1.0, D - 1), concrete, left + 0.25, y + F + 0.5, -0.5);
+        if (i % 2 === 0) add(new T.SphereGeometry(0.6, 10, 8), green, left + 1, y + F + 1.1, D / 2 - 1.4);
+      }
+      [2, 3].forEach(i => add(new T.BoxGeometry(3.2, 2.6, 3.4), concrete, -11.2 + i * 0.2, P + i * F + 1.3, D / 2 - 1)); // balcony boxes
+      add(new T.BoxGeometry(60, 0.05, 10), new T.MeshStandardMaterial({ color: "#8d8d8d" }), 0, 0.03, D / 2 + 6);       // street
+      target.set(2, 15, 0); camPos.set(-26, 16, 42);
     }
 
     camera.position.copy(camPos);
