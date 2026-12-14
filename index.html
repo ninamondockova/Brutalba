@@ -31,35 +31,23 @@
       <li><a href="#archive">Archive.</a></li>
     </ul>
   </nav>
-  <span class="count tiny">03 hidden places</span>
 </header>
 
 <!-- on desktop <main> is a horizontal track: every .panel is one screen (js/main.js part 5) -->
 <main class="hscroll" id="track">
   <!-- ===== HERO - first screen (poster style) ===== -->
-  <section class="hero panel" aria-labelledby="heroTitle">
+  <section class="hero hero--video panel" aria-labelledby="heroTitle">
     <!-- the name is split into 3 stacked lines so it reads big and clear next to the photo -->
     <h1 id="heroTitle" aria-label="Brutalba."><span aria-hidden="true">BRU</span><span aria-hidden="true">TAL</span><span aria-hidden="true">BA.</span></h1>
     <div class="intro-txt">
       <p class="ruled">Hidden in concrete.<br>Three places, one city.<br>A different perspective.</p>
       <a class="arrow" href="#places">explore</a>
     </div>
-    <div class="collage">
-      <!-- photo with parallax (part 6) and clickable details (part 7) -->
-      <figure class="photo parallax">
-        <div class="ph-inner">
-          <img src="img/hidden-in-concrete.jpg" alt="Looking up at a massive concrete overhang resting on a column">
-          <button class="spot" style="--x:45%; --y:12%" data-title="Béton brut." data-text="Raw concrete left exactly as it came out of the formwork. The small round holes are tie-holes from the bolts that held the wooden boards together - brutalism gets its name from the French béton brut.">+</button>
-          <button class="spot" style="--x:58%; --y:38%" data-title="Cantilever." data-text="The heavy slab sticks out far beyond its support and is carried only on one side. A favourite brutalist trick: tons of concrete that seem to float.">+</button>
-          <button class="spot" style="--x:66%; --y:68%" data-title="Column." data-text="A massive pier that carries the load straight down. No decoration, no cladding - the structure is shown honestly, exactly as it works.">+</button>
-          <button class="spot" style="--x:86%; --y:52%" data-title="Light & shadow." data-text="The deep overhang casts a hard, black shadow. Brutalist architects designed with the sun: mass, light and shadow are the only ornament.">+</button>
-        </div>
-      </figure>
-      <div class="spot-card" id="spotCard" role="dialog" aria-live="polite" hidden>
-        <button class="spot-close" aria-label="Close detail">×</button>
-        <h3 class="slab" id="spotTitle"></h3>
-        <p class="spaced" id="spotText"></p>
-      </div>
+    <!-- full-width video of the Vents at night (own footage) - replaces the hero photo -->
+    <div class="hero-video" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg">
+        <source src="video/hero-vents.mp4" type="video/mp4">
+      </video>
     </div>
   </section>
 

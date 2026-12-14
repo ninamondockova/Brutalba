@@ -382,7 +382,8 @@ if (track) {
       const el = document.querySelector(a.getAttribute("href"));
       if (!el || !isHorizontal()) return;
       e.preventDefault();
-      const panel = el.closest(".panel") || el;
+      // #places has no box of its own on desktop (display: contents) - use its first panel
+      const panel = el.closest(".panel") || el.querySelector(".panel") || el;
       track.scrollTo({ left: panel.offsetLeft, behavior: "smooth" });
       history.replaceState(null, "", a.getAttribute("href"));
     });
@@ -390,7 +391,7 @@ if (track) {
   // arriving from another page with index.html#map
   window.addEventListener("load", () => {
     const el = location.hash && document.querySelector(location.hash);
-    if (el && isHorizontal()) track.scrollLeft = (el.closest(".panel") || el).offsetLeft;
+    if (el && isHorizontal()) track.scrollLeft = (el.closest(".panel") || el.querySelector(".panel") || el).offsetLeft;
   });
 
   // progress line at the bottom of the screen

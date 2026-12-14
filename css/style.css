@@ -622,3 +622,22 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .leaflet-bar { border-radius: 999px !important; overflow: hidden; }
 .leaflet-bar a, .leaflet-bar a:first-child, .leaflet-bar a:last-child { border-radius: 0 !important; }
 .route-panel .legs li span { border-radius: 50%; }
+
+/* =========================================================
+   HERO WITH FULL-WIDTH VIDEO (frontpage)
+   The video fills the whole first screen; title, text and
+   "explore" sit on top of it in white.
+   ========================================================= */
+.hero--video { position: relative; overflow: hidden; color: #fff; min-height: calc(100svh - 70px); align-content: end; }
+.hero--video .hero-video { position: absolute; inset: 0; z-index: 0; background: #111; }
+.hero--video .hero-video video { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.15) brightness(.85); }
+.hero--video .hero-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 60%, rgba(0,0,0,.05) 100%); }
+.hero--video h1, .hero--video .intro-txt { position: relative; z-index: 2; color: #fff; }
+.hero--video .ruled { border-left-color: #fff; }
+.hero--video .arrow { position: relative; z-index: 3; color: #fff; border-bottom-color: #fff; cursor: pointer; pointer-events: auto; padding: 6px 0 4px; }
+.hero--video .arrow:hover { opacity: .7; }
+@media (min-width: 821px) {
+  .hero--video { padding-right: var(--side); }
+  .hero--video h1 { grid-column: 1 / 13; }
+}
+/* the header sits on white above the video; the small header logo stays hidden until scrolling (as before) */
