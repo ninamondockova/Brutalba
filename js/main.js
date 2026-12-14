@@ -7,7 +7,7 @@
      2. Archive: build rows from data, search, filter, accordion
      3. Live sundial (only on sundial.html)
      4. Interactive map (frontpage + mini map on each place page)
-     9. Audio guide · 10. Collect stamps · 11. Share  (ideas from the user survey)
+     9. Audio guide, 10. Collect stamps, 11. Share  (ideas from the user survey)
    ========================================================= */
 
 /* ---------- 1. RESPONSIVE NAVIGATION ---------- */
@@ -47,7 +47,7 @@ updateLogo();
 // Data for the wider archive. One object = one building.
 const buildings = [
   // --- Public art & smaller works from my research (umeniemesta.sk) - tagged "art" ---
-  { name: "Drinking Doves", years: "1977 – 1983", arch: "Park renovation: Alfonz Torma", tags: ["standing", "art"],
+  { name: "Drinking Doves", years: "1977 - 1983", arch: "Park renovation: Alfonz Torma", tags: ["standing", "art"],
     text: "Monumental fountain in the south-east corner of Sad Janka Kráľa, Petržalka, added during the park's renovation by landscape architect Alfonz Torma.",
     url: "https://umeniemesta.sk/en/artworks/recG2OMbPn9XsoxRk" },
   { name: "Kolumbárium", years: "-", arch: "-", tags: ["standing", "art"],
@@ -56,7 +56,7 @@ const buildings = [
   { name: "Clock with Chimes", years: "1968", arch: "On Prior by Ivan Matušík", tags: ["standing", "art"],
     text: "Clock with chimes on the triangular Prior department store (today Tesco), which opened in November 1968 on Kamenné námestie.",
     url: "https://umeniemesta.sk/en/artworks/recdytWR06dMAo4Wt" },
-  { name: "Set of four reliefs", years: "1969 – 1971", arch: "Juraj Rusňák, Ladislav Prümmer", tags: ["standing", "art"],
+  { name: "Set of four reliefs", years: "1969 - 1971", arch: "Juraj Rusňák, Ladislav Prümmer", tags: ["standing", "art"],
     text: "Four abstract reliefs in artificial stone at Bratislava Main Railway Station.",
     url: "https://umeniemesta.sk/en/artworks/recLEtCKEyzKfZ0as" },
   { name: "Earth", years: "-", arch: "-", tags: ["standing", "art"],
@@ -146,7 +146,7 @@ if (dial) {
   const readTime = document.getElementById("solarTime");
   const readNote = document.getElementById("solarNote");
 
-  // Draw hour marks 6–18 around the dial
+  // Draw hour marks 6-18 around the dial
   for (let h = 6; h <= 18; h++) {
     const tick = document.createElement("span");
     tick.className = "tick";
@@ -168,7 +168,7 @@ if (dial) {
     // Solar time = UTC + 4 minutes per degree of longitude + equation of time
     const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
     let solar = utcMinutes + LONGITUDE * 4 + equationOfTime(now);
-    solar = (solar + 1440) % 1440;    // keep it inside 0–24 h
+    solar = (solar + 1440) % 1440;    // keep it inside 0-24 h
     const hours = solar / 60;
 
     // Rotate the shadow: 0° at noon, 15° for every hour away from noon
@@ -194,11 +194,11 @@ if (dial) {
 // Survey: "map with routes, navigation, GPS, what's around me, a recommended route" (R2, R4, R5, R7, R8)
 // The 3 hidden places with GPS coordinates (umeniemesta.sk + OpenStreetMap) and a photo for the popup.
 const places = [
-  { name: "The Sundial.", where: "Dolnozemská cesta · Petržalka", page: "sundial.html", lat: 48.1294870, lng: 17.1308640,
+  { name: "The Sundial.", where: "Dolnozemská cesta, Petržalka", page: "sundial.html", lat: 48.1294870, lng: 17.1308640,
     img: "https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" },
-  { name: "The Block on Medená.", where: "Medená 21 - 29 · Old Town", page: "medena.html", lat: 48.1418473, lng: 17.1124993,
+  { name: "The Block on Medená.", where: "Medená 21 - 29, Old Town", page: "medena.html", lat: 48.1418473, lng: 17.1124993,
     img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Meden%C3%A1_03.jpg/500px-Meden%C3%A1_03.jpg" },
-  { name: "The Vents.", where: "Behind Prior · Kamenné námestie", page: "vents.html", lat: 48.1452410, lng: 17.1151858,
+  { name: "The Vents.", where: "Behind Prior, Kamenné námestie", page: "vents.html", lat: 48.1452410, lng: 17.1151858,
     img: "img/vents-card.jpg" }
 ];
 // recommended afternoon route: Vents -> Medená -> over Starý most -> Sundial
@@ -246,7 +246,7 @@ if (mapBox && window.L) {
   //    If they fail to load, switch once to the standard OpenStreetMap tiles.
   const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
   let tiles = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-    attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, ' + osm, maxZoom: 16
+    attribution: 'Tiles &copy; Esri - Esri, HERE, Garmin, ' + osm, maxZoom: 16
   }).addTo(map);
   // street names on top of the grey base
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
@@ -313,7 +313,7 @@ if (mapBox && window.L) {
       if (what === "all") { map.closePopup(); showAll(); }
       if (what === "focus" && focus !== null) showFocus();
       if (what === "route") toggleRoute(btn);
-      if (what === "locate") { say("Looking for you…"); map.locate({ setView: false, enableHighAccuracy: true, timeout: 10000 }); }
+      if (what === "locate") { say("Looking for you"); map.locate({ setView: false, enableHighAccuracy: true, timeout: 10000 }); }
     });
   });
 
@@ -322,7 +322,7 @@ if (mapBox && window.L) {
     me = L.circleMarker(e.latlng, { radius: 8, color: "#fff", weight: 3, fillColor: "#000", fillOpacity: 1 })
       .addTo(map).bindTooltip("You are here", { direction: "top" });
     const km = places.map(p => e.latlng.distanceTo([p.lat, p.lng]) / 1000);
-    document.querySelectorAll("#mapList .dist").forEach((el, i) => { el.textContent = `· ${km[i].toFixed(1)} km`; });
+    document.querySelectorAll("#mapList .dist").forEach((el, i) => { el.textContent = `, ${km[i].toFixed(1)} km`; });
     const nearest = km.indexOf(Math.min(...km));
     const target = focus !== null ? focus : nearest;
     say(focus !== null
@@ -509,7 +509,7 @@ if (audioBtn) {
       .map(el => el.textContent.trim()).join(" ");
     let playing = false;
     const minutes = Math.max(1, Math.round(text.split(/\s+/).length / 150));
-    if (status) status.textContent = `≈ ${minutes} min · read by your browser`;
+    if (status) status.textContent = `≈ ${minutes} min, read by your browser`;
     const stop = () => { speechSynthesis.cancel(); playing = false; audioBtn.textContent = "▶ Listen."; audioBtn.classList.remove("on"); };
     audioBtn.addEventListener("click", () => {
       if (playing) { stop(); return; }
@@ -558,7 +558,7 @@ document.querySelectorAll("[data-checkin]").forEach(btn => {
   btn.addEventListener("click", () => {
     if (getStamps().includes(i)) return;
     if (!navigator.geolocation) { if (msg) msg.textContent = "Your device can't share its location."; return; }
-    if (msg) msg.textContent = "Checking where you are…";
+    if (msg) msg.textContent = "Checking where you are";
     navigator.geolocation.getCurrentPosition(pos => {
       const p = places[i];
       const meters = L && L.latLng ? L.latLng(pos.coords.latitude, pos.coords.longitude).distanceTo([p.lat, p.lng]) : 9e9;

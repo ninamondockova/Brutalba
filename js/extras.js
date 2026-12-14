@@ -69,7 +69,7 @@ if (typeof brutalMap !== "undefined" && brutalMap && document.getElementById("ro
     r.stops.slice(1).forEach((s, k) => { total += walkKm(places[r.stops[k]], places[s]); });
     const legs = r.stops.map((s, k) => `<li class="${k === step ? "on" : k < step ? "done" : ""}"><span>${String(k + 1).padStart(2, "0")}</span>${places[s].name}</li>`).join("");
     const nextTxt = next !== undefined
-      ? `Next: <b>${places[next].name}</b> · ${walkKm(p, places[next]).toFixed(1)} km ${compass(p, places[next])} · ≈ ${Math.round(walkKm(p, places[next]) * 13)} min walk`
+      ? `Next: <b>${places[next].name}</b>, ${walkKm(p, places[next]).toFixed(1)} km ${compass(p, places[next])}, ≈ ${Math.round(walkKm(p, places[next]) * 13)} min walk`
       : "This is the last stop. Well done - collect your stamps!";
     panel.innerHTML = `
       <p class="tiny grey">${r.note} ≈ ${total.toFixed(1)} km walking.</p>
@@ -147,7 +147,7 @@ const drawings = {
       <line x1="245" y1="230" x2="245" y2="55" class="dim"/><text x="245" y="142" transform="rotate(-90 245 142)">≈ 7.5 m</text>
       <text x="340" y="30" class="note">two flared mouths,</text>
       <text x="340" y="42" class="note">opposite directions</text>
-      <text x="125" y="40" class="note">grilles · travertine rings</text>`
+      <text x="125" y="40" class="note">grilles, travertine rings</text>`
   },
   medena: {
     shape: `
@@ -159,7 +159,7 @@ const drawings = {
     dims: `
       <line x1="40" y1="250" x2="360" y2="250" class="dim"/><text x="200" y="246">long street facade (≈ 5 houses: Medená 21 - 29)</text>
       <line x1="378" y1="230" x2="378" y2="40" class="dim"/><text x="378" y="135" transform="rotate(-90 378 135)">8 floors</text>
-      <text x="200" y="30" class="note">balcony bands · shops on the ground floor</text>`
+      <text x="200" y="30" class="note">balcony bands, shops on the ground floor</text>`
   }
 };
 document.querySelectorAll("[data-draw]").forEach(box => {
