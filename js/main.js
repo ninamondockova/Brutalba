@@ -7,7 +7,7 @@
      2. Archive: build rows from data, search, filter, accordion
      3. Live sundial (only on sundial.html)
      4. Interactive map (frontpage + mini map on each place page)
-     9. Audio guide, 10. On-site rewards, 11. Share  (ideas from the user survey)
+     9. Audio guide, 10. Share  (ideas from the user survey)
    ========================================================= */
 
 /* ---------- 1. RESPONSIVE NAVIGATION ---------- */
@@ -532,7 +532,7 @@ function speakFallback(i, btn) {
 
 const audioBtn = document.querySelector("[data-audio]");
 if (audioBtn) {
-  const here = Number((document.querySelector("[data-checkin]") || {}).dataset?.checkin || 0);
+  const here = Number(audioBtn.dataset.audio || 0);
   const status = document.querySelector(".audio-status");
   const probe = new Audio(AUDIO_FILES[here]);
   probe.preload = "metadata";
@@ -544,56 +544,7 @@ if (audioBtn) {
   window.addEventListener("pagehide", () => { if (guideAudio) guideAudio.pause(); });
 }
 
-/* ---------- 10. ON-SITE REWARDS (all pages) ---------- */
-// Be at the place (closer than 250 m) and unlock a small discount nearby.
-// Prototype: the partner offers are illustrative.
-const REWARDS = [
-  { off: "-5 %", where: "Café near the Sundial", code: "BRUTALBA-SUN5" },
-  { off: "-5 %", where: "Café near Medená", code: "BRUTALBA-MED5" },
-  { off: "-5 %", where: "Bistro at Kamenné námestie", code: "BRUTALBA-VEN5" }
-];
-const REWARD_KEY = "brutalba-rewards";
-function getRewards() { try { return JSON.parse(localStorage.getItem(REWARD_KEY)) || []; } catch (e) { return []; } }
-function saveRewards(list) { try { localStorage.setItem(REWARD_KEY, JSON.stringify(list)); } catch (e) {} }
-
-function drawRewards() {
-  const got = getRewards();
-  document.querySelectorAll("[data-reward]").forEach(li => {
-    const i = Number(li.dataset.reward), on = got.includes(i);
-    li.classList.toggle("got", on);
-    li.querySelector("em").textContent = on ? REWARDS[i].code : "Locked";
-  });
-  document.querySelectorAll("[data-checkin]").forEach(btn => {
-    const i = Number(btn.dataset.checkin), on = got.includes(i);
-    btn.classList.toggle("on", on);
-    btn.textContent = on ? `✓ ${REWARDS[i].off} unlocked.` : `Unlock ${REWARDS[i].off}.`;
-  });
-}
-drawRewards();
-
-document.querySelectorAll("[data-checkin]").forEach(btn => {
-  const i = Number(btn.dataset.checkin);
-  const msg = document.querySelector(".reward-msg");
-  btn.addEventListener("click", () => {
-    if (getRewards().includes(i)) { if (msg) msg.textContent = `Your code: ${REWARDS[i].code}, ${REWARDS[i].where}.`; return; }
-    if (!navigator.geolocation) { if (msg) msg.textContent = "Your device can't share its location."; return; }
-    if (msg) msg.textContent = "Checking where you are";
-    navigator.geolocation.getCurrentPosition(pos => {
-      const p = places[i];
-      const meters = window.L ? L.latLng(pos.coords.latitude, pos.coords.longitude).distanceTo([p.lat, p.lng]) : 9e9;
-      if (meters <= 250) {
-        saveRewards([...getRewards(), i]);
-        drawRewards();
-        if (msg) msg.textContent = `Unlocked! ${REWARDS[i].off} at ${REWARDS[i].where}. Show the code: ${REWARDS[i].code}.`;
-      } else if (msg) {
-        msg.textContent = `You are ${(meters / 1000).toFixed(1)} km away. Come closer than 250 m to unlock the discount.`;
-      }
-    }, () => { if (msg) msg.textContent = "Allow location in your browser to unlock the discount."; },
-    { enableHighAccuracy: true, timeout: 10000 });
-  });
-});
-
-/* ---------- 11. SHARE WITH FRIENDS ---------- */
+/* ---------- 10. SHARE WITH FRIENDS ---------- */
 // Survey: people find places through friends, Instagram and TikTok (R2, R3, R5, R7, R8)
 document.querySelectorAll("[data-share]").forEach(btn => {
   btn.addEventListener("click", async () => {
