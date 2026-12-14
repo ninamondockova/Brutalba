@@ -4,7 +4,6 @@
      B. Routes with stations + step-by-step navigation (frontpage map)
      C. Drawings: sketch + technical drawing of each place (SVG)
      D. Interactive 3D model of each place (Three.js)
-     E. Mascot "Betónik"
      F. Explore button that follows the mouse, G. Blueprint mode, H. Soundscape
    Loaded after main.js, so it can use places, brutalMap, brutalMarkers.
    ========================================================= */
@@ -96,7 +95,7 @@ if (typeof brutalMap !== "undefined" && brutalMap && document.getElementById("ro
       if (current === r) { current = null; panel.hidden = true; return; }   // second click hides the route
       current = r; step = 0;
       line = L.polyline(routes[r].stops.map(i => [places[i].lat, places[i].lng]),
-        { color: "#D94B32", weight: 4, opacity: .9, lineCap: "square" }).addTo(map);
+        { color: "#000", weight: 3, dashArray: "2 8", lineCap: "square" }).addTo(map);
       draw();
     });
   });
@@ -315,45 +314,6 @@ if (modelBox && window.THREE) {
 } else if (modelBox) {
   modelBox.innerHTML = '<p class="spaced grey" style="padding:20px">The 3D model needs an internet connection.</p>';
 }
-
-/* ---------- E. MASCOT "BETÓNIK" ---------- */
-// Survey: "a mascot, a well-designed map" (R7). A little block of raw concrete with tie-hole eyes.
-(function () {
-  const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
-  const tips = {
-    index: ["Hi, I'm Betónik - a piece of raw concrete. Click me any time!", "Try the routes on the map - I'll read every stop to you.", "Collect all three stamps. They only work on the spot!", "Brutalism comes from béton brut - raw concrete. Like me."],
-    sundial: ["I tell the time only when the sun is out. Very relaxing.", "Come on a sunny day between 7 and 17 - then the shadow works.", "Drag the 3D model to see where the rod points: to the North Star.", "Climbers use my back side. Please don't climb on the front!"],
-    medena: ["People live here - be quiet and look from the pavement.", "Count the balcony bands. I got to seven.", "Same architect as the upside-down pyramid. Walk there next - 5 minutes!", "Spin the 3D model to see how the bands wrap the block."],
-    vents: ["These three are breathing for Prior. Shhh.", "Look at the travertine ring - the same stone as on the whole Prior.", "Watch out for cars, this is a car park.", "Each of us has two mouths - one breathes to the car park, one to the wall."]
-  }[page] || ["Hi, I'm Betónik!"];
-  const el = document.createElement("div");
-  el.className = "mascot";
-  el.innerHTML = `
-    <p class="mascot-bubble spaced" role="status" hidden></p>
-    <button class="mascot-btn" aria-label="Betónik the mascot - show a tip">
-      <svg viewBox="0 0 64 70" aria-hidden="true">
-        <rect x="8" y="6" width="48" height="48" fill="#bdbab4" stroke="#111" stroke-width="2.5"/>
-        <path d="M8 6 L18 0 L64 0 L56 6 Z M56 6 L64 0 L64 46 L56 54 Z" fill="#8c8a85" stroke="#111" stroke-width="2"/>
-        <circle cx="16" cy="14" r="1.4" fill="#555"/><circle cx="48" cy="14" r="1.4" fill="#555"/><circle cx="16" cy="46" r="1.4" fill="#555"/><circle cx="48" cy="46" r="1.4" fill="#555"/>
-        <circle class="eye" cx="24" cy="27" r="4" fill="#111"/><circle class="eye" cx="40" cy="27" r="4" fill="#111"/>
-        <path d="M25 39 Q32 44 39 39" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
-        <rect x="18" y="54" width="7" height="12" fill="#111"/><rect x="39" y="54" width="7" height="12" fill="#111"/>
-      </svg>
-    </button>`;
-  document.body.appendChild(el);
-  const bubble = el.querySelector(".mascot-bubble");
-  let n = 0, timer = null;
-  const show = () => {
-    bubble.textContent = tips[n % tips.length]; n++;
-    bubble.hidden = false;
-    clearTimeout(timer); timer = setTimeout(() => { bubble.hidden = true; }, 7000);
-  };
-  el.querySelector(".mascot-btn").addEventListener("click", show);
-  let seen = false;
-  try { seen = sessionStorage.getItem("betonik-" + page) === "1"; sessionStorage.setItem("betonik-" + page, "1"); } catch (e) {}
-  if (!seen) setTimeout(show, 2500);
-})();
-
 
 /* ---------- F. EXPLORE BUTTON - follows the mouse a little (magnetic) ---------- */
 const explore = document.querySelector(".explore");

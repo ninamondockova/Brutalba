@@ -16,8 +16,8 @@ Designed & coded by Nina Mondočková.
 - Interactive map (Leaflet) with recommended walking routes, stations and navigation
 - Audio guide (read aloud by the browser), stamp collecting, sharing
 - Accessibility info, history timeline, sketch → drawing → interactive 3D model (Three.js) for each place
-- Live sundial, archive database (search, filters, random discovery), mascot Betónik
-- Concrete cursor, hover reveal photos, blueprint mode, city soundscape (Web Audio)
+- Live sundial, archive database (search, filters, random discovery)
+- Blueprint mode and city soundscape (Web Audio) on the place pages
 
 ## Run it
 Open `index.html` in a browser, or serve the folder (e.g. `python3 -m http.server 8000`).

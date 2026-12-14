@@ -44,45 +44,35 @@ if (track) track.addEventListener("scroll", updateLogo, { passive: true });
 updateLogo();
 
 /* ---------- 2. ARCHIVE (frontpage only) ---------- */
-// A small database of public art around the three hidden places.
-// Data + photos: umeniemesta.sk (Galéria mesta Bratislavy). One object = one work.
-const U = "https://umeniemesta.sk/storage/media/";
+// Data for the wider archive. One object = one building.
 const buildings = [
-  { name: "Drinking Doves", years: "1981 - 1982", arch: "Ambróz Balážik", where: "Sad Janka Kráľa, Petržalka", type: "Fountain", tags: ["fountain"],
-    material: "Hydronalium, concrete, white concrete, travertine",
-    text: "A fountain in the south-east corner of the park, in the middle of a round paved resting place framed by a low wall with a wooden bench. Ten minutes' walk from the Sundial.",
-    img: U + "1514/YFDUXGlJY03EF00qHUo9anU4ttYqv_lUpOBEK3K-nTc.jpeg", url: "https://umeniemesta.sk/diela/recG2OMbPn9XsoxRk" },
-  { name: "Clock with Chimes", years: "1968 - 1969", arch: "Jaroslav Kočiš", where: "Dunajská 3, Old Town", type: "On a building", tags: ["building"],
-    material: "Spiš travertine, copper sheet",
-    text: "The clock with chimes on the facade of the triangular Prior department store (today Tesco), opened in 1968. The Vents stand just behind the same building.",
-    img: U + "826/responsive-images/CMXAeGsbHseVwUDN-qdxUOQXctgc09COala-nMrRJ6U___media_library_original_1495_999.jpeg", url: "https://umeniemesta.sk/diela/recdytWR06dMAo4Wt" },
-  { name: "Springs", years: "1974", arch: "Juraj Hovorka", where: "Bôrik, Old Town", type: "Fountain", tags: ["fountain"],
-    material: "Syenite",
-    text: "A fountain in the garden of Bôrik - in socialist times the hotel of the party elite, built by Štefan Svetko and Štefan Ďurkovič (Svetko also designed the block on Medená). The fountain no longer works.",
-    img: U + "822/responsive-images/8Jyk6Y2GknUonfPFHBVozLoNwDgIaVlXAiAp-A0z-8M___media_library_original_1344_1791.jpeg", url: "https://umeniemesta.sk/diela/recpxFCRWtqM6OPoR" },
-  { name: "Set of four reliefs", years: "1969 - 1971", arch: "Juraj Rusňák", where: "Main Railway Station", type: "Relief", tags: ["relief", "building"],
-    material: "White concrete",
-    text: "Four abstract reliefs cast in white concrete on a concrete wall at Bratislava Main Railway Station - the first concrete art many visitors see.",
-    img: U + "1471/ejcW6X6eHRo2kMKh9IGo1lWv7Y3C1lcQvHOyr8uUMgE.jpeg", url: "https://umeniemesta.sk/diela/recLEtCKEyzKfZ0as" },
-  { name: "Family", years: "1967", arch: "Rudolf Uher", where: "Bernolákova 1, Old Town", type: "Sculpture", tags: ["sculpture"],
-    material: "Travertine, stone",
-    text: "A carved travertine sculpture in front of the Jur Hronec student dormitory, on the paved area west of the entrance.",
-    img: U + "641/responsive-images/sVHn_CYeAVtH2EjfoMlq5s9dTxiPNl04sEuVgKC-VjA___media_library_original_1495_999.jpeg", url: "https://umeniemesta.sk/diela/recNuwyZyuY1CAEmf" },
-  { name: "Fountain", years: "1980", arch: "Juraj Gavula", where: "Majakovského 9, Old Town", type: "Fountain", tags: ["fountain"],
-    material: "Travertine, andesite, metal",
-    text: "Elementary stone shapes among trees in the park of the former House of the Socialist Youth Union.",
-    img: U + "1439/R90JnGVJPjR8lO8uVUdRIaPEkC25Xn1cPae4AwinNHg.jpeg", url: "https://umeniemesta.sk/diela/recaXYPxMmX8Mv8xW" },
-  { name: "Earth", years: "1965 - 1972", arch: "Juraj Hovorka, Jaroslav Kočiš", where: "Dúbravská cesta 9, SAV campus", type: "Sculpture", tags: ["sculpture", "building"],
-    material: "Hydronalium, stainless steel, concrete",
-    text: "A huge perforated metal sphere opposite the main entrance of the Slovak Academy of Sciences. Stand below it and look up through the object.",
-    img: U + "603/responsive-images/g-E1iinw_L3POd4fL1WwXArfv2DkCfCL3icEByUN0t4___media_library_original_961_1281.jpeg", url: "https://umeniemesta.sk/diela/recLze7qv3kQikqRb" },
-  { name: "Columbarium", years: "1967", arch: "Ferdinand Milučký", where: "Hodonínska 44, Crematorium", type: "Memorial", tags: ["building"],
-    material: "Concrete",
-    text: "A monumental concrete wave on the meadow below the urn grove of the Bratislava Crematorium - landscape, architecture and sculpture in one gesture.",
-    img: U + "921/responsive-images/Z2Ete8O4Xxf6YTrHQaWNWLL9PYqrHyAw5SBaXfBE9ws___media_library_original_1338_892.jpeg", url: "https://umeniemesta.sk/diela/recIBaXYBXXvrSM7w" },
-  { name: "Geometric reliefs", years: "-", arch: "-", where: "Bulíkova, Petržalka", type: "Relief", tags: ["relief", "building"],
-    material: "-",
-    text: "Geometric reliefs on Bulíkova street in Petržalka. Research in progress - photo and facts coming soon.", img: "", url: "" }
+  // --- Public art & smaller works from my research (umeniemesta.sk) - tagged "art" ---
+  { name: "Drinking Doves", years: "1977 - 1983", arch: "Park renovation: Alfonz Torma", tags: ["standing", "art"],
+    text: "Monumental fountain in the south-east corner of Sad Janka Kráľa, Petržalka, added during the park's renovation by landscape architect Alfonz Torma.",
+    url: "https://umeniemesta.sk/en/artworks/recG2OMbPn9XsoxRk" },
+  { name: "Kolumbárium", years: "-", arch: "-", tags: ["standing", "art"],
+    text: "A monumental concrete wave joining landscape, architecture and sculpture - originally a columbarium for the urns of state figures.",
+    url: "https://umeniemesta.sk/diela/recIBaXYBXXvrSM7w" },
+  { name: "Clock with Chimes", years: "1968", arch: "On Prior by Ivan Matušík", tags: ["standing", "art"],
+    text: "Clock with chimes on the triangular Prior department store (today Tesco), which opened in November 1968 on Kamenné námestie.",
+    url: "https://umeniemesta.sk/en/artworks/recdytWR06dMAo4Wt" },
+  { name: "Set of four reliefs", years: "1969 - 1971", arch: "Juraj Rusňák, Ladislav Prümmer", tags: ["standing", "art"],
+    text: "Four abstract reliefs in artificial stone at Bratislava Main Railway Station.",
+    url: "https://umeniemesta.sk/en/artworks/recLEtCKEyzKfZ0as" },
+  { name: "Earth", years: "-", arch: "-", tags: ["standing", "art"],
+    text: "A huge perforated sphere made of hydronalium (a metal alloy). Stand below it and look up through the object.",
+    url: "https://umeniemesta.sk/en/artworks/recLze7qv3kQikqRb" },
+  { name: "Family", years: "-", arch: "-", tags: ["standing", "art"],
+    text: "Sculpture in front of the Jur Hronec student dormitory on Bernolákova street, together with a bust of Jur Hronec.",
+    url: "https://umeniemesta.sk/en/artworks/recNuwyZyuY1CAEmf" },
+  { name: "Fountain", years: "-", arch: "Juraj Gavula", tags: ["standing", "art"],
+    text: "Elementary shapes among trees in the park of the former House of the Socialist Youth Union (SZM). Running again every summer since 2021.",
+    url: "https://umeniemesta.sk/en/artworks/recaXYPxMmX8Mv8xW" },
+  { name: "Springs", years: "-", arch: "-", tags: ["standing", "art"],
+    text: "Water feature at Bôrik - during socialism the main hotel of the party apparatus, today a government hotel.",
+    url: "https://umeniemesta.sk/en/artworks/recpxFCRWtqM6OPoR" },
+  { name: "Geometric reliefs", years: "-", arch: "-", tags: ["standing", "art"],
+    text: "Geometric reliefs on Bulíkova street, Petržalka. [photo + facts to add]" }
 ];
 
 const rows = document.getElementById("rows");
@@ -90,32 +80,21 @@ const rows = document.getElementById("rows");
 if (rows) {
   const pad = n => String(n).padStart(2, "0"); // 3 -> "03"
 
-  // Build one row per work. The <button> opens the accordion with photo + context.
+  // Build one row per building. The <button> opens the accordion text.
   rows.innerHTML = buildings.map((b, i) => `
-    <article class="row" data-tags="${b.tags.join(" ")}"
-             data-search="${(b.name + " " + b.arch + " " + b.years + " " + b.where + " " + b.type).toLowerCase()}">
+    <article class="row ${b.tags.includes("demolished") ? "gone" : ""}"
+             data-tags="${b.tags.join(" ")}"
+             data-search="${(b.name + " " + b.arch + " " + b.years).toLowerCase()}">
       <button aria-expanded="false" aria-controls="more${i}">
-        <span class="rn mono">${pad(i + 1)}</span>
+        <span class="rn tiny grey">(${pad(i + 1)})</span>
         <span class="rname">${b.name}.</span>
-        <span class="ryear mono">${b.years}</span>
-        <span class="rarch mono">${b.arch}</span>
-        <span class="rwhere mono">${b.where}</span>
-        <span class="rtype mono">${b.type}</span>
-        ${b.img ? `<img class="rthumb" src="${b.img}" alt="" loading="lazy">` : '<span class="rthumb none"></span>'}
+        <span class="ryear tiny grey">${b.years}</span>
+        <span class="rarch spaced grey">${b.arch}</span>
       </button>
-      <div class="text" id="more${i}">
-        <div class="rdetail">
-          ${b.img ? `<img src="${b.img}" alt="${b.name}" loading="lazy">` : ""}
-          <div>
-            <p class="spaced">${b.text}</p>
-            <dl class="spec mono"><div><dt>Material</dt><dd>${b.material}</dd></div><div><dt>Location</dt><dd>${b.where}</dd></div></dl>
-            ${b.url ? `<a class="src-link mono" href="${b.url}" target="_blank" rel="noopener">Source: umeniemesta.sk ↗</a>` : ""}
-          </div>
-        </div>
-      </div>
+      <div class="text" id="more${i}"><p class="spaced">${b.text}${b.url ? ` <a class="tiny src-link" href="${b.url}" target="_blank" rel="noopener">Source ↗</a>` : ""}</p></div>
     </article>`).join("");
 
-  // Accordion: open / close a row
+  // Accordion: open / close the text of a row
   rows.addEventListener("click", e => {
     const btn = e.target.closest(".row > button");
     if (!btn) return;
@@ -140,12 +119,12 @@ if (rows) {
       row.classList.toggle("hide", !ok);
       if (ok) shown++;
     });
-    count.textContent = pad(shown);
-    noResults.classList.toggle("show", shown === 0);
+    count.textContent = pad(shown);                  // update the number in the heading
+    noResults.classList.toggle("show", shown === 0);  // message when nothing matches
   }
 
   q.addEventListener("input", applyFilters);
-  applyFilters();
+  applyFilters(); // set the correct count on page load
 
   document.querySelectorAll("[data-f]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -153,21 +132,6 @@ if (rows) {
       document.querySelectorAll("[data-f]").forEach(b => b.classList.toggle("on", b === btn));
       applyFilters();
     });
-  });
-
-  // Random discovery: open one random work from the archive
-  const randomBtn = document.querySelector("[data-random]");
-  if (randomBtn) randomBtn.addEventListener("click", () => {
-    q.value = ""; filter = "all";
-    document.querySelectorAll("[data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === "all"));
-    applyFilters();
-    const all = [...rows.querySelectorAll(".row")].filter(r => r.querySelector(".rthumb:not(.none)"));
-    rows.querySelectorAll(".row.open").forEach(r => { r.classList.remove("open"); r.querySelector("button").setAttribute("aria-expanded", "false"); });
-    const pick = all[Math.floor(Math.random() * all.length)];
-    pick.classList.add("open", "flash");
-    pick.querySelector("button").setAttribute("aria-expanded", "true");
-    pick.scrollIntoView({ behavior: "smooth", block: "center" });
-    setTimeout(() => pick.classList.remove("flash"), 1200);
   });
 }
 
@@ -299,20 +263,15 @@ if (mapBox && window.L) {
     const here = i === focus;
     const icon = L.divIcon({
       className: "pin" + (focus !== null && !here ? " pin-dim" : "") + (here ? " pin-here" : ""),
-      html: `<span>${pad2(i + 1)}</span><em>${p.name.replace("The ", "").replace(".", "")}</em>`,
-      iconSize: here ? [44, 44] : [36, 36],
-      iconAnchor: here ? [22, 22] : [18, 18]
+      html: `<span>${pad2(i + 1)}</span>`,
+      iconSize: here ? [44, 44] : [34, 34],
+      iconAnchor: here ? [22, 22] : [17, 17]
     });
     const link = here ? "" : `<a href="${p.page}">Open place →</a>`;
     return L.marker([p.lat, p.lng], { icon, title: p.name, keyboard: true })
       .addTo(map)
       .bindPopup(`<img src="${p.img}" alt="" loading="lazy"><b>${p.name}</b><span>${p.where}</span><span class="gps">GPS ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</span>${link}<a href="${directions(p)}" target="_blank" rel="noopener">Walk there ↗</a>`, { maxWidth: 220, minWidth: 200 });
   });
-
-  // clicking a marker highlights the same place in the list next to the map
-  brutalMarkers.forEach((m, i) => m.on("click", () => {
-    document.querySelectorAll("#mapList button").forEach(b => b.classList.toggle("on", Number(b.dataset.place) === i));
-  }));
 
   // 4. starting view
   const all = L.latLngBounds(places.map(p => [p.lat, p.lng]));

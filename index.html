@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Brutalba. - Hidden places of concrete Bratislava</title>
   <meta name="description" content="Three hidden places of brutalist Bratislava: a monumental sundial in Petržalka, a residential block on Medená street and the concrete vents behind Prior.">
-  <!-- fonts saved in the project (fonts/): Archivo (headlines), Inter (text), IBM Plex Mono (technical data) -->
-  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Archivo (headlines) + Space Mono (text) -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Unbounded:wght@900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <!-- Leaflet: small open-source library for the interactive map (OpenStreetMap data) -->
   <link rel="stylesheet" href="js/vendor/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
@@ -29,7 +31,6 @@
       <li><a href="#archive">Archive.</a></li>
     </ul>
   </nav>
-  <button class="sound-btn tiny" data-sound aria-pressed="false">Sound: off</button>
   <span class="count tiny">03 hidden places</span>
 </header>
 
@@ -37,24 +38,12 @@
 <main class="hscroll" id="track">
   <!-- ===== HERO - first screen (poster style) ===== -->
   <section class="hero panel" aria-labelledby="heroTitle">
-    <!-- giant asymmetric title: the photo cuts into "TAL" (it sits behind the photo, BRU + BA. sit in front) -->
-    <h1 id="heroTitle" aria-label="Brutalba."><span class="l1" aria-hidden="true">BRU</span><span class="l2" aria-hidden="true">TAL</span><span class="l3" aria-hidden="true">BA.</span></h1>
-
-    <!-- small technical data, like on an architectural drawing -->
-    <dl class="hero-data mono">
-      <div><dt>Lat / Lon</dt><dd>48°08' N / 17°06' E</dd></div>
-      <div><dt>City</dt><dd>Bratislava, SK</dd></div>
-      <div><dt>Places</dt><dd>03 hidden</dd></div>
-      <div><dt>Material</dt><dd>Béton brut</dd></div>
-    </dl>
-
+    <!-- the name is split into 3 stacked lines so it reads big and clear next to the photo -->
+    <h1 id="heroTitle" aria-label="Brutalba."><span aria-hidden="true">BRU</span><span aria-hidden="true">TAL</span><span aria-hidden="true">BA.</span></h1>
     <div class="intro-txt">
       <p class="ruled">Hidden in concrete.<br>Three places, one city.<br>A different perspective.</p>
+      <a class="arrow" href="#places">explore</a>
     </div>
-
-    <!-- big round "Explore" button - follows the mouse a little (js/extras.js part F) -->
-    <a class="explore" href="#places" aria-label="Explore the three hidden places"><span class="explore-txt">Explore</span><span class="explore-arrow" aria-hidden="true">↓</span></a>
-
     <div class="collage">
       <!-- photo with parallax (part 6) and clickable details (part 7) -->
       <figure class="photo parallax">
@@ -76,42 +65,33 @@
 
   <!-- ===== THE 3 HIDDEN PLACES - each links to its own subpage ===== -->
   <section class="places" id="places" aria-label="The three hidden places">
-    <a class="place panel place--sundial" href="sundial.html">
-      <span class="big-num" aria-hidden="true">01</span>
-      <figure class="strip reveal"><img src="https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" alt="The curved concrete dial and steel stylus of the Petržalka sundial" loading="lazy"><img class="alt" src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" alt="The sundial between trees, seen from the front" loading="lazy"><figcaption class="credit">Photos: Matej Hakár, 2024, umeniemesta.sk</figcaption></figure>
+    <a class="place panel" href="sundial.html">
+      <figure class="strip"><img src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" alt="The concrete sundial by Štefan Prokop on Dolnozemská cesta, Petržalka" loading="lazy"><figcaption class="credit">Photo: Matej Hakár, 2024, umeniemesta.sk</figcaption></figure>
       <div class="body">
-        <p class="kicker mono">Hidden place 01 / 03</p>
-        <h3 class="slab">The Sundial.</h3>
-        <p class="spaced">A giant concrete sundial by the road next to Prístavný most - the largest in Slovakia. It still tells the time, if the sun is out.</p>
-        <dl class="spec mono"><div><dt>Year</dt><dd>1988</dd></div><div><dt>Author</dt><dd>Štefan Prokop</dd></div><div><dt>Type</dt><dd>Equatorial sundial, sculpture</dd></div></dl>
-        <p class="meta mono">Dolnozemská cesta, Petržalka</p>
-        <span class="more">Open place <span aria-hidden="true">→</span></span>
+        <div class="head"><span class="tiny grey">(01)</span><h3 class="slab">The Sundial.</h3></div>
+        <p class="spaced">A giant concrete sundial by the road next to Prístavný most - often called the largest in Slovakia. It still tells the time, if the sun is out.</p>
+        <p class="meta tiny grey">Dolnozemská cesta, Petržalka</p>
+        <span class="more tiny">Open</span>
       </div>
     </a>
 
-    <a class="place panel place--medena" href="medena.html">
-      <span class="big-num" aria-hidden="true">02</span>
-      <figure class="strip reveal"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Meden%C3%A1_03.jpg/1280px-Meden%C3%A1_03.jpg" alt="The 1969-1974 residential block on Medená street with its balconies" loading="lazy"><img class="alt" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Meden%C3%A1_%282%29.jpg/1280px-Meden%C3%A1_%282%29.jpg" alt="Medená street with the long residential block" loading="lazy"><figcaption class="credit">Photos: Wizzard, Wikimedia Commons (CC BY-SA 4.0 / public domain)</figcaption></figure>
+    <a class="place panel" href="medena.html">
+      <figure class="strip"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Meden%C3%A1_%282%29.jpg/1280px-Meden%C3%A1_%282%29.jpg" alt="Medená street in the Old Town with its long residential block" loading="lazy"><figcaption class="credit">Photo: Wizzard, public domain, Wikimedia Commons</figcaption></figure>
       <div class="body">
-        <p class="kicker mono">Hidden place 02 / 03</p>
-        <h3 class="slab">The Block on Medená.</h3>
-        <p class="spaced">A residential building squeezed into a narrow Old Town street - by an architect of the upside-down pyramid.</p>
-        <dl class="spec mono"><div><dt>Year</dt><dd>1969 - 1974</dd></div><div><dt>Architects</dt><dd>Š. Svetko, J. Hauskrecht</dd></div><div><dt>Type</dt><dd>Residential block</dd></div></dl>
-        <p class="meta mono">Medená 21 - 29, Old Town</p>
-        <span class="more">Open place <span aria-hidden="true">→</span></span>
+        <div class="head"><span class="tiny grey">(02)</span><h3 class="slab">The Block on Medená.</h3></div>
+        <p class="spaced">A residential building from 1969 - 1974, squeezed into a narrow Old Town street - by an architect of the upside-down pyramid.</p>
+        <p class="meta tiny grey">Medená ulica, Old Town</p>
+        <span class="more tiny">Open</span>
       </div>
     </a>
 
-    <a class="place panel place--vents" href="vents.html">
-      <span class="big-num" aria-hidden="true">03</span>
-      <figure class="strip reveal"><img src="img/vents-card.jpg" alt="Three vents with T-shaped heads in front of the travertine wall of the former Prior" loading="lazy"><img class="alt" src="img/vents-night.jpg" alt="The three vents lit by street lamps at night" loading="lazy"></figure>
+    <a class="place panel" href="vents.html">
+      <figure class="strip"><img src="img/vents-card.jpg" alt="Three vents with T-shaped heads in front of the travertine wall of the former Prior" loading="lazy"></figure>
       <div class="body">
-        <p class="kicker mono">Hidden place 03 / 03</p>
-        <h3 class="slab">The Vents.</h3>
-        <p class="spaced">Monumental air vents in the car park behind the old Prior department store. Pure function that looks like sculpture.</p>
-        <dl class="spec mono"><div><dt>Year</dt><dd>1994 - 1999</dd></div><div><dt>Architect</dt><dd>Ivan Matušík</dd></div><div><dt>Type</dt><dd>Technical object, vents</dd></div></dl>
-        <p class="meta mono">Behind Prior, Kamenné námestie</p>
-        <span class="more">Open place <span aria-hidden="true">→</span></span>
+        <div class="head"><span class="tiny grey">(03)</span><h3 class="slab">The Vents.</h3></div>
+        <p class="spaced">Monumental concrete air vents in the car park behind the old Prior department store. Pure function that looks like sculpture.</p>
+        <p class="meta tiny grey">Behind Prior, Kamenné námestie</p>
+        <span class="more tiny">Open</span>
       </div>
     </a>
   </section>
@@ -122,9 +102,9 @@
       <h2 class="slab" id="mapTitle">The map.</h2>
       <p class="spaced">All three hidden places in one city. Pick a route and walk it stop by stop - every stop has a short audio story. Click the map to zoom with the scroll wheel.</p>
       <ol class="map-list" id="mapList">
-        <li><button data-place="0"><img class="thumb" src="https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" alt="" loading="lazy"><span class="num mono">01</span><b class="slab">The Sundial.</b><span class="tiny grey">Dolnozemská cesta, Petržalka <i class="dist"></i></span></button></li>
-        <li><button data-place="1"><img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Meden%C3%A1_03.jpg/330px-Meden%C3%A1_03.jpg" alt="" loading="lazy"><span class="num mono">02</span><b class="slab">The Block on Medená.</b><span class="tiny grey">Medená 21 - 29, Old Town <i class="dist"></i></span></button></li>
-        <li><button data-place="2"><img class="thumb" src="img/vents-card.jpg" alt="" loading="lazy"><span class="num mono">03</span><b class="slab">The Vents.</b><span class="tiny grey">Kamenné námestie, Old Town <i class="dist"></i></span></button></li>
+        <li><button data-place="0"><span class="tiny grey">(01)</span><b class="slab">The Sundial.</b><span class="tiny grey">Dolnozemská cesta, Petržalka <i class="dist"></i></span></button></li>
+        <li><button data-place="1"><span class="tiny grey">(02)</span><b class="slab">The Block on Medená.</b><span class="tiny grey">Medená 21 - 29, Old Town <i class="dist"></i></span></button></li>
+        <li><button data-place="2"><span class="tiny grey">(03)</span><b class="slab">The Vents.</b><span class="tiny grey">Kamenné námestie, Old Town <i class="dist"></i></span></button></li>
       </ol>
       <div class="map-actions">
         <button class="map-btn" data-map="all">Show all.</button>
@@ -151,29 +131,20 @@
   </section>
 
   <!-- ===== WIDER ARCHIVE (context) ===== -->
-  <!-- ===== THE ARCHIVE - a small database of concrete Bratislava (rows built in js/main.js part 2) ===== -->
   <section class="archive panel" id="archive" aria-labelledby="archiveTitle">
-    <div class="arch-head">
-      <p class="kicker mono">Database / public art 1965 - 1982</p>
-      <h2 class="slab" id="archiveTitle">The archive. <span class="count-num" id="cnt">09</span></h2>
-      <p class="spaced">The bigger concrete picture: smaller works of public art around the three hidden places. Click a row to open it.</p>
-    </div>
+    <h2 class="slab" id="archiveTitle">The archive. <span class="grey" id="cnt">09</span></h2>
+    <p class="spaced">The bigger concrete picture - smaller works of socialist-era public art around the three hidden places. Click a row to read more.</p>
     <div class="tools">
       <label class="visually-hidden" for="q">Search the archive</label>
-      <input id="q" type="search" placeholder="Search a work, author, place or year">
+      <input id="q" type="search" placeholder="Search a building, architect or year">
       <div class="filters" role="group" aria-label="Filter archive">
         <button data-f="all" class="on">All.</button>
-        <button data-f="fountain">Fountains.</button>
-        <button data-f="sculpture">Sculptures.</button>
-        <button data-f="relief">Reliefs.</button>
-        <button data-f="building">On buildings.</button>
+        <button data-f="art">Public art.</button>
       </div>
-      <button class="map-btn random-btn" data-random>Random discovery ↻</button>
     </div>
-    <div class="rows-head mono" aria-hidden="true"><span>No.</span><span>Work</span><span>Year</span><span>Author</span><span>Location</span><span>Type</span></div>
+    <!-- rows are built from the data array in js/main.js -->
     <div class="rows" id="rows"></div>
     <p class="spaced" id="nores">Nothing found. Try another word.</p>
-    <p class="mono arch-src">Data and photos: umeniemesta.sk (Galéria mesta Bratislavy).</p>
   </section>
   <footer class="panel">
   <span class="slab">Brutalba.</span>
