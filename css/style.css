@@ -631,3 +631,11 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .hero--video h1 { grid-column: 1 / 13; }
 }
 /* the header sits on white above the video; the small header logo stays hidden until scrolling (as before) */
+
+/* ---------- archive: fact list inside an opened row ---------- */
+.row.open .text { max-height: 900px; }
+.row .facts { display: grid; grid-template-columns: 90px 1fr; gap: 6px 16px; padding: 4px 0 16px 48px; max-width: 760px; margin: 0; }
+.row .facts dt { text-transform: uppercase; letter-spacing: .08em; color: var(--grey); font-size: 11px; padding-top: 2px; }
+.row .facts dd { font-size: 13px; line-height: 1.45; }
+.row .facts dd { margin: 0; text-transform: none; font-weight: 400; letter-spacing: 0; font-family: inherit; }
+@media (min-width: 900px) { .row .facts { padding-left: 76px; } }

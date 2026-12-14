@@ -46,33 +46,71 @@ updateLogo();
 /* ---------- 2. ARCHIVE (frontpage only) ---------- */
 // Data for the wider archive. One object = one building.
 const buildings = [
-  // --- Public art & smaller works from my research (umeniemesta.sk) - tagged "art" ---
-  { name: "Drinking Doves", years: "1977 - 1983", arch: "Park renovation: Alfonz Torma", tags: ["standing", "art"],
-    text: "Monumental fountain in the south-east corner of Sad Janka Kráľa, Petržalka, added during the park's renovation by landscape architect Alfonz Torma.",
+  // Facts from umeniemesta.sk (Bratislava City Art) and supissoch.sk (Súpis sôch).
+  // year, author, material, size, address, state, text = shown when a row is opened.
+  { name: "Drinking Doves", years: "1981 - 1982", arch: "Ambróz Balážik, Alfonz Torma", tags: ["standing", "art"],
+    material: "Hydronalium, concrete, white concrete, travertine",
+    size: "Basin 14.9 m wide, sculpture 3 m high",
+    address: "Sad Janka Kráľa, south-east corner, Krasovského ulica, Petržalka",
+    state: "Preserved, but the fountain no longer runs. Sprayed with graffiti.",
+    text: "Three stylised doves drink from a chalice in the middle of a round basin. The water once shot up to 5 m and ran down a white concrete relief on the bottom of the pool. Made during the 1977 - 1983 renovation of the oldest public park in Central Europe.",
     url: "https://umeniemesta.sk/en/artworks/recG2OMbPn9XsoxRk" },
-  { name: "Kolumbárium", years: "-", arch: "-", tags: ["standing", "art"],
-    text: "A monumental concrete wave joining landscape, architecture and sculpture - originally a columbarium for the urns of state figures.",
+  { name: "Columbarium", years: "1967", arch: "Ferdinand Milučký", tags: ["standing", "art"],
+    material: "Concrete, cast and masonry",
+    size: "Not documented",
+    address: "Hodonínska 44, meadow below the Urn Grove at the Crematorium",
+    state: "Intact, needs an expert assessment. National cultural monument.",
+    text: "A long concrete wave where landscape, architecture and sculpture meet. It was planned for the urns of state officials and for memorial ceremonies, but it was never used that way. Milučký shaped it after the terrain and the forest instead of the other way round.",
     url: "https://umeniemesta.sk/diela/recIBaXYBXXvrSM7w" },
-  { name: "Clock with Chimes", years: "1968", arch: "On Prior by Ivan Matušík", tags: ["standing", "art"],
-    text: "Clock with chimes on the triangular Prior department store (today Tesco), which opened in November 1968 on Kamenné námestie.",
+  { name: "Clock with Chimes", years: "1968 - 1969", arch: "Jaroslav Kočiš, Ivan Matušík", tags: ["standing", "art"],
+    material: "Spiš travertine, copper sheet",
+    size: "12 bells in 3 rows of 4",
+    address: "Former Prior department store (today Tesco), Dunajská 3, Old Town",
+    state: "Preserved, good condition. The copper hands were painted later.",
+    text: "Twelve bells hang above a clock face made of a circle inside a square, set in polished and rough travertine. The chimes were finished in January 1969 and bring sound into the strict modernist facade of Prior. Right next to our third hidden place, the Vents.",
     url: "https://umeniemesta.sk/en/artworks/recdytWR06dMAo4Wt" },
   { name: "Set of four reliefs", years: "1969 - 1971", arch: "Juraj Rusňák, Ladislav Prümmer", tags: ["standing", "art"],
-    text: "Four abstract reliefs in artificial stone at Bratislava Main Railway Station.",
+    material: "White concrete (artificial stone), cast",
+    size: "1 × 200 × 390 cm, 3 × 200 × 200 cm",
+    address: "Main Railway Station, Námestie Franza Liszta, Old Town",
+    state: "Restored and cleaned, good condition.",
+    text: "Four abstract reliefs placed in an irregular rhythm along a concrete wall. Their patterns look like labyrinths or insect tunnels, half strict geometry, half chance. They also lead the way towards the post office building.",
     url: "https://umeniemesta.sk/en/artworks/recLEtCKEyzKfZ0as" },
-  { name: "Earth", years: "-", arch: "-", tags: ["standing", "art"],
-    text: "A huge perforated sphere made of hydronalium (a metal alloy). Stand below it and look up through the object.",
+  { name: "Earth", years: "1965 - 1972", arch: "Juraj Hovorka, Jaroslav Kočiš", tags: ["standing", "art"],
+    material: "Hydronalium, stainless steel, concrete",
+    size: "Over 5 m high, the sphere weighs about 1.3 t",
+    address: "Slovak Academy of Sciences, Dúbravská cesta 9, opposite the main entrance",
+    state: "Preserved.",
+    text: "A perforated metal sphere with relief details on a slim steel and concrete column. It came out of a competition for the 20th anniversary of the liberation of Czechoslovakia. At first it was meant to stand in a pond.",
     url: "https://umeniemesta.sk/en/artworks/recLze7qv3kQikqRb" },
-  { name: "Family", years: "-", arch: "-", tags: ["standing", "art"],
-    text: "Sculpture in front of the Jur Hronec student dormitory on Bernolákova street, together with a bust of Jur Hronec.",
+  { name: "Family", years: "1967", arch: "Rudolf Uher", tags: ["standing", "art"],
+    material: "Travertine, carved",
+    size: "191 × 286 × 158 cm, on a 60 cm pedestal",
+    address: "Jur Hronec dormitory, Bernolákova 1, Old Town",
+    state: "Preserved, the stone is weathered and dirty.",
+    text: "Three cube-like, almost abstract shapes on a travertine pedestal, next to the bust of Jur Hronec. Since the car park grew, the sculpture stands on a small island between parked cars and is hard to see. (The source also gives 1976 as the year.)",
     url: "https://umeniemesta.sk/en/artworks/recNuwyZyuY1CAEmf" },
-  { name: "Fountain", years: "-", arch: "Juraj Gavula", tags: ["standing", "art"],
-    text: "Elementary shapes among trees in the park of the former House of the Socialist Youth Union (SZM). Running again every summer since 2021.",
+  { name: "Fountain", years: "1980", arch: "Juraj Gavula, Peter Csellágh", tags: ["standing", "art"],
+    material: "Travertine, andesite, metal",
+    size: "Not documented",
+    address: "Park of the former House of the Socialist Youth Union, Majakovského 9",
+    state: "Working. Renovated in 2021, runs every summer.",
+    text: "A travertine sphere, a symbol of the Earth and the cosmos, sits on an andesite platform above a rectangular pool. The emblem of the Socialist Youth Union was taken off the sphere in the 1990s, only its frame is left.",
     url: "https://umeniemesta.sk/en/artworks/recaXYPxMmX8Mv8xW" },
-  { name: "Springs", years: "-", arch: "-", tags: ["standing", "art"],
-    text: "Water feature at Bôrik - during socialism the main hotel of the party apparatus, today a government hotel.",
+  { name: "Springs", years: "1974", arch: "Juraj Hovorka", tags: ["standing", "art"],
+    material: "Black syenite, cut and polished",
+    size: "2 stelae of 3 stone segments",
+    address: "Garden of the Bôrik hotel, Bôrik 15",
+    state: "Good condition, the water system probably does not work.",
+    text: "Two polished stone stelae with a gap between them, like a riverbed or the mouth of a cave. Reliefs of intertwined streams run over the surface. Bôrik was the hotel of party officials during socialism, today it is used by the government.",
     url: "https://umeniemesta.sk/en/artworks/recpxFCRWtqM6OPoR" },
-  { name: "Geometric reliefs", years: "-", arch: "-", tags: ["standing", "art"],
-    text: "Geometric reliefs on Bulíkova street, Petržalka. [photo + facts to add]" }
+  { name: "Geometric reliefs", years: "Late 1970s", arch: "Author unknown", tags: ["standing", "art"],
+    material: "Concrete",
+    size: "4 × 255 × 120 cm",
+    address: "Bulíkova 27, Petržalka",
+    state: "Preserved.",
+    text: "Four concrete panels with geometric patterns on the housing estate. Typical decoration of Petržalka in the late 1970s, when plain panel buildings got their own small details. Not signed.",
+    url: "http://www.supissoch.sk/geometricke-reliefy/" }
 ];
 
 const rows = document.getElementById("rows");
@@ -84,14 +122,24 @@ if (rows) {
   rows.innerHTML = buildings.map((b, i) => `
     <article class="row ${b.tags.includes("demolished") ? "gone" : ""}"
              data-tags="${b.tags.join(" ")}"
-             data-search="${(b.name + " " + b.arch + " " + b.years).toLowerCase()}">
+             data-search="${[b.name, b.arch, b.years, b.material, b.address].join(" ").toLowerCase()}">
       <button aria-expanded="false" aria-controls="more${i}">
         <span class="rn tiny grey">(${pad(i + 1)})</span>
         <span class="rname">${b.name}.</span>
         <span class="ryear tiny grey">${b.years}</span>
         <span class="rarch spaced grey">${b.arch}</span>
       </button>
-      <div class="text" id="more${i}"><p class="spaced">${b.text}${b.url ? ` <a class="tiny src-link" href="${b.url}" target="_blank" rel="noopener">Source ↗</a>` : ""}</p></div>
+      <div class="text" id="more${i}">
+        <dl class="facts">
+          <dt>Year</dt><dd>${b.years}</dd>
+          <dt>Author</dt><dd>${b.arch}</dd>
+          <dt>Material</dt><dd>${b.material}</dd>
+          <dt>Size</dt><dd>${b.size}</dd>
+          <dt>Where</dt><dd>${b.address}</dd>
+          <dt>State</dt><dd>${b.state}</dd>
+        </dl>
+        <p class="spaced">${b.text}${b.url ? ` <a class="tiny src-link" href="${b.url}" target="_blank" rel="noopener">Source ↗</a>` : ""}</p>
+      </div>
     </article>`).join("");
 
   // Accordion: open / close the text of a row
