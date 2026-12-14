@@ -5,6 +5,7 @@
      C. Drawings: sketch + technical drawing of each place (SVG)
      D. Interactive 3D model of each place (Three.js)
      E. Mascot "Betónik"
+     F. Explore button that follows the mouse, G. Blueprint mode, H. Soundscape
    Loaded after main.js, so it can use places, brutalMap, brutalMarkers.
    ========================================================= */
 
@@ -95,7 +96,7 @@ if (typeof brutalMap !== "undefined" && brutalMap && document.getElementById("ro
       if (current === r) { current = null; panel.hidden = true; return; }   // second click hides the route
       current = r; step = 0;
       line = L.polyline(routes[r].stops.map(i => [places[i].lat, places[i].lng]),
-        { color: "#000", weight: 3, dashArray: "2 8", lineCap: "square" }).addTo(map);
+        { color: "#D94B32", weight: 4, opacity: .9, lineCap: "square" }).addTo(map);
       draw();
     });
   });
@@ -351,4 +352,68 @@ if (modelBox && window.THREE) {
   let seen = false;
   try { seen = sessionStorage.getItem("betonik-" + page) === "1"; sessionStorage.setItem("betonik-" + page, "1"); } catch (e) {}
   if (!seen) setTimeout(show, 2500);
+})();
+
+
+/* ---------- F. EXPLORE BUTTON - follows the mouse a little (magnetic) ---------- */
+const explore = document.querySelector(".explore");
+if (explore && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  explore.addEventListener("mousemove", e => {
+    const r = explore.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.25;
+    explore.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  explore.addEventListener("mouseleave", () => { explore.style.transform = ""; });
+}
+
+/* ---------- G. BLUEPRINT MODE - the photo turns into a technical drawing ---------- */
+document.querySelectorAll("[data-blueprint]").forEach(btn => {
+  const fig = btn.closest("figure");
+  btn.addEventListener("click", () => {
+    const on = fig.classList.toggle("bp-on");
+    btn.setAttribute("aria-pressed", on);
+    btn.textContent = on ? "Photo mode" : "Blueprint mode";
+  });
+});
+
+/* ---------- H. SOUNDSCAPE - quiet city sounds, made live in the browser (Web Audio) ---------- */
+// No audio files: a low filtered noise = traffic hum, plus now and then a distant tram passing.
+(function () {
+  const btns = document.querySelectorAll("[data-sound]");
+  if (!btns.length || !(window.AudioContext || window.webkitAudioContext)) { btns.forEach(b => b.hidden = true); return; }
+  let ctx = null, master = null, timer = null, on = false;
+
+  function noiseBuffer() {
+    const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } // brown noise
+    return buf;
+  }
+  function start() {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    const hum = ctx.createBufferSource(); hum.buffer = noiseBuffer(); hum.loop = true;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420;
+    hum.connect(lp).connect(master); hum.start();
+    master.gain.linearRampToValueAtTime(0.22, ctx.currentTime + 1.5);
+    const passBy = () => {                       // a tram or car passing in the distance
+      const src = ctx.createBufferSource(); src.buffer = noiseBuffer();
+      const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 300 + Math.random() * 500; bp.Q.value = 0.8;
+      const g = ctx.createGain(); const t = ctx.currentTime; g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.35, t + 2.5); g.gain.linearRampToValueAtTime(0, t + 6);
+      bp.frequency.linearRampToValueAtTime(bp.frequency.value * 0.7, t + 6);
+      src.connect(bp).connect(g).connect(master); src.start(t); src.stop(t + 6.2);
+      timer = setTimeout(passBy, 7000 + Math.random() * 9000);
+    };
+    timer = setTimeout(passBy, 2500);
+  }
+  function stop() {
+    clearTimeout(timer);
+    if (master) { const m = master; m.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.6); setTimeout(() => m.disconnect(), 700); }
+  }
+  btns.forEach(b => b.addEventListener("click", () => {
+    on = !on;
+    on ? start() : stop();
+    btns.forEach(x => { x.textContent = on ? "Sound: on" : "Sound: off"; x.setAttribute("aria-pressed", on); x.classList.toggle("on", on); });
+  }));
 })();

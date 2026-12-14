@@ -16,7 +16,8 @@ Designed & coded by Nina Mondočková.
 - Interactive map (Leaflet) with recommended walking routes, stations and navigation
 - Audio guide (read aloud by the browser), stamp collecting, sharing
 - Accessibility info, history timeline, sketch → drawing → interactive 3D model (Three.js) for each place
-- Live sundial, archive with search + filter, mascot Betónik
+- Live sundial, archive database (search, filters, random discovery), mascot Betónik
+- Concrete cursor, hover reveal photos, blueprint mode, city soundscape (Web Audio)
 
 ## Run it
 Open `index.html` in a browser, or serve the folder (e.g. `python3 -m http.server 8000`).
@@ -24,4 +25,4 @@ Location features (Where am I?, stamps) need https or localhost.
 
 ## Credits
 Photos of the Vents: by the author. Sundial and Medená: umeniemesta.sk (Galéria mesta Bratislavy) and Wikimedia Commons – credited on each photo.
-Map tiles © Esri, map data © OpenStreetMap contributors. Libraries: Leaflet, Three.js.
+Map tiles © Esri, map data © OpenStreetMap contributors. Libraries: Leaflet, Three.js. Fonts (self-hosted, OFL): Archivo, Inter, IBM Plex Mono.

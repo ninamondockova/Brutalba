@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Residential building on Medená street - Brutalba.</title>
   <meta name="description" content="A late-modernist residential building on Medená street in Bratislava's Old Town by Štefan Svetko and Julián Hauskrecht (1969-1974).">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Unbounded:wght@900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- fonts saved in the project (fonts/): Archivo (headlines), Inter (text), IBM Plex Mono (technical data) -->
+  <link rel="stylesheet" href="css/fonts.css">
   <!-- Leaflet (saved locally in js/vendor): library for the interactive map, OpenStreetMap data -->
   <link rel="stylesheet" href="js/vendor/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
@@ -29,6 +28,7 @@
       <li><a href="index.html#archive">Archive.</a></li>
     </ul>
   </nav>
+  <button class="sound-btn tiny" data-sound aria-pressed="false">Sound: off</button>
   <span class="count tiny">Hidden place 02 / 03</span>
 </header>
 
@@ -52,7 +52,7 @@
       <a class="map-btn" href="#map">Map.</a>
       <p class="tiny grey"><span class="audio-status"></span> <span class="stamp-msg" aria-live="polite"></span></p>
     </div>
-    <figure class="strip d-strip parallax"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Meden%C3%A1_03.jpg/1920px-Meden%C3%A1_03.jpg" alt="The 1969-1974 residential block on Medená street with its balconies"><figcaption class="credit">Photo: Wizzard, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Meden%C3%A1_03.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+    <figure class="strip d-strip parallax"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Meden%C3%A1_03.jpg/1920px-Meden%C3%A1_03.jpg" alt="The 1969-1974 residential block on Medená street with its balconies"><div class="drawing blueprint" data-draw="tech" data-model="medena" aria-hidden="true"></div><button class="map-btn bp-btn" data-blueprint aria-pressed="false">Blueprint mode</button><figcaption class="credit">Photo: Wizzard, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Meden%C3%A1_03.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
     </section>
 
     <!-- ===== FACTS + STORY ===== -->
