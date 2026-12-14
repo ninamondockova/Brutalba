@@ -415,6 +415,29 @@ if (track) {
     if (!animating) { animating = true; requestAnimationFrame(animate); }
   }, { passive: false });
 
+  // ---- no vertical scrolling on desktop ----
+  // A screen whose content is taller than the window gets the class "flow":
+  // CSS lays its long part out in columns, and here the screen is widened to fit them.
+  function fitPanels() {
+    document.querySelectorAll(".panel").forEach(p => { p.classList.remove("flow"); p.style.flexBasis = ""; });
+    if (!isHorizontal()) return;
+    document.querySelectorAll(".panel").forEach(p => {
+      if (p.scrollHeight <= p.clientHeight + 2) return;
+      p.classList.add("flow");
+      const extra = p.scrollWidth - p.clientWidth;
+      if (extra > 2) p.style.flexBasis = (p.clientWidth + extra + 60) + "px";
+    });
+  }
+  let fitTimer;
+  const refit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitPanels, 120); };
+  window.addEventListener("load", fitPanels);
+  window.addEventListener("resize", refit);
+  if (document.fonts) document.fonts.ready.then(refit);
+  document.querySelectorAll(".panel img").forEach(img => { img.loading = "eager"; img.addEventListener("load", refit); });
+  document.addEventListener("click", e => { if (e.target.closest(".row > button, [data-f]")) setTimeout(fitPanels, 420); });
+  document.addEventListener("input", e => { if (e.target.id === "q") refit(); });
+  fitPanels();
+
   // keyboard: arrow keys and Page Up / Down jump one screen
   document.addEventListener("keydown", e => {
     if (!isHorizontal() || e.target.closest("input")) return;

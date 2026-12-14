@@ -645,3 +645,53 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .drawing .win { fill: #cfd4d8; stroke: #111; stroke-width: .8; }
 .drawing .plant { fill: #8a9a6c; stroke: #111; stroke-width: 1; }
 .drawing .sketch .yel, .drawing .sketch .win, .drawing .sketch .plant { fill: none; }
+
+/* =========================================================
+   NO VERTICAL SCROLLING ON DESKTOP
+   Every screen fits the window height. When the content of a
+   screen is longer, it flows into columns to the right and the
+   screen gets wider (js/main.js part 5, fitPanels).
+   ========================================================= */
+@media (min-width: 821px) and (hover: hover) {
+  .panel { overflow-y: hidden; }
+  .panel.flow { padding-top: 6vh !important; padding-bottom: 6vh !important; }
+
+  /* story text */
+  .d-body.panel.flow { display: flex; gap: 4vw; align-items: stretch; align-content: stretch; }
+  .d-body.panel.flow .facts { flex: 0 0 min(26vw, 380px); align-self: center; }
+  .d-body.panel.flow .d-text { flex: 0 0 auto; width: 380px; height: 100%; column-width: 380px; column-gap: 4vw; column-fill: auto; }
+  .d-body.panel.flow .d-text > * { break-inside: avoid; }
+  .d-body.panel.flow .story-photo { margin: 0 0 1.6em; }
+  .d-body.panel.flow .story-photo img { max-height: 40vh; width: auto; max-width: 100%; }
+  .d-body.panel.flow .d-text .quote { margin: 0 0 1.6em; }
+
+  /* archive: title, intro and search on the left, rows flow in columns to the right */
+  .archive.panel.flow { display: grid; grid-template-columns: minmax(260px, 30vw) auto; grid-template-rows: auto auto 1fr; column-gap: 4vw; justify-content: start; }
+  .archive.panel.flow > h2, .archive.panel.flow > p, .archive.panel.flow .tools { grid-column: 1; }
+  .archive.panel.flow > p { margin: 14px 0 22px; }
+  .archive.panel.flow .tools { align-self: start; }
+  .archive.panel.flow .rows, .archive.panel.flow #nores { grid-column: 2; grid-row: 1 / 4; }
+  .archive.panel.flow .rows { height: 100%; min-height: 0; width: 460px; column-width: 460px; column-gap: 4vw; column-fill: auto; border-top: 0; }
+  .hscroll .archive .row { display: block; }
+  .hscroll .archive .row.hide { display: none; }
+  .archive.panel.flow .row { break-inside: avoid; border-top: 1px solid var(--line); border-bottom: 0; }
+  .archive.panel.flow .row > button { grid-template-columns: 48px 1fr 90px; }
+  .archive.panel.flow .row .rarch { display: none; }
+  .archive.panel.flow .row .text p, .archive.panel.flow .row .facts { padding-left: 48px; }
+
+  /* history */
+  .history.panel.flow { display: flex; flex-direction: column; justify-content: center; }
+  .history.panel.flow .timeline { flex: 0 1 auto; min-height: 0; height: 76vh; width: 400px; column-width: 400px; column-gap: 4vw; column-fill: auto; border-left: 0; padding-left: 0; display: block; }
+  .history.panel.flow .timeline li { break-inside: avoid; border-left: 1.5px solid var(--ink); padding-left: 22px; margin-bottom: 22px; }
+  .history.panel.flow .timeline li::before { left: -7px; }
+  .history.panel.flow .tl-photo img { max-height: 34vh; width: auto; max-width: 100%; }
+
+  /* title screen of a place on low screens: the photo gets smaller */
+  .d-intro.panel.flow .d-strip { min-height: 0; }
+  .d-intro.panel.flow .d-title { padding-top: 2vh; padding-bottom: 2vh; }
+
+  /* sketch to 3D: a bit smaller on low screens */
+  .build.panel.flow { gap: 14px; }
+  .build.panel.flow .model3d { height: 40vh; }
+  .build.panel.flow .drawing svg { max-height: 34vh; }
+}
