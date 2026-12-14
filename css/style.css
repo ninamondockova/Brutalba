@@ -630,7 +630,7 @@ footer .spaced { color: var(--grey); font-size: 11px; }
    ========================================================= */
 .hero--video { position: relative; overflow: hidden; color: #fff; min-height: calc(100svh - 70px); align-content: end; }
 .hero--video .hero-video { position: absolute; inset: 0; z-index: 0; background: #111; }
-.hero--video .hero-video video { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.15) brightness(.85); }
+.hero--video .hero-video video { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05) brightness(.92); }
 .hero--video .hero-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 60%, rgba(0,0,0,.05) 100%); }
 .hero--video h1, .hero--video .intro-txt { position: relative; z-index: 2; color: #fff; }
 .hero--video .ruled { border-left-color: #fff; }
