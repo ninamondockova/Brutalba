@@ -601,3 +601,7 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .story-photo img, .tl-photo img { width: 100%; max-width: 560px; filter: grayscale(1) contrast(1.15); }
 .tl-photo::before { display: none; }
 .tl-photo figure { margin: 0; display: grid; gap: 6px; }
+
+/* ---------- white map (no warm / beige tint from the map tiles) ---------- */
+.map-box, .map-box.leaflet-container { background-color: #fff; }
+.map-box .leaflet-tile-pane { filter: grayscale(1) brightness(1.12) contrast(1.08) !important; }
