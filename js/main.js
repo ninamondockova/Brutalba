@@ -199,7 +199,7 @@ const places = [
   { name: "The Block on Medená.", where: "Medená 21 - 29 · Old Town", page: "medena.html", lat: 48.1418473, lng: 17.1124993,
     img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Meden%C3%A1_03.jpg/500px-Meden%C3%A1_03.jpg" },
   { name: "The Vents.", where: "Behind Prior · Kamenné námestie", page: "vents.html", lat: 48.1452410, lng: 17.1151858,
-    img: "https://umeniemesta.sk/storage/media/1788/responsive-images/6kKTtw_fA9ZNqJTfJqvlnDqnEzEPtL2XiFs3me6p8e8___media_library_original_2316_1699.jpeg" }
+    img: "img/vents-card.jpg" }
 ];
 // recommended afternoon route: Vents -> Medená -> over Starý most -> Sundial
 const routeOrder = [2, 1, 0];

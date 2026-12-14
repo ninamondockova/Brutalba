@@ -23,5 +23,5 @@ Open `index.html` in a browser, or serve the folder (e.g. `python3 -m http.serve
 Location features (Where am I?, stamps) need https or localhost.
 
 ## Credits
-Photos of the three places: umeniemesta.sk (Galéria mesta Bratislavy) and Wikimedia Commons – credited on each photo.
+Photos of the Vents: by the author. Sundial and Medená: umeniemesta.sk (Galéria mesta Bratislavy) and Wikimedia Commons – credited on each photo.
 Map tiles © Esri, map data © OpenStreetMap contributors. Libraries: Leaflet, Three.js.
