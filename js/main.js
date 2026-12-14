@@ -7,7 +7,7 @@
      2. Archive: build rows from data, search, filter, accordion
      3. Live sundial (only on sundial.html)
      4. Interactive map (frontpage + mini map on each place page)
-     9. Audio guide, 10. Collect stamps, 11. Share  (ideas from the user survey)
+     9. Audio guide, 10. On-site rewards, 11. Share  (ideas from the user survey)
    ========================================================= */
 
 /* ---------- 1. RESPONSIVE NAVIGATION ---------- */
@@ -229,7 +229,7 @@ if (mapBox && !window.L) {
   say("The live map needs an internet connection - showing a drawn map instead.");
 }
 
-let brutalMap = null;           // shared with part 10 (stamps)
+let brutalMap = null;           // shared with other parts
 let brutalMarkers = [];
 
 if (mapBox && window.L) {
@@ -270,7 +270,7 @@ if (mapBox && window.L) {
     const link = here ? "" : `<a href="${p.page}">Open place →</a>`;
     return L.marker([p.lat, p.lng], { icon, title: p.name, keyboard: true })
       .addTo(map)
-      .bindPopup(`<img src="${p.img}" alt="" loading="lazy"><b>${p.name}</b><span>${p.where}</span><span class="gps">GPS ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</span>${link}<a href="${directions(p)}" target="_blank" rel="noopener">Walk there ↗</a>`, { maxWidth: 220, minWidth: 200 });
+      .bindPopup(`<img src="${p.img}" alt="" loading="lazy"><b>${p.name}</b><span>${p.where}</span>${link}`, { maxWidth: 220, minWidth: 200 });
   });
 
   // 4. starting view
@@ -543,47 +543,51 @@ if (audioBtn) {
   window.addEventListener("pagehide", () => { if (guideAudio) guideAudio.pause(); });
 }
 
-/* ---------- 10. COLLECT THE PLACES - stamps (all pages) ---------- */
-// Survey: "collecting points or a score", "a game where you find all the places" (R4, R5)
-// You can only collect a stamp when your phone says you are within 250 m of the place.
-const STAMP_KEY = "brutalba-stamps";
-function getStamps() { try { return JSON.parse(localStorage.getItem(STAMP_KEY)) || []; } catch (e) { return []; } }
-function saveStamps(list) { try { localStorage.setItem(STAMP_KEY, JSON.stringify(list)); } catch (e) {} }
+/* ---------- 10. ON-SITE REWARDS (all pages) ---------- */
+// Be at the place (closer than 250 m) and unlock a small discount nearby.
+// Prototype: the partner offers are illustrative.
+const REWARDS = [
+  { off: "-5 %", where: "Café near the Sundial", code: "BRUTALBA-SUN5" },
+  { off: "-5 %", where: "Café near Medená", code: "BRUTALBA-MED5" },
+  { off: "-5 %", where: "Bistro at Kamenné námestie", code: "BRUTALBA-VEN5" }
+];
+const REWARD_KEY = "brutalba-rewards";
+function getRewards() { try { return JSON.parse(localStorage.getItem(REWARD_KEY)) || []; } catch (e) { return []; } }
+function saveRewards(list) { try { localStorage.setItem(REWARD_KEY, JSON.stringify(list)); } catch (e) {} }
 
-function drawStamps() {
-  const got = getStamps();
-  document.querySelectorAll(".stamp-count").forEach(el => { el.textContent = `${got.length} / 3`; });
-  document.querySelectorAll(".stamps [data-stamp]").forEach(el => el.classList.toggle("got", got.includes(Number(el.dataset.stamp))));
-  document.querySelectorAll("[data-checkin]").forEach(btn => {
-    const done = got.includes(Number(btn.dataset.checkin));
-    btn.classList.toggle("on", done);
-    btn.textContent = done ? "✓ Collected." : "Collect stamp.";
+function drawRewards() {
+  const got = getRewards();
+  document.querySelectorAll("[data-reward]").forEach(li => {
+    const i = Number(li.dataset.reward), on = got.includes(i);
+    li.classList.toggle("got", on);
+    li.querySelector("em").textContent = on ? REWARDS[i].code : "Locked";
   });
-  brutalMarkers.forEach((m, i) => { const el = m.getElement(); if (el) el.classList.toggle("pin-got", got.includes(i)); });
-  const done = document.querySelector(".stamps-done");
-  if (done) done.hidden = got.length < 3;
+  document.querySelectorAll("[data-checkin]").forEach(btn => {
+    const i = Number(btn.dataset.checkin), on = got.includes(i);
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? `✓ ${REWARDS[i].off} unlocked.` : `Unlock ${REWARDS[i].off}.`;
+  });
 }
-drawStamps();
-if (brutalMap) brutalMap.whenReady(() => setTimeout(drawStamps, 0));
+drawRewards();
 
 document.querySelectorAll("[data-checkin]").forEach(btn => {
   const i = Number(btn.dataset.checkin);
-  const msg = document.querySelector(".stamp-msg");
+  const msg = document.querySelector(".reward-msg");
   btn.addEventListener("click", () => {
-    if (getStamps().includes(i)) return;
+    if (getRewards().includes(i)) { if (msg) msg.textContent = `Your code: ${REWARDS[i].code}, ${REWARDS[i].where}.`; return; }
     if (!navigator.geolocation) { if (msg) msg.textContent = "Your device can't share its location."; return; }
     if (msg) msg.textContent = "Checking where you are";
     navigator.geolocation.getCurrentPosition(pos => {
       const p = places[i];
-      const meters = L && L.latLng ? L.latLng(pos.coords.latitude, pos.coords.longitude).distanceTo([p.lat, p.lng]) : 9e9;
+      const meters = window.L ? L.latLng(pos.coords.latitude, pos.coords.longitude).distanceTo([p.lat, p.lng]) : 9e9;
       if (meters <= 250) {
-        saveStamps([...getStamps(), i]);
-        if (msg) msg.textContent = `Stamp collected! You have ${getStamps().length} / 3.`;
-        drawStamps();
+        saveRewards([...getRewards(), i]);
+        drawRewards();
+        if (msg) msg.textContent = `Unlocked! ${REWARDS[i].off} at ${REWARDS[i].where}. Show the code: ${REWARDS[i].code}.`;
       } else if (msg) {
-        msg.textContent = `You are ${(meters / 1000).toFixed(1)} km away - come closer than 250 m to collect it.`;
+        msg.textContent = `You are ${(meters / 1000).toFixed(1)} km away. Come closer than 250 m to unlock the discount.`;
       }
-    }, () => { if (msg) msg.textContent = "Allow location in your browser to collect the stamp."; },
+    }, () => { if (msg) msg.textContent = "Allow location in your browser to unlock the discount."; },
     { enableHighAccuracy: true, timeout: 10000 });
   });
 });

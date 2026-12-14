@@ -100,31 +100,28 @@
   <section class="mapsec panel" id="map" aria-labelledby="mapTitle">
     <div class="map-txt">
       <h2 class="slab" id="mapTitle">The map.</h2>
-      <p class="spaced">All three hidden places in one city. Pick a route and walk it stop by stop - every stop has a short audio story. Click the map to zoom with the scroll wheel.</p>
+      <p class="spaced">Three hidden places, one walk.</p>
       <ol class="map-list" id="mapList">
         <li><button data-place="0"><span class="tiny grey">(01)</span><b class="slab">The Sundial.</b><span class="tiny grey">Dolnozemská cesta, Petržalka <i class="dist"></i></span></button></li>
         <li><button data-place="1"><span class="tiny grey">(02)</span><b class="slab">The Block on Medená.</b><span class="tiny grey">Medená 21 - 29, Old Town <i class="dist"></i></span></button></li>
         <li><button data-place="2"><span class="tiny grey">(03)</span><b class="slab">The Vents.</b><span class="tiny grey">Kamenné námestie, Old Town <i class="dist"></i></span></button></li>
       </ol>
       <div class="map-actions">
-        <button class="map-btn" data-map="all">Show all.</button>
-        <button class="map-btn" data-route="0">Route: Old Town in 20 min.</button>
-        <button class="map-btn" data-route="1">Route: Concrete afternoon.</button>
+        <button class="map-btn" data-route="1">Route.</button>
         <button class="map-btn" data-map="locate">Where am I?</button>
-        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=48.1452410,17.1151858&amp;waypoints=48.1418473,17.1124993&amp;destination=48.1294870,17.1308640" target="_blank" rel="noopener">Route in Google Maps ↗</a>
       </div>
       <p class="tiny grey map-msg" aria-live="polite"></p>
       <!-- step-by-step stations, built by js/extras.js part B -->
       <div class="route-panel" id="routePanel" aria-live="polite" hidden></div>
-      <div class="stamps" role="group" aria-label="Your collected places">
-        <p class="tiny grey">Collect all three. Stamps unlock only when you are really there.</p>
-        <ol>
-          <li data-stamp="0"><span>01</span>Sundial</li>
-          <li data-stamp="1"><span>02</span>Medená</li>
-          <li data-stamp="2"><span>03</span>Vents</li>
-        </ol>
-        <p class="tiny"><b class="stamp-count">0 / 3</b> collected</p>
-        <p class="tiny stamps-done" hidden>All three found. You know concrete Bratislava better than most locals.</p>
+      <!-- ON-SITE REWARDS - unlock a small discount when you are really at the place (js/main.js part 10) -->
+      <div class="rewards" role="group" aria-label="On-site rewards">
+        <p class="tiny grey">Be there, get a reward.</p>
+        <ul>
+          <li data-reward="0"><b>-5 %</b><span>Café near the Sundial</span><em>Locked</em></li>
+          <li data-reward="1"><b>-5 %</b><span>Café near Medená</span><em>Locked</em></li>
+          <li data-reward="2"><b>-5 %</b><span>Bistro at Kamenné námestie</span><em>Locked</em></li>
+        </ul>
+        <p class="tiny grey">Prototype: partner offers are illustrative.</p>
       </div>
     </div>
     <div class="map-box" id="mapBox" role="region" aria-label="Interactive map of the three hidden places"></div>

@@ -42,27 +42,17 @@ if (typeof brutalMap !== "undefined" && brutalMap && document.getElementById("ro
   let line = null, current = null, step = 0;
 
   // add a "listen" button to every popup on the map
-  brutalMarkers.forEach((m, i) => m.setPopupContent(m.getPopup().getContent() + `<button class="map-btn pop-listen" data-listen="${i}">▶ Listen.</button>`));
 
   function draw() {
     const r = routes[current];
     const i = r.stops[step], p = places[i];
     const next = r.stops[step + 1];
-    let total = 0;
-    r.stops.slice(1).forEach((s, k) => { total += walkKm(places[r.stops[k]], places[s]); });
     const legs = r.stops.map((s, k) => `<li class="${k === step ? "on" : k < step ? "done" : ""}"><span>${String(k + 1).padStart(2, "0")}</span>${places[s].name}</li>`).join("");
-    const nextTxt = next !== undefined
-      ? `Next: <b>${places[next].name}</b>, ${walkKm(p, places[next]).toFixed(1)} km ${compass(p, places[next])}, ≈ ${Math.round(walkKm(p, places[next]) * 13)} min walk`
-      : "This is the last stop. Well done - collect your stamps!";
     panel.innerHTML = `
-      <p class="tiny grey">${r.note} ≈ ${total.toFixed(1)} km walking.</p>
       <ol class="legs">${legs}</ol>
-      <p class="spaced">Stop ${step + 1} / ${r.stops.length}: <b>${p.name}</b></p>
-      <p class="tiny">${nextTxt}</p>
       <div class="map-actions">
         <button class="map-btn" data-listen="${i}">▶ Listen.</button>
-        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">Navigate here ↗</a>
-        ${step > 0 ? '<button class="map-btn" data-step="-1">← Back.</button>' : ""}
+        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">Navigate ↗</a>
         ${next !== undefined ? '<button class="map-btn" data-step="1">Next stop →</button>' : ""}
       </div>`;
     panel.hidden = false;

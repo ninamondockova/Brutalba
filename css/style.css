@@ -605,3 +605,20 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 /* ---------- white map (no warm / beige tint from the map tiles) ---------- */
 .map-box, .map-box.leaflet-container { background-color: #fff; }
 .map-box .leaflet-tile-pane { filter: grayscale(1) brightness(1.12) contrast(1.08) !important; }
+
+/* ---------- On-site rewards (instead of stamps) ---------- */
+.rewards { margin-top: 26px; border-top: 1px solid var(--ink); padding-top: 14px; }
+.rewards ul { list-style: none; display: grid; gap: 8px; margin: 12px 0; }
+.rewards li { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px; padding: 10px 14px; border: 1px dashed var(--grey); border-radius: 999px; transition: background .3s, color .3s, border-color .3s; }
+.rewards b { font-family: var(--display); font-weight: 900; font-stretch: 125%; font-size: 20px; }
+.rewards span { font-size: 13px; }
+.rewards em { font-style: normal; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+.rewards li.got { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
+.rewards li.got em { color: #fff; }
+
+/* ---------- all buttons rounded ---------- */
+.map-btn, .sound-btn, .bp-btn, .random-btn, .badge { border-radius: 999px !important; }
+.map-btn { padding-left: 16px; padding-right: 16px; }
+.leaflet-bar { border-radius: 999px !important; overflow: hidden; }
+.leaflet-bar a, .leaflet-bar a:first-child, .leaflet-bar a:last-child { border-radius: 0 !important; }
+.route-panel .legs li span { border-radius: 50%; }
