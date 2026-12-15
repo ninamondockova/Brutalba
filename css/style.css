@@ -666,3 +666,35 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 }
 .mapsec .route-panel { background: transparent; border-color: #555; }
 .mapsec .route-panel .legs li.on { color: #fff; }
+
+/* =========================================================
+   GO THERE. - one clear visit block on every hidden place
+   left: status, address, directions / right: numbered cards
+   ========================================================= */
+.visit.panel { display: grid; gap: 40px; padding: 12vh var(--side); border-top: 3px solid var(--ink); align-content: start; }
+.visit-head { display: flex; flex-direction: column; gap: 18px; }
+.visit-head h2 { font-size: clamp(44px, 7vw, 110px); line-height: .9; letter-spacing: -.03em; }
+.visit .badges { gap: 10px; }
+.visit .badge { font-size: 14px; padding: 10px 16px; border-width: 2px; }
+.visit .badge.no { background: #fff; }
+.visit-where { display: flex; flex-direction: column; gap: 6px; padding: 18px 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.visit-where strong { font-family: var(--display); font-weight: 800; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.25; }
+.visit-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.visit-cta .map-btn { font-size: 14px; padding: 12px 22px; }
+.visit-cta .cta { background: var(--ink); color: #fff; }
+.visit-cta .cta:hover { background: #fff; color: var(--ink); }
+.visit-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 14px; counter-reset: none; }
+.vcard { position: relative; border: 1.5px solid var(--ink); border-radius: 18px; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; background: #fff; transition: background .2s, color .2s, transform .2s; }
+.vcard:hover { background: var(--ink); color: #fff; transform: translateY(-3px); }
+.vnum { font-family: var(--display); font-weight: 900; font-size: 15px; letter-spacing: .02em; color: var(--grey); }
+.vcard:hover .vnum { color: #aaa; }
+.vcard h3 { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -.01em; margin: 0; }
+.vcard p { font-size: 15px; line-height: 1.55; margin: 0; }
+.vcard:nth-child(-n+2) { border-width: 2.5px; }
+@media (min-width: 700px) { .visit-cards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) {
+  .visit.panel { grid-template-columns: minmax(320px, 4fr) 8fr; gap: 0 5vw; align-items: start; }
+  .visit-head { position: sticky; top: 110px; }
+  .visit-cards { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .vcard { padding: 26px 28px 28px; }
+}
