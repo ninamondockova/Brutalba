@@ -825,3 +825,13 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .gal-thumbs button { width: 48px; height: 36px; }
 .gallery.panel { max-width: none; }
 .gallery.panel > * { width: 100%; max-width: 340px; }
+
+/* ---------- gallery inside the facts column (no separate section) ---------- */
+.d-body .gallery { display: grid; gap: 10px; margin-top: 34px; max-width: 360px; }
+.d-body .gal-head h2 { font-size: 18px; }
+@media (min-width: 821px) {
+  .d-body { grid-template-rows: auto 1fr; }
+  .d-body .facts { grid-row: 1; align-self: start; }
+  .d-body .d-text { grid-row: 1 / span 2; }
+  .d-body .gallery { grid-column: 1 / 5; grid-row: 2; align-self: start; }
+}

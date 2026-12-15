@@ -6,7 +6,6 @@
 document.querySelectorAll("[data-gallery]").forEach(gal => {
   const thumbs = [...gal.querySelectorAll(".gal-thumbs button")];
   const img = gal.querySelector(".gal-main img");
-  const cap = gal.querySelector(".gal-main figcaption");
   const count = gal.querySelector(".gal-count b");
   const pad2 = n => String(n).padStart(2, "0");
   let cur = 0;
@@ -17,7 +16,7 @@ document.querySelectorAll("[data-gallery]").forEach(gal => {
     img.classList.add("swap");
     const next = new Image();
     next.onload = next.onerror = () => {
-      img.src = t.src; img.alt = t.alt; cap.textContent = t.cap;
+      img.src = t.src; img.alt = t.alt;
       img.classList.remove("swap");
     };
     next.src = t.src;
@@ -67,7 +66,7 @@ document.querySelectorAll("[data-gallery]").forEach(gal => {
   function fillBox() {
     const t = thumbs[cur].dataset;
     bImg.src = t.src; bImg.alt = t.alt;
-    bCap.textContent = `${pad2(cur + 1)} / ${pad2(thumbs.length)} - ${t.cap}`;
+    bCap.textContent = `${pad2(cur + 1)} / ${pad2(thumbs.length)}`;
   }
   function openBox() { fillBox(); if (box.showModal) box.showModal(); else box.setAttribute("open", ""); }
   gal.querySelector(".gal-full").addEventListener("click", openBox);

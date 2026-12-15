@@ -73,28 +73,26 @@
         <p>That is exactly what makes it a hidden place. It is not on postcards, it has no observation deck - just concrete, rhythm, plants and windows, lived in every day.</p>
         <p class="tiny src">Sources: Architectuul / Kathmandu & Beyond - Residential Building (Medená Street); register-architektury.sk.</p>
       </div>
-    </section>
-
-    <!-- ===== GALLERY - click through the photos (js/gallery.js) ===== -->
-    <section class="gallery panel" id="gallery" aria-labelledby="galTitle" data-gallery>
-      <div class="gal-head">
-        <h2 class="slab" id="galTitle">Gallery.</h2>
-        <p class="gal-count tiny" aria-live="polite"><b>01</b> / 03</p>
+      <!-- small gallery under the facts (js/gallery.js) -->
+      <div class="gallery" id="gallery" role="region" aria-labelledby="galTitle" data-gallery>
+        <div class="gal-head">
+          <h2 class="slab" id="galTitle">Photos.</h2>
+          <p class="gal-count tiny" aria-live="polite"><b>01</b> / 03</p>
+        </div>
+        <div class="gal-stage">
+          <figure class="gal-main">
+            <img src="img/medena-street.jpg" alt="The finned facade with yellow panels and the balcony box over the entrance">
+          </figure>
+          <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo">←</button>
+          <button type="button" class="gal-arrow gal-next" aria-label="Next photo">→</button>
+          <button type="button" class="map-btn gal-full">Full screen ⤢</button>
+        </div>
+        <ol class="gal-thumbs">
+          <li><button type="button" data-i="0" data-src="img/medena-street.jpg" data-alt="The finned facade with yellow panels and the balcony box over the entrance" aria-label="Photo 1: The finned facade with yellow panels and the balcony box over the entrance"><img src="img/medena-street.jpg" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="1" data-src="img/medena-terraces.jpg" data-alt="The terraces stepping back floor by floor, full of plants" aria-label="Photo 2: The terraces stepping back floor by floor, full of plants"><img src="img/medena-terraces.jpg" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="2" data-src="img/medena-archive.jpg" data-alt="Archive photo of the stepped block soon after it was finished" aria-label="Photo 3: Archive photo of the stepped block soon after it was finished"><img src="img/medena-archive.jpg" alt="" loading="lazy"></button></li>
+        </ol>
       </div>
-      <div class="gal-stage">
-        <figure class="gal-main">
-          <img src="img/medena-street.jpg" alt="The finned facade with yellow panels and the balcony box over the entrance">
-          <figcaption class="tiny">From the street, Medená</figcaption>
-        </figure>
-        <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo">←</button>
-        <button type="button" class="gal-arrow gal-next" aria-label="Next photo">→</button>
-        <button type="button" class="map-btn gal-full">Full screen ⤢</button>
-      </div>
-      <ol class="gal-thumbs">
-        <li><button type="button" data-i="0" data-src="img/medena-street.jpg" data-alt="The finned facade with yellow panels and the balcony box over the entrance" data-cap="From the street, Medená" aria-label="Photo 1: The finned facade with yellow panels and the balcony box over the entrance"><img src="img/medena-street.jpg" alt="" loading="lazy"></button></li>
-        <li><button type="button" data-i="1" data-src="img/medena-terraces.jpg" data-alt="The terraces stepping back floor by floor, full of plants" data-cap="The terraces" aria-label="Photo 2: The terraces stepping back floor by floor, full of plants"><img src="img/medena-terraces.jpg" alt="" loading="lazy"></button></li>
-        <li><button type="button" data-i="2" data-src="img/medena-archive.jpg" data-alt="Archive photo of the stepped block soon after it was finished" data-cap="Archive photo, soon after completion" aria-label="Photo 3: Archive photo of the stepped block soon after it was finished"><img src="img/medena-archive.jpg" alt="" loading="lazy"></button></li>
-      </ol>
     </section>
 
     <!-- ===== VISIT ===== -->

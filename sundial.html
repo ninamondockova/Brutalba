@@ -71,32 +71,30 @@
         <p>It is a monument to something very un-socialist: slowness. A clock that only works when the sun is out, standing next to one of the busiest roads of the city.</p>
         <p class="tiny src">Sources: TASR - Ulicami Bratislavy podcast (Petržalka, M. Kleibl); visitbratislava.com - The Petržalka Loop; umeniemesta.sk - Sundial.</p>
       </div>
+      <!-- small gallery under the facts (js/gallery.js) -->
+      <div class="gallery" id="gallery" role="region" aria-labelledby="galTitle" data-gallery>
+        <div class="gal-head">
+          <h2 class="slab" id="galTitle">Photos.</h2>
+          <p class="gal-count tiny" aria-live="polite"><b>01</b> / 04</p>
+        </div>
+        <div class="gal-stage">
+          <figure class="gal-main">
+            <img src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" alt="The concrete half-ring of the sundial among the trees">
+          </figure>
+          <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo">←</button>
+          <button type="button" class="gal-arrow gal-next" aria-label="Next photo">→</button>
+          <button type="button" class="map-btn gal-full">Full screen ⤢</button>
+        </div>
+        <ol class="gal-thumbs">
+          <li><button type="button" data-i="0" data-src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" data-alt="The concrete half-ring of the sundial among the trees" aria-label="Photo 1: The concrete half-ring of the sundial among the trees"><img src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="1" data-src="https://umeniemesta.sk/storage/media/1330/2O4HyQMrqgndAJLCLzQemXxQR_zstFbchnIxpz-la2s.jpeg" data-alt="The sundial seen from the other side, with the climbing holds" aria-label="Photo 2: The sundial seen from the other side, with the climbing holds"><img src="https://umeniemesta.sk/storage/media/1330/2O4HyQMrqgndAJLCLzQemXxQR_zstFbchnIxpz-la2s.jpeg" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="2" data-src="https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" data-alt="The round relief in the middle of the dial and the three-rod stylus" aria-label="Photo 3: The round relief in the middle of the dial and the three-rod stylus"><img src="https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="3" data-src="https://umeniemesta.sk/storage/media/1332/1TmxJQvsL1icut_plE57xskDRhEoYva1y_cL0RXOeAE.jpeg" data-alt="The whole sundial from the side" aria-label="Photo 4: The whole sundial from the side"><img src="https://umeniemesta.sk/storage/media/1332/1TmxJQvsL1icut_plE57xskDRhEoYva1y_cL0RXOeAE.jpeg" alt="" loading="lazy"></button></li>
+        </ol>
+      </div>
     </section>
 
     <!-- ===== LIVE SUNDIAL - JavaScript feature (js/main.js, part 3) ===== -->
-    <!-- ===== GALLERY - click through the photos (js/gallery.js) ===== -->
-    <section class="gallery panel" id="gallery" aria-labelledby="galTitle" data-gallery>
-      <div class="gal-head">
-        <h2 class="slab" id="galTitle">Gallery.</h2>
-        <p class="gal-count tiny" aria-live="polite"><b>01</b> / 04</p>
-      </div>
-      <div class="gal-stage">
-        <figure class="gal-main">
-          <img src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" alt="The concrete half-ring of the sundial among the trees">
-          <figcaption class="tiny">Photo: Matej Hakár, 2024, umeniemesta.sk</figcaption>
-        </figure>
-        <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo">←</button>
-        <button type="button" class="gal-arrow gal-next" aria-label="Next photo">→</button>
-        <button type="button" class="map-btn gal-full">Full screen ⤢</button>
-      </div>
-      <ol class="gal-thumbs">
-        <li><button type="button" data-i="0" data-src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" data-alt="The concrete half-ring of the sundial among the trees" data-cap="Photo: Matej Hakár, 2024, umeniemesta.sk" aria-label="Photo 1: The concrete half-ring of the sundial among the trees"><img src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" alt="" loading="lazy"></button></li>
-        <li><button type="button" data-i="1" data-src="https://umeniemesta.sk/storage/media/1330/2O4HyQMrqgndAJLCLzQemXxQR_zstFbchnIxpz-la2s.jpeg" data-alt="The sundial seen from the other side, with the climbing holds" data-cap="Photo: Matej Hakár, 2024, umeniemesta.sk" aria-label="Photo 2: The sundial seen from the other side, with the climbing holds"><img src="https://umeniemesta.sk/storage/media/1330/2O4HyQMrqgndAJLCLzQemXxQR_zstFbchnIxpz-la2s.jpeg" alt="" loading="lazy"></button></li>
-        <li><button type="button" data-i="2" data-src="https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" data-alt="The round relief in the middle of the dial and the three-rod stylus" data-cap="Photo: Matej Hakár, 2024, umeniemesta.sk" aria-label="Photo 3: The round relief in the middle of the dial and the three-rod stylus"><img src="https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" alt="" loading="lazy"></button></li>
-        <li><button type="button" data-i="3" data-src="https://umeniemesta.sk/storage/media/1332/1TmxJQvsL1icut_plE57xskDRhEoYva1y_cL0RXOeAE.jpeg" data-alt="The whole sundial from the side" data-cap="Photo: Matej Hakár, 2024, umeniemesta.sk" aria-label="Photo 4: The whole sundial from the side"><img src="https://umeniemesta.sk/storage/media/1332/1TmxJQvsL1icut_plE57xskDRhEoYva1y_cL0RXOeAE.jpeg" alt="" loading="lazy"></button></li>
-      </ol>
-    </section>
-
     <section class="dial-wrap panel" aria-labelledby="dialTitle">
       <div class="dial" id="dial" role="img" aria-label="Sundial showing the current solar time in Bratislava">
         <span class="shadow"></span>
