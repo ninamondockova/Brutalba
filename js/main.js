@@ -155,7 +155,7 @@ if (finePointer) {
 const rows = document.getElementById("rows");
 if (rows) {
   rows.innerHTML = buildings.map((b, i) => `
-    <article class="row" data-search="${[b.name, b.arch, b.years, b.material, b.address].join(" ").toLowerCase()}">
+    <div class="row" data-search="${[b.name, b.arch, b.years, b.material, b.address].join(" ").toLowerCase()}">
       <button aria-expanded="false" aria-controls="more${i}">
         <span class="rn tiny grey">(${pad2(i + 1)})</span>
         <span class="rname">${b.name}.</span>
@@ -174,7 +174,7 @@ if (rows) {
         </dl>
         <p class="spaced">${b.text} <a class="tiny src-link" href="${b.url}" target="_blank" rel="noopener">Source ↗</a></p>
       </div>
-    </article>`).join("");
+    </div>`).join("");
 
   rows.addEventListener("click", e => {
     const btn = e.target.closest(".row > button");
@@ -233,6 +233,9 @@ if (mapBox && window.L) {
     tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: osm, maxZoom: 19, className: "osm-dark" }).addTo(map);
   });
   map.setMaxZoom(16);
+  const fixZoom = () => mapBox.querySelectorAll(".leaflet-control-zoom a").forEach(a =>
+    a.classList.contains("leaflet-disabled") ? a.removeAttribute("href") : a.setAttribute("href", "#"));
+  map.on("zoomend zoomlevelschange", fixZoom);
 
   const addButton = key => `<button class="pop-add" type="button" data-add="${key}">+ Add to my walk</button>`;
   const markers = places.map((p, i) => {

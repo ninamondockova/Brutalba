@@ -183,15 +183,15 @@ const drawings = {
       <text x="76" y="250" class="note">balcony box over the entrance</text>`
   }
 };
-document.querySelectorAll("[data-draw]").forEach(box => {
+document.querySelectorAll("[data-draw]").forEach((box, i) => {
   const d = drawings[box.dataset.model];
   if (!d) return;
   const tech = box.dataset.draw === "tech";
+  const id = `draw-${box.dataset.model}-${i}`;
   box.innerHTML = `<svg viewBox="0 0 400 260" class="${tech ? "tech" : "sketch"}" role="img" aria-label="${tech ? "Technical drawing" : "Sketch"} of the place">
-    <defs><filter id="rough-${box.dataset.model}"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs>
-    ${tech ? '<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e4e4e4" stroke-width=".6"/></pattern><rect width="400" height="260" fill="url(#grid)"/>' : ""}
-    <g ${tech ? "" : `filter="url(#rough-${box.dataset.model})"`}>${d.shape}</g>
-    ${tech ? d.dims : ""}</svg>`;
+    ${tech
+      ? `<defs><pattern id="${id}" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e4e4e4" stroke-width=".6"/></pattern></defs><rect width="400" height="260" fill="url(#${id})"/><g>${d.shape}</g>${d.dims}`
+      : `<defs><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/></filter></defs><g filter="url(#${id})">${d.shape}</g>`}</svg>`;
 });
 
 const modelBox = document.querySelector("[data-model3d]");
@@ -467,7 +467,7 @@ document.querySelectorAll("[data-gallery]").forEach(gal => {
   const box = document.createElement("dialog");
   box.className = "gal-box";
   box.setAttribute("aria-label", "Photo gallery, full screen");
-  box.innerHTML = `<img alt=""><p class="gal-box-cap tiny"></p>
+  box.innerHTML = `<img alt="" src="${thumbs[0].dataset.src}"><p class="gal-box-cap tiny"></p>
     <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="gal-arrow gal-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" class="gal-close" aria-label="Close">×</button>`;

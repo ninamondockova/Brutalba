@@ -38,7 +38,7 @@ socialist-era art in Bratislava:
 ## Run it
 
 Open `index.html` in a browser, or visit the live version on GitHub Pages:
-`https://USERNAME.github.io/brutalba-hidden-places/`
+https://ninamondockova.github.io/Brutalba/
 
 ## Sources
 
