@@ -835,3 +835,35 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .d-body .d-text { grid-row: 1 / span 2; }
   .d-body .gallery { grid-column: 1 / 5; grid-row: 2; align-self: start; }
 }
+
+/* =========================================================
+   LANGUAGE + DARK MODE SWITCHES (js/i18n.js)
+   ========================================================= */
+.site-switches { display: flex; align-items: center; gap: 10px; margin-left: auto; margin-right: 14px; }
+.lang-switch { display: flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.lang-switch button { font: 700 11px var(--body); letter-spacing: .08em; padding: 6px 10px; color: var(--ink); background: none; cursor: pointer; transition: background .2s, color .2s; }
+.lang-switch button.on { background: var(--ink); color: #fff; }
+.theme-switch { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--ink); background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.ts-dot { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); border: 1.5px solid var(--ink); transition: transform .4s; }
+html[data-theme="dark"] .ts-dot { transform: rotate(180deg); }
+.site-switches .sound-btn, .site-switches .count { margin: 0 !important; }
+@media (min-width: 821px) {
+  .top .site-switches { order: 3; margin: 0 0 0 auto; align-self: center; flex: 0 0 auto; }
+  .top .site-switches .count { display: block; order: 0; }
+  .top .site-switches .sound-btn { white-space: nowrap; }
+}
+@media (max-width: 820px) { .site-switches .sound-btn, .site-switches .count { display: none !important; } .top .site-switches { order: 2; } .top .burger { order: 3; } .top .logo { order: 1; } }
+
+/* dark mode: the whole page is turned negative, photos, video, the map and the 3D model are turned back */
+html[data-theme="dark"] { filter: invert(1) hue-rotate(180deg); background: #fff; }
+html[data-theme="dark"] body { background: #f2f2f2; }
+html[data-theme="dark"] img:not(.mapsec img):not(.gal-box img),
+html[data-theme="dark"] video:not(.hero--video video),
+html[data-theme="dark"] .hero--video,
+html[data-theme="dark"] .mapsec,
+html[data-theme="dark"] .model3d,
+html[data-theme="dark"] .gal-box { filter: invert(1) hue-rotate(180deg); }
+html[data-theme="dark"] .strip img, html[data-theme="dark"] .gal-main img, html[data-theme="dark"] .gal-thumbs img,
+html[data-theme="dark"] .place .strip img, html[data-theme="dark"] .story-photo img, html[data-theme="dark"] .tl-photo img {
+  filter: invert(1) hue-rotate(180deg) grayscale(1) contrast(1.15);
+}
