@@ -43,26 +43,23 @@
     const pop = m.getPopup();
     if (pop) pop.setContent(pop.getContent() + `<button class="pop-add" type="button" data-add="p${i}">+ Add to my walk</button>`);
   });
-  const mainLayer = L.layerGroup(brutalMarkers);
 
   /* ---------- 2. layer switches + the walk panel in the map card ---------- */
   const tools = document.createElement("div");
   tools.className = "map-plus";
   tools.innerHTML = `
-    <div class="map-layers" role="group" aria-label="Show on the map">
-      <button type="button" class="chip on" data-layer="main" aria-pressed="true"><i class="dot-main"></i>Hidden places</button>
-      <button type="button" class="chip on" data-layer="archive" aria-pressed="true"><i class="dot-arch"></i>Archive (${archive.length})</button>
+    <div class="map-layers">
+      <button type="button" class="chip on" data-layer="archive" aria-pressed="true"><i class="dot-arch"></i>Archive works</button>
     </div>
     <div class="trip" id="trip" aria-live="polite">
-      <div class="trip-head"><h3>Plan your walk.</h3><span class="trip-sum tiny"></span></div>
-      <p class="trip-hint tiny grey">Click a point on the map and press <b>+ Add to my walk</b>. Hidden places and archive works can be mixed.</p>
+      <div class="trip-head"><h3>Your walk.</h3><span class="trip-sum tiny"></span></div>
+      <p class="trip-hint">Press <b>+</b> next to a place, or on any point on the map.</p>
       <ol class="trip-list"></ol>
       <div class="trip-actions">
-        <button type="button" class="map-btn" data-trip="three">The 3 hidden places</button>
+        <button type="button" class="map-btn" data-trip="three">Add the 3 places</button>
         <button type="button" class="map-btn" data-trip="order">Shortest order</button>
-        <button type="button" class="map-btn" data-trip="me" aria-pressed="false">Start from me</button>
         <button type="button" class="map-btn" data-trip="clear">Clear</button>
-        <a class="map-btn cta" data-trip="go" href="#" target="_blank" rel="noopener">Open walk in Google Maps ↗</a>
+        <a class="map-btn cta" data-trip="go" href="#" target="_blank" rel="noopener">Google Maps ↗</a>
       </div>
     </div>`;
   // layer switches go into the text card, the walk gets its own card (right side of the map on desktop)
@@ -70,15 +67,20 @@
   tripCard.className = "trip-card";
   tripCard.setAttribute("aria-label", "Plan your walk");
   tripCard.appendChild(tools.querySelector(".trip"));
+  // the archive switch sits next to the other map buttons
+  const actions = card && card.querySelector(".map-actions");
+  if (actions) actions.appendChild(tools.querySelector(".chip"));
+  tools.querySelector(".map-layers").remove();
   if (card) card.appendChild(tools);
-  mapBox.parentElement.appendChild(tripCard);
+  const side = document.createElement("div");
+  side.className = "map-side";
+  if (card) { card.parentElement.insertBefore(side, card); side.appendChild(card); }
+  side.appendChild(tripCard);
 
   tools.querySelectorAll("[data-layer]").forEach(btn => btn.addEventListener("click", () => {
-    const layer = btn.dataset.layer === "main" ? mainLayer : archiveLayer;
     const on = btn.classList.toggle("on");
     btn.setAttribute("aria-pressed", on);
-    if (btn.dataset.layer === "main") brutalMarkers.forEach(m => on ? m.addTo(map) : map.removeLayer(m));
-    else on ? archiveLayer.addTo(map) : map.removeLayer(archiveLayer);
+    on ? archiveLayer.addTo(map) : map.removeLayer(archiveLayer);
   }));
 
   // the list of the 3 places on the frontpage gets a small "+" too
@@ -116,12 +118,8 @@
       const it = items[k];
       return `<li class="${it.kind}">
         <span class="trip-no">${i + 1}</span>
-        <button type="button" class="trip-name" data-fly="${k}">${esc(it.name)}<small>${it.kind === "main" ? "Hidden place " + it.no : "Archive"}</small></button>
-        <span class="trip-move">
-          <button type="button" data-up="${i}" aria-label="Move up" ${i === 0 ? "disabled" : ""}>↑</button>
-          <button type="button" data-down="${i}" aria-label="Move down" ${i === trip.length - 1 ? "disabled" : ""}>↓</button>
-          <button type="button" data-remove="${i}" aria-label="Remove">×</button>
-        </span></li>`;
+        <button type="button" class="trip-name" data-fly="${k}">${esc(it.name)}</button>
+        <button type="button" class="trip-x" data-remove="${i}" aria-label="Remove ${esc(it.name)}">×</button></li>`;
     }).join("");
     hint.hidden = trip.length > 0;
     // distance and time (straight lines x 1.3 for real streets, walking 4.8 km/h)
@@ -129,7 +127,8 @@
     for (let i = 1; i < s.length; i++) d += km(s[i - 1], s[i]);
     d *= 1.3;
     const min = Math.round(d / 4.8 * 60);
-    sum.textContent = trip.length ? `${trip.length} stop${trip.length > 1 ? "s" : ""}` + (s.length > 1 ? ` - ${d.toFixed(1)} km - about ${min < 60 ? min + " min" : Math.floor(min / 60) + " h " + (min % 60) + " min"} walking` : "") : "";
+    sum.textContent = s.length > 1 ? `${d.toFixed(1)} km - ${min < 60 ? min + " min" : Math.floor(min / 60) + " h " + (min % 60) + " min"}` : "";
+    tripCard.classList.toggle("empty", !trip.length);
     // line + numbers on the map
     if (s.length > 1) L.polyline(s.map(p => [p.lat, p.lng]), { color: "#fff", weight: 3, opacity: .9, dashArray: "1 9", lineCap: "round" }).addTo(tripLayer);
     trip.forEach((k, i) => {
@@ -144,7 +143,7 @@
     document.querySelectorAll("[data-add]").forEach(b => {
       const on = isIn(b.dataset.add);
       b.classList.toggle("added", on);
-      if (b.classList.contains("pop-add")) b.textContent = on ? "✓ In my walk - remove" : "+ Add to my walk";
+      if (b.classList.contains("pop-add")) b.textContent = on ? "✓ In your walk" : "+ Add to my walk";
       else b.textContent = on ? "✓" : "+";
     });
     // Google Maps link

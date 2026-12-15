@@ -138,6 +138,7 @@ if (rows) {
         <span class="rname">${b.name}.</span>
         <span class="ryear tiny grey">${b.years}</span>
         <span class="rarch spaced grey">${b.arch}</span>
+        <span class="rtoggle" aria-hidden="true">+</span>
       </button>
       <div class="text" id="more${i}">
         <dl class="facts">
@@ -335,11 +336,10 @@ if (mapBox && window.L) {
   const all = L.latLngBounds(places.map(p => [p.lat, p.lng]));
   // on desktop the text card covers the left part of the map: keep the places to the right of it
   const mapPad = () => {
-    const card = mapBox.parentElement.querySelector(".map-txt");
+    // the cards sit on the left of the map on desktop (.map-side, made by js/map-plus.js)
+    const card = mapBox.parentElement.querySelector(".map-side") || mapBox.parentElement.querySelector(".map-txt");
     const over = card && getComputedStyle(card).position === "absolute";
-    const trip = mapBox.parentElement.querySelector(".trip-card");
-    const right = trip && getComputedStyle(trip).position === "absolute" ? mapBox.offsetWidth - trip.offsetLeft + 40 : 60;
-    return over ? { paddingTopLeft: [card.offsetLeft + card.offsetWidth + 50, 60], paddingBottomRight: [right, 60] } : { padding: [60, 60] };
+    return over ? { paddingTopLeft: [card.offsetLeft + card.offsetWidth + 50, 60], paddingBottomRight: [60, 60] } : { padding: [60, 60] };
   };
   window.brutalMapPad = mapPad;
   const flyPoint = (ll, z = 16, d = 1) => map.flyToBounds(L.latLngBounds([ll, ll]), { ...mapPad(), maxZoom: z, duration: d });
