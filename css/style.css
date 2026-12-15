@@ -865,5 +865,5 @@ html[data-theme="dark"] .model3d,
 html[data-theme="dark"] .gal-box { filter: invert(1) hue-rotate(180deg); }
 html[data-theme="dark"] .strip img, html[data-theme="dark"] .gal-main img, html[data-theme="dark"] .gal-thumbs img,
 html[data-theme="dark"] .place .strip img, html[data-theme="dark"] .story-photo img, html[data-theme="dark"] .tl-photo img {
-  filter: invert(1) hue-rotate(180deg) grayscale(1) contrast(1.15);
+  filter: invert(1) hue-rotate(180deg) grayscale(1) contrast(1.15) !important;
 }
