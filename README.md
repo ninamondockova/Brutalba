@@ -12,17 +12,23 @@ Exam project *Hidden Places* – Multimedia Production 1, Multimedia Design, Bus
 Designed & coded by Nina Mondočková.
 
 ## Features
-- Mobile-first, responsive layout; horizontal scroll on desktop
-- Interactive map (Leaflet) with recommended walking routes, stations and navigation
-- Audio guide (read aloud by the browser), stamp collecting, sharing
-- Accessibility info, history timeline, sketch → drawing → interactive 3D model (Three.js) for each place
-- Live sundial, archive database (search, filters, random discovery)
+- Responsive layout, EN / SK language switch, dark mode
+- Full-width hero video
+- Dark interactive map (Leaflet) with the 3 places and 9 archive works, "plan your walk" with Google Maps directions
+- Audio guide (ElevenLabs voice), sharing, small photo gallery on every place page
+- "Go there" + "Can I go there?" info, history timeline, sketch → drawing → interactive 3D model (Three.js)
+- Live sundial, archive with search and opening rows
 - Blueprint mode and city soundscape (Web Audio) on the place pages
+
+## Files
+- `index.html`, `sundial.html`, `medena.html`, `vents.html`
+- `css/style.css` (all pages), `css/redesign.css` (place pages), `css/fonts.css`
+- `js/main.js` (menu, archive, map, walk), `js/place.js` (place pages), `js/i18n.js` (language + dark mode)
 
 ## Run it
 Open `index.html` in a browser, or serve the folder (e.g. `python3 -m http.server 8000`).
-Location features (Where am I?, stamps) need https or localhost.
+Location (Where am I?) needs https or localhost.
 
 ## Credits
-Photos of the Vents: by the author. Sundial and Medená: umeniemesta.sk (Galéria mesta Bratislavy) and Wikimedia Commons – credited on each photo.
-Map tiles © Esri, map data © OpenStreetMap contributors. Libraries: Leaflet, Three.js. Fonts (self-hosted, OFL): Archivo, Inter, IBM Plex Mono.
+Photos of the Vents: by the author. Sundial and the archive works: umeniemesta.sk (Galéria mesta Bratislavy).
+Map tiles © Esri, map data © OpenStreetMap contributors. Libraries: Leaflet, Three.js. Fonts (self-hosted, OFL): Archivo, Inter, IBM Plex Mono, Unbounded.

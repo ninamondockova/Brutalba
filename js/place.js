@@ -1,67 +1,111 @@
+const dial = document.getElementById("dial");
+
+if (dial) {
+  const LONGITUDE = 17.11;
+  const shadow = dial.querySelector(".shadow");
+  const readTime = document.getElementById("solarTime");
+  const readNote = document.getElementById("solarNote");
+
+  for (let h = 6; h <= 18; h++) {
+    const tick = document.createElement("span");
+    tick.className = "tick";
+    tick.style.transform = `rotate(${-(h - 12) * 15}deg)`;
+    tick.innerHTML = `<b style="transform:rotate(${(h - 12) * 15}deg)">${h}</b>`;
+    dial.appendChild(tick);
+  }
+
+  function equationOfTime(date) {
+    const start = Date.UTC(date.getUTCFullYear(), 0, 0);
+    const day = Math.floor((date - start) / 86400000);
+    const B = (2 * Math.PI / 365) * (day - 81);
+    return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  }
+
+  function updateSundial() {
+    const now = new Date();
+    const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
+    let solar = utcMinutes + LONGITUDE * 4 + equationOfTime(now);
+    solar = (solar + 1440) % 1440;
+    const hours = solar / 60;
+
+    shadow.style.transform = `rotate(${-(hours - 12) * 15}deg)`;
+
+    const hh = String(Math.floor(hours)).padStart(2, "0");
+    const mm = String(Math.floor(solar % 60)).padStart(2, "0");
+    readTime.textContent = `${hh}:${mm}`;
+
+    const night = hours < 6 || hours > 18;
+    shadow.style.opacity = night ? 0.15 : 1;
+    readNote.textContent = night
+      ? "The sun is down - the real sundial is asleep. Come back in daylight."
+      : "This is the time the concrete sundial in Petržalka shows right now - if the sky is clear.";
+  }
+
+  updateSundial();
+  setInterval(updateSundial, 30000);
+}
+
 const stationText = [
   "Station: the Sundial. You are standing in front of the largest sundial in Slovakia. Sculptor Štefan Prokop made it in 1988 as an art addition to the Prístavný bridge. The half-ring dial lies parallel to the equator, and the steel rod is parallel to the Earth's axis. On a sunny day its shadow tells the time from seven in the morning to five in the afternoon. Look for the ten round discs that show the sun rising and setting, and the relief of a standing figure in the middle.",
   "Station: the block on Medená. This residential building was designed by Štefan Svetko and Julián Hauskrecht and built between 1969 and 1974. Svetko also co-designed the upside-down pyramid of the Slovak Radio, a few minutes from here. Look up: on one side, terraces full of plants step back floor by floor like a giant staircase. Deep concrete fins cut the facade into vertical stripes, yellow panels sit between the windows, and the whole block stands on tall yellow pillars. It is a private home, so look at it from the pavement.",
   "Station: the Vents. Behind the triangular Prior department store, today Tesco, stand three tall vents. Each carries a T-shaped pipe with two flared mouths that look in opposite directions, one to the car park and one to the wall. Architect Ivan Matušík, who designed Prior itself, added them between 1994 and 1999, when the air system of the store was rebuilt. They breathe for the building, and they look like sculptures. Notice the travertine rings at their base: the same stone as on Prior."
 ];
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-listen]");
-  if (b) playGuide(Number(b.dataset.listen), b);
-});
 
-const routes = [
-  { name: "Old Town in 20 minutes.", stops: [2, 1], note: "Two stops a few streets apart - perfect between lectures." },
-  { name: "Concrete afternoon.", stops: [2, 1, 0], note: "All three: Old Town, over Starý most and along the Danube to Petržalka." }
-];
-const compass = (a, b) => {
-  const y = Math.sin((b.lng - a.lng) * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180);
-  const x = Math.cos(a.lat * Math.PI / 180) * Math.sin(b.lat * Math.PI / 180) -
-            Math.sin(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.cos((b.lng - a.lng) * Math.PI / 180);
-  const deg = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
-  return ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"][Math.round(deg / 45) % 8];
-};
-const walkKm = (a, b) => L.latLng(a.lat, a.lng).distanceTo([b.lat, b.lng]) / 1000 * 1.35;
-
-if (typeof brutalMap !== "undefined" && brutalMap && document.getElementById("routePanel")) {
-  const map = brutalMap;
-  const panel = document.getElementById("routePanel");
-  let line = null, current = null, step = 0;
-
-  function draw() {
-    const r = routes[current];
-    const i = r.stops[step], p = places[i];
-    const next = r.stops[step + 1];
-    const legs = r.stops.map((s, k) => `<li class="${k === step ? "on" : k < step ? "done" : ""}"><span>${String(k + 1).padStart(2, "0")}</span>${places[s].name}</li>`).join("");
-    panel.innerHTML = `
-      <ol class="legs">${legs}</ol>
-      <div class="map-actions">
-        <button class="map-btn" data-listen="${i}">▶ Listen.</button>
-        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">Navigate ↗</a>
-        ${next !== undefined ? '<button class="map-btn" data-step="1">Next stop →</button>' : ""}
-      </div>`;
-    panel.hidden = false;
-    if (window.brutalFly) window.brutalFly([p.lat, p.lng]); else map.flyTo([p.lat, p.lng], 16, { duration: 1 });
-    brutalMarkers[i].openPopup();
-  }
-
-  document.querySelectorAll("[data-route]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const r = Number(btn.dataset.route);
-      document.querySelectorAll("[data-route]").forEach(b => b.classList.toggle("on", b === btn && current !== r));
-      if (line) { map.removeLayer(line); line = null; }
-      if (current === r) { current = null; panel.hidden = true; return; }
-      current = r; step = 0;
-      line = L.polyline(routes[r].stops.map(i => [places[i].lat, places[i].lng]),
-        { color: "#fff", weight: 3, dashArray: "2 8", lineCap: "square" }).addTo(map);
-      draw();
-    });
-  });
-  panel.addEventListener("click", e => {
-    const b = e.target.closest("[data-step]");
-    if (!b) return;
-    step = Math.max(0, Math.min(routes[current].stops.length - 1, step + Number(b.dataset.step)));
-    draw();
-  });
+const AUDIO_FILES = ["audio/01-sundial.mp3", "audio/02-medena.mp3", "audio/03-vents.mp3"];
+let guideAudio = null, guideBtn = null;
+function resetGuideBtn() {
+  if (!guideBtn) return;
+  guideBtn.classList.remove("on");
+  guideBtn.textContent = guideBtn.dataset.label || "▶ Listen.";
+  guideBtn = null;
 }
+function playGuide(i, btn) {
+  const same = guideBtn === btn && guideAudio && !guideAudio.paused;
+  if (guideAudio) { guideAudio.pause(); guideAudio.currentTime = 0; }
+  resetGuideBtn();
+  if (same) return;
+  guideAudio = new Audio(AUDIO_FILES[i]);
+  btn.dataset.label = btn.dataset.label || btn.textContent;
+  btn.textContent = "■ Stop.";
+  btn.classList.add("on");
+  guideBtn = btn;
+  guideAudio.addEventListener("ended", resetGuideBtn);
+  guideAudio.play().catch(() => speakFallback(i, btn));
+}
+function speakFallback(i, btn) {
+  if (!("speechSynthesis" in window)) { resetGuideBtn(); return; }
+  const u = new SpeechSynthesisUtterance(stationText[i]);
+  u.lang = "en-GB"; u.rate = 0.95;
+  u.onend = resetGuideBtn;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+  guideAudio = { pause: () => speechSynthesis.cancel(), get paused() { return !speechSynthesis.speaking; }, set currentTime(v) {} };
+}
+
+const audioBtn = document.querySelector("[data-audio]");
+if (audioBtn) {
+  const here = Number(audioBtn.dataset.audio || 0);
+  const status = document.querySelector(".audio-status");
+  const probe = new Audio(AUDIO_FILES[here]);
+  probe.preload = "metadata";
+  probe.addEventListener("loadedmetadata", () => {
+    const m = Math.floor(probe.duration / 60), sec = String(Math.round(probe.duration % 60)).padStart(2, "0");
+    if (status) status.textContent = `${m}:${sec} min, narrated audio guide`;
+  });
+  audioBtn.addEventListener("click", () => playGuide(here, audioBtn));
+  window.addEventListener("pagehide", () => { if (guideAudio) guideAudio.pause(); });
+}
+
+document.querySelectorAll("[data-share]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const data = { title: document.title, text: "A hidden place of concrete Bratislava:", url: location.href };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(location.href);
+      btn.textContent = "Link copied.";
+    } catch (e) { }
+  });
+});
 
 const drawings = {
   sundial: {
@@ -325,16 +369,6 @@ if (modelBox && window.THREE) {
   modelBox.innerHTML = '<p class="spaced grey" style="padding:20px">The 3D model needs an internet connection.</p>';
 }
 
-const explore = document.querySelector(".explore");
-if (explore && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  explore.addEventListener("mousemove", e => {
-    const r = explore.getBoundingClientRect();
-    const x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.25;
-    explore.style.transform = `translate(${x}px, ${y}px)`;
-  });
-  explore.addEventListener("mouseleave", () => { explore.style.transform = ""; });
-}
-
 document.querySelectorAll("[data-blueprint]").forEach(btn => {
   const fig = btn.closest("figure");
   btn.addEventListener("click", () => {
@@ -383,3 +417,77 @@ document.querySelectorAll("[data-blueprint]").forEach(btn => {
     btns.forEach(x => { x.textContent = on ? "Sound: on" : "Sound: off"; x.setAttribute("aria-pressed", on); x.classList.toggle("on", on); });
   }));
 })();
+
+document.querySelectorAll("[data-gallery]").forEach(gal => {
+  const thumbs = [...gal.querySelectorAll(".gal-thumbs button")];
+  const img = gal.querySelector(".gal-main img");
+  const count = gal.querySelector(".gal-count b");
+  const pad2 = n => String(n).padStart(2, "0");
+  let cur = 0;
+
+  function show(i) {
+    cur = (i + thumbs.length) % thumbs.length;
+    const t = thumbs[cur].dataset;
+    img.classList.add("swap");
+    const next = new Image();
+    next.onload = next.onerror = () => {
+      img.src = t.src; img.alt = t.alt;
+      img.classList.remove("swap");
+    };
+    next.src = t.src;
+    count.textContent = pad2(cur + 1);
+    thumbs.forEach((b, j) => { b.classList.toggle("on", j === cur); b.setAttribute("aria-current", j === cur ? "true" : "false"); });
+    if (box.open) fillBox();
+  }
+
+  gal.querySelector(".gal-prev").addEventListener("click", () => show(cur - 1));
+  gal.querySelector(".gal-next").addEventListener("click", () => show(cur + 1));
+  thumbs.forEach((b, i) => b.addEventListener("click", () => show(i)));
+  img.addEventListener("click", () => openBox());
+
+  let visible = false;
+  if ("IntersectionObserver" in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: .4 }).observe(gal);
+  document.addEventListener("keydown", e => {
+    if (e.target.closest("input, textarea")) return;
+    if (!visible && !box.open) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+  });
+
+  let x0 = null;
+  const stage = gal.querySelector(".gal-stage");
+  const onStart = e => { x0 = e.touches[0].clientX; };
+  const onEnd = e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
+  };
+  stage.addEventListener("touchstart", onStart, { passive: true });
+  stage.addEventListener("touchend", onEnd);
+
+  const box = document.createElement("dialog");
+  box.className = "gal-box";
+  box.setAttribute("aria-label", "Photo gallery, full screen");
+  box.innerHTML = `<img alt=""><p class="gal-box-cap tiny"></p>
+    <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="gal-arrow gal-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" class="gal-close" aria-label="Close">×</button>`;
+  document.body.appendChild(box);
+  const bImg = box.querySelector("img"), bCap = box.querySelector(".gal-box-cap");
+  function fillBox() {
+    const t = thumbs[cur].dataset;
+    bImg.src = t.src; bImg.alt = t.alt;
+    bCap.textContent = `${pad2(cur + 1)} / ${pad2(thumbs.length)}`;
+  }
+  function openBox() { fillBox(); if (box.showModal) box.showModal(); else box.setAttribute("open", ""); }
+  gal.querySelector(".gal-full").addEventListener("click", openBox);
+  box.querySelector(".gal-prev").addEventListener("click", () => show(cur - 1));
+  box.querySelector(".gal-next").addEventListener("click", () => show(cur + 1));
+  box.querySelector(".gal-close").addEventListener("click", () => box.close());
+  box.addEventListener("click", e => { if (e.target === box) box.close(); });
+  box.addEventListener("touchstart", onStart, { passive: true });
+  box.addEventListener("touchend", onEnd);
+
+  show(0);
+});

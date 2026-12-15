@@ -1,35 +1,6 @@
-const burger = document.querySelector(".burger");
-const nav = document.querySelector(".main-nav");
-
-if (burger && nav) {
-  burger.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    burger.setAttribute("aria-expanded", isOpen);
-    burger.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-  });
-
-  nav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      burger.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-const topBar = document.querySelector(".top");
-const track = document.getElementById("track");
-function updateLogo() {
-  if (!topBar) return;
-  const moved = window.scrollY > 280 || (track && track.scrollLeft > 280);
-  topBar.classList.toggle("scrolled", moved);
-}
-window.addEventListener("scroll", updateLogo, { passive: true });
-if (track) track.addEventListener("scroll", updateLogo, { passive: true });
-updateLogo();
-
 const buildings = [
   { name: "Drinking Doves", lat: 48.1335422, lng: 17.1116180, img: "https://umeniemesta.sk/storage/media/1514/YFDUXGlJY03EF00qHUo9anU4ttYqv_lUpOBEK3K-nTc.jpeg",
-    years: "1981 - 1982", arch: "Ambróz Balážik, Alfonz Torma", tags: ["standing", "art"],
+    years: "1981 - 1982", arch: "Ambróz Balážik, Alfonz Torma",
     material: "Hydronalium, concrete, white concrete, travertine",
     size: "Basin 14.9 m wide, sculpture 3 m high",
     address: "Sad Janka Kráľa, south-east corner, Krasovského ulica, Petržalka",
@@ -37,7 +8,7 @@ const buildings = [
     text: "Three stylised doves drink from a chalice in the middle of a round basin. The water once shot up to 5 m and ran down a white concrete relief on the bottom of the pool. Made during the 1977 - 1983 renovation of the oldest public park in Central Europe.",
     url: "https://umeniemesta.sk/en/artworks/recG2OMbPn9XsoxRk" },
   { name: "Columbarium", lat: 48.2117610, lng: 17.0431900, img: "https://umeniemesta.sk/storage/media/1531/aiCHb5UbNmHI-1V2vjfjMPcLZW0Z4L6duKik8OBxbOo.jpeg",
-    years: "1967", arch: "Ferdinand Milučký", tags: ["standing", "art"],
+    years: "1967", arch: "Ferdinand Milučký",
     material: "Concrete, cast and masonry",
     size: "Not documented",
     address: "Hodonínska 44, meadow below the Urn Grove at the Crematorium",
@@ -45,7 +16,7 @@ const buildings = [
     text: "A long concrete wave where landscape, architecture and sculpture meet. It was planned for the urns of state officials and for memorial ceremonies, but it was never used that way. Milučký shaped it after the terrain and the forest instead of the other way round.",
     url: "https://umeniemesta.sk/diela/recIBaXYBXXvrSM7w" },
   { name: "Clock with Chimes", lat: 48.1448580, lng: 17.1143200, img: "https://umeniemesta.sk/storage/media/1280/QXCnTOP3RKmwn32y9w05sIbvq51cmHatP0_ttLEr-_g.jpeg",
-    years: "1968 - 1969", arch: "Jaroslav Kočiš, Ivan Matušík", tags: ["standing", "art"],
+    years: "1968 - 1969", arch: "Jaroslav Kočiš, Ivan Matušík",
     material: "Spiš travertine, copper sheet",
     size: "12 bells in 3 rows of 4",
     address: "Former Prior department store (today Tesco), Dunajská 3, Old Town",
@@ -53,7 +24,7 @@ const buildings = [
     text: "Twelve bells hang above a clock face made of a circle inside a square, set in polished and rough travertine. The chimes were finished in January 1969 and bring sound into the strict modernist facade of Prior. Right next to our third hidden place, the Vents.",
     url: "https://umeniemesta.sk/en/artworks/recdytWR06dMAo4Wt" },
   { name: "Set of four reliefs", lat: 48.1586810, lng: 17.1056650, img: "https://umeniemesta.sk/storage/media/1471/ejcW6X6eHRo2kMKh9IGo1lWv7Y3C1lcQvHOyr8uUMgE.jpeg",
-    years: "1969 - 1971", arch: "Juraj Rusňák, Ladislav Prümmer", tags: ["standing", "art"],
+    years: "1969 - 1971", arch: "Juraj Rusňák, Ladislav Prümmer",
     material: "White concrete (artificial stone), cast",
     size: "1 × 200 × 390 cm, 3 × 200 × 200 cm",
     address: "Main Railway Station, Námestie Franza Liszta, Old Town",
@@ -61,7 +32,7 @@ const buildings = [
     text: "Four abstract reliefs placed in an irregular rhythm along a concrete wall. Their patterns look like labyrinths or insect tunnels, half strict geometry, half chance. They also lead the way towards the post office building.",
     url: "https://umeniemesta.sk/en/artworks/recLEtCKEyzKfZ0as" },
   { name: "Earth", lat: 48.1695770, lng: 17.0707940, img: "https://umeniemesta.sk/storage/media/1588/JqfCUz9aU3JAeIk0MYxBJzo3VuxNePmJ5Tv3il5sY2Q.jpeg",
-    years: "1965 - 1972", arch: "Juraj Hovorka, Jaroslav Kočiš", tags: ["standing", "art"],
+    years: "1965 - 1972", arch: "Juraj Hovorka, Jaroslav Kočiš",
     material: "Hydronalium, stainless steel, concrete",
     size: "Over 5 m high, the sphere weighs about 1.3 t",
     address: "Slovak Academy of Sciences, Dúbravská cesta 9, opposite the main entrance",
@@ -69,7 +40,7 @@ const buildings = [
     text: "A perforated metal sphere with relief details on a slim steel and concrete column. It came out of a competition for the 20th anniversary of the liberation of Czechoslovakia. At first it was meant to stand in a pond.",
     url: "https://umeniemesta.sk/en/artworks/recLze7qv3kQikqRb" },
   { name: "Family", lat: 48.1559400, lng: 17.1209140, img: "https://umeniemesta.sk/storage/media/1046/6Rlt8ABYblWaF6rT4VYdwVZHEBqOB6tQtPKg7dLiTx4.jpeg",
-    years: "1967", arch: "Rudolf Uher", tags: ["standing", "art"],
+    years: "1967", arch: "Rudolf Uher",
     material: "Travertine, carved",
     size: "191 × 286 × 158 cm, on a 60 cm pedestal",
     address: "Jur Hronec dormitory, Bernolákova 1, Old Town",
@@ -77,7 +48,7 @@ const buildings = [
     text: "Three cube-like, almost abstract shapes on a travertine pedestal, next to the bust of Jur Hronec. Since the car park grew, the sculpture stands on a small island between parked cars and is hard to see. (The source also gives 1976 as the year.)",
     url: "https://umeniemesta.sk/en/artworks/recNuwyZyuY1CAEmf" },
   { name: "Fountain", lat: 48.1547240, lng: 17.0914070, img: "https://umeniemesta.sk/storage/media/1439/R90JnGVJPjR8lO8uVUdRIaPEkC25Xn1cPae4AwinNHg.jpeg",
-    years: "1980", arch: "Juraj Gavula, Peter Csellágh", tags: ["standing", "art"],
+    years: "1980", arch: "Juraj Gavula, Peter Csellágh",
     material: "Travertine, andesite, metal",
     size: "Not documented",
     address: "Park of the former House of the Socialist Youth Union, Majakovského 9",
@@ -85,7 +56,7 @@ const buildings = [
     text: "A travertine sphere, a symbol of the Earth and the cosmos, sits on an andesite platform above a rectangular pool. The emblem of the Socialist Youth Union was taken off the sphere in the 1990s, only its frame is left.",
     url: "https://umeniemesta.sk/en/artworks/recaXYPxMmX8Mv8xW" },
   { name: "Springs", lat: 48.1488290, lng: 17.0831920, img: "https://umeniemesta.sk/storage/media/1246/gbnaHYepZl3f4gI3LCP8we4Sz-K7C3ltAhSCTbG3qqU.jpeg",
-    years: "1974", arch: "Juraj Hovorka", tags: ["standing", "art"],
+    years: "1974", arch: "Juraj Hovorka",
     material: "Black syenite, cut and polished",
     size: "2 stelae of 3 stone segments",
     address: "Garden of the Bôrik hotel, Bôrik 15",
@@ -93,7 +64,7 @@ const buildings = [
     text: "Two polished stone stelae with a gap between them, like a riverbed or the mouth of a cave. Reliefs of intertwined streams run over the surface. Bôrik was the hotel of party officials during socialism, today it is used by the government.",
     url: "https://umeniemesta.sk/en/artworks/recpxFCRWtqM6OPoR" },
   { name: "Geometric reliefs", lat: 48.1247830, lng: 17.1303830, img: "",
-    years: "Late 1970s", arch: "Author unknown", tags: ["standing", "art"],
+    years: "Late 1970s", arch: "Author unknown",
     material: "Concrete",
     size: "4 × 255 × 120 cm",
     address: "Bulíkova 27, Petržalka",
@@ -102,17 +73,91 @@ const buildings = [
     url: "http://www.supissoch.sk/geometricke-reliefy/" }
 ];
 
+const pad2 = n => String(n).padStart(2, "0");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const burger = document.querySelector(".burger");
+const nav = document.querySelector(".main-nav");
+if (burger && nav) {
+  burger.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    nav.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+  }));
+}
+
+const topBar = document.querySelector(".top");
+const updateLogo = () => topBar && topBar.classList.toggle("scrolled", scrollY > 280);
+addEventListener("scroll", updateLogo, { passive: true });
+updateLogo();
+
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  const id = a.getAttribute("href");
+  const el = id.length > 1 && document.querySelector(id);
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  history.replaceState(null, "", id);
+}));
+
+const bar = document.createElement("div");
+bar.className = "hprogress";
+document.body.appendChild(bar);
+const updateBar = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+};
+addEventListener("scroll", updateBar, { passive: true });
+addEventListener("resize", updateBar);
+updateBar();
+
+const parallaxItems = document.querySelectorAll(".parallax, .place .strip");
+if (parallaxItems.length && !reduceMotion) {
+  const update = () => parallaxItems.forEach(el => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--sy", `${(r.top + r.height / 2 - innerHeight / 2) / innerHeight * -40}px`);
+    el.style.setProperty("--sx", "0px");
+  });
+  let ticking = false;
+  const onMove = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  };
+  addEventListener("scroll", onMove, { passive: true });
+  addEventListener("resize", onMove);
+  update();
+}
+
+if (finePointer) {
+  const ball = document.createElement("div");
+  ball.className = "cursor";
+  document.body.appendChild(ball);
+  let mx = innerWidth / 2, my = innerHeight / 2, bx = mx, by = my;
+  document.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; ball.classList.remove("hide"); });
+  document.addEventListener("mouseleave", () => ball.classList.add("hide"));
+  document.addEventListener("mouseover", e => ball.classList.toggle("big", !!e.target.closest("a, button, .spot, input, .leaflet-marker-icon")));
+  (function follow() {
+    bx += (mx - bx) * 0.25;
+    by += (my - by) * 0.25;
+    ball.style.left = bx + "px";
+    ball.style.top = by + "px";
+    requestAnimationFrame(follow);
+  })();
+}
+
 const rows = document.getElementById("rows");
-
 if (rows) {
-  const pad = n => String(n).padStart(2, "0");
-
   rows.innerHTML = buildings.map((b, i) => `
-    <article class="row ${b.tags.includes("demolished") ? "gone" : ""}"
-             data-tags="${b.tags.join(" ")}"
-             data-search="${[b.name, b.arch, b.years, b.material, b.address].join(" ").toLowerCase()}">
+    <article class="row" data-search="${[b.name, b.arch, b.years, b.material, b.address].join(" ").toLowerCase()}">
       <button aria-expanded="false" aria-controls="more${i}">
-        <span class="rn tiny grey">(${pad(i + 1)})</span>
+        <span class="rn tiny grey">(${pad2(i + 1)})</span>
         <span class="rname">${b.name}.</span>
         <span class="ryear tiny grey">${b.years}</span>
         <span class="rarch spaced grey">${b.arch}</span>
@@ -127,94 +172,33 @@ if (rows) {
           <dt>Where</dt><dd>${b.address}</dd>
           <dt>State</dt><dd>${b.state}</dd>
         </dl>
-        <p class="spaced">${b.text}${b.url ? ` <a class="tiny src-link" href="${b.url}" target="_blank" rel="noopener">Source ↗</a>` : ""}</p>
+        <p class="spaced">${b.text} <a class="tiny src-link" href="${b.url}" target="_blank" rel="noopener">Source ↗</a></p>
       </div>
     </article>`).join("");
 
   rows.addEventListener("click", e => {
     const btn = e.target.closest(".row > button");
-    if (!btn) return;
-    const row = btn.parentElement;
-    const open = row.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open);
+    if (btn) btn.setAttribute("aria-expanded", btn.parentElement.classList.toggle("open"));
   });
 
   const q = document.getElementById("q");
-  const count = document.getElementById("cnt");
-  const noResults = document.getElementById("nores");
-  let filter = "all";
-
-  function applyFilters() {
+  const search = () => {
     const term = q.value.trim().toLowerCase();
     let shown = 0;
     rows.querySelectorAll(".row").forEach(row => {
-      const matchFilter = filter === "all" || row.dataset.tags.split(" ").includes(filter);
-      const matchSearch = !term || row.dataset.search.includes(term);
-      const ok = matchFilter && matchSearch;
+      const ok = !term || row.dataset.search.includes(term);
       row.classList.toggle("hide", !ok);
       if (ok) shown++;
     });
-    count.textContent = pad(shown);
-    noResults.classList.toggle("show", shown === 0);
-  }
-
-  q.addEventListener("input", applyFilters);
-  applyFilters();
-
-  document.querySelectorAll("[data-f]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      filter = btn.dataset.f;
-      document.querySelectorAll("[data-f]").forEach(b => b.classList.toggle("on", b === btn));
-      applyFilters();
-    });
-  });
-}
-
-const dial = document.getElementById("dial");
-
-if (dial) {
-  const LONGITUDE = 17.11;
-  const shadow = dial.querySelector(".shadow");
-  const readTime = document.getElementById("solarTime");
-  const readNote = document.getElementById("solarNote");
-
-  for (let h = 6; h <= 18; h++) {
-    const tick = document.createElement("span");
-    tick.className = "tick";
-    tick.style.transform = `rotate(${-(h - 12) * 15}deg)`;
-    tick.innerHTML = `<b style="transform:rotate(${(h - 12) * 15}deg)">${h}</b>`;
-    dial.appendChild(tick);
-  }
-
-  function equationOfTime(date) {
-    const start = Date.UTC(date.getUTCFullYear(), 0, 0);
-    const day = Math.floor((date - start) / 86400000);
-    const B = (2 * Math.PI / 365) * (day - 81);
-    return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
-  }
-
-  function updateSundial() {
-    const now = new Date();
-    const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
-    let solar = utcMinutes + LONGITUDE * 4 + equationOfTime(now);
-    solar = (solar + 1440) % 1440;
-    const hours = solar / 60;
-
-    shadow.style.transform = `rotate(${-(hours - 12) * 15}deg)`;
-
-    const hh = String(Math.floor(hours)).padStart(2, "0");
-    const mm = String(Math.floor(solar % 60)).padStart(2, "0");
-    readTime.textContent = `${hh}:${mm}`;
-
-    const night = hours < 6 || hours > 18;
-    shadow.style.opacity = night ? 0.15 : 1;
-    readNote.textContent = night
-      ? "The sun is down - the real sundial is asleep. Come back in daylight."
-      : "This is the time the concrete sundial in Petržalka shows right now - if the sky is clear.";
-  }
-
-  updateSundial();
-  setInterval(updateSundial, 30000);
+    document.getElementById("cnt").textContent = pad2(shown);
+    document.getElementById("nores").classList.toggle("show", shown === 0);
+  };
+  q.addEventListener("input", search);
+  search();
+  document.querySelectorAll("[data-f]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-f]").forEach(b => b.classList.toggle("on", b === btn));
+    search();
+  }));
 }
 
 const places = [
@@ -225,49 +209,23 @@ const places = [
   { name: "The Vents.", where: "Behind Prior, Kamenné námestie", page: "vents.html", lat: 48.1452410, lng: 17.1151858,
     img: "img/vents-card.jpg" }
 ];
-const routeOrder = [2, 1, 0];
-const routeLink = "https://www.google.com/maps/dir/?api=1&travelmode=walking"
-  + "&origin=48.1452410,17.1151858&waypoints=48.1418473,17.1124993&destination=48.1294870,17.1308640";
 
 const mapBox = document.getElementById("mapBox");
-const mapMsg = document.querySelector(".map-msg");
-const pad2 = n => String(n).padStart(2, "0");
-const directions = p => `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${p.lat},${p.lng}`;
-const say = t => { if (mapMsg) mapMsg.textContent = t; };
-
-if (mapBox && !window.L) {
-  const spots = [[64, 78], [46, 38], [54, 26]];
-  mapBox.classList.add("map-fake");
-  places.forEach((p, i) => {
-    const a = document.createElement("a");
-    a.className = "pin fake-pin";
-    a.href = p.page;
-    a.style.left = spots[i][0] + "%";
-    a.style.top = spots[i][1] + "%";
-    a.title = p.name;
-    a.innerHTML = `<span>${pad2(i + 1)}</span>`;
-    mapBox.appendChild(a);
-  });
-  say("The live map needs an internet connection - showing a drawn map instead.");
-}
-
-let brutalMap = null;
-let brutalMarkers = [];
-
 if (mapBox && window.L) {
   const focus = mapBox.dataset.focus !== undefined ? Number(mapBox.dataset.focus) : null;
+  const mapMsg = document.querySelector(".map-msg");
+  const say = t => { if (mapMsg) mapMsg.textContent = t; };
 
-  const map = L.map(mapBox, { scrollWheelZoom: false, zoomControl: true });
-  brutalMap = map;
+  const map = L.map(mapBox, { scrollWheelZoom: false });
+  map.zoomControl.setPosition("bottomright");
   mapBox.title = "Click the map to zoom with the scroll wheel";
   map.on("click", () => { map.scrollWheelZoom.enable(); mapBox.classList.add("is-active"); });
   mapBox.addEventListener("mouseleave", () => { map.scrollWheelZoom.disable(); mapBox.classList.remove("is-active"); });
 
   const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-  let tiles = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-    attribution: 'Tiles &copy; Esri - Esri, HERE, Garmin, ' + osm, maxZoom: 16
-  }).addTo(map);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+  const esri = name => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_${name}/MapServer/tile/{z}/{y}/{x}`;
+  let tiles = L.tileLayer(esri("Base"), { attribution: "Tiles &copy; Esri - Esri, HERE, Garmin, " + osm, maxZoom: 16 }).addTo(map);
+  L.tileLayer(esri("Reference"), { maxZoom: 16 }).addTo(map);
   let errors = 0;
   tiles.on("tileerror", () => {
     if (++errors !== 4) return;
@@ -276,7 +234,8 @@ if (mapBox && window.L) {
   });
   map.setMaxZoom(16);
 
-  brutalMarkers = places.map((p, i) => {
+  const addButton = key => `<button class="pop-add" type="button" data-add="${key}">+ Add to my walk</button>`;
+  const markers = places.map((p, i) => {
     const here = i === focus;
     const icon = L.divIcon({
       className: "pin" + (focus !== null && !here ? " pin-dim" : "") + (here ? " pin-here" : ""),
@@ -284,66 +243,99 @@ if (mapBox && window.L) {
       iconSize: here ? [44, 44] : [34, 34],
       iconAnchor: here ? [22, 22] : [17, 17]
     });
-    const link = here ? "" : `<a href="${p.page}">Open place →</a>`;
     return L.marker([p.lat, p.lng], { icon, title: p.name, keyboard: true })
       .addTo(map)
-      .bindPopup(`<img src="${p.img}" alt="" loading="lazy"><b>${p.name}</b><span>${p.where}</span>${link}`, { maxWidth: 220, minWidth: 200 });
+      .bindPopup(`<img src="${p.img}" alt="" loading="lazy"><b>${p.name}</b><span>${p.where}</span>${here ? "" : `<a href="${p.page}">Open place →</a>`}` + addButton("p" + i), { maxWidth: 220, minWidth: 200 })
+      .bindTooltip(p.name, { direction: "top", offset: [0, -18], className: "map-tip" });
   });
 
-  const all = L.latLngBounds(places.map(p => [p.lat, p.lng]));
-  const mapPad = () => {
-    const card = mapBox.parentElement.querySelector(".map-side") || mapBox.parentElement.querySelector(".map-txt");
-    const over = card && getComputedStyle(card).position === "absolute";
-    return over ? { paddingTopLeft: [card.offsetLeft + card.offsetWidth + 50, 60], paddingBottomRight: [60, 60] } : { padding: [60, 60] };
-  };
-  window.brutalMapPad = mapPad;
-  const flyPoint = (ll, z = 16, d = 1) => map.flyToBounds(L.latLngBounds([ll, ll]), { ...mapPad(), maxZoom: z, duration: d });
-  window.brutalFly = flyPoint;
-  const showAll = () => map.flyToBounds(all, { ...mapPad(), duration: 1 });
-  const showFocus = () => { flyPoint([places[focus].lat, places[focus].lng]); brutalMarkers[focus].openPopup(); };
-  const fitStart = () => { if (focus !== null) map.fitBounds(L.latLngBounds([[places[focus].lat, places[focus].lng], [places[focus].lat, places[focus].lng]]), { ...mapPad(), maxZoom: 16 }); else map.fitBounds(all, mapPad()); };
-  fitStart();
+  const archiveLayer = L.layerGroup().addTo(map);
+  const archiveMarkers = {};
+  buildings.forEach((b, i) => {
+    const m = L.circleMarker([b.lat, b.lng], { radius: 6, weight: 2, color: "#9a9a9a", fillColor: "#2a2a2a", fillOpacity: 1, className: "arch-dot" })
+      .bindTooltip(b.name, { direction: "top", offset: [0, -6], className: "map-tip" })
+      .bindPopup(`${b.img ? `<img src="${b.img}" alt="" loading="lazy">` : ""}<span class="pop-kind">Archive</span><b>${esc(b.name)}.</b><span>${esc(b.years)} - ${esc(b.arch)}</span><span class="gps">${esc(b.address)}</span>
+      ${addButton("a" + i)}`, { maxWidth: 230, minWidth: 210 })
+      .on("mouseover", () => m.setRadius(8))
+      .on("mouseout", () => m.setRadius(trip.includes("a" + i) ? 8 : 6))
+      .addTo(archiveLayer);
+    archiveMarkers["a" + i] = m;
+  });
 
-  if ("ResizeObserver" in window) new ResizeObserver(() => map.invalidateSize()).observe(mapBox);
-  window.addEventListener("load", () => { map.invalidateSize(); fitStart(); });
+  const card = mapBox.parentElement.querySelector(".map-txt");
+  const tripCard = document.createElement("aside");
+  tripCard.className = "trip-card";
+  tripCard.setAttribute("aria-label", "Plan your walk");
+  tripCard.innerHTML = `
+    <div class="trip" id="trip" aria-live="polite">
+      <div class="trip-head"><h3>Your walk.</h3><span class="trip-sum tiny"></span></div>
+      <p class="trip-hint">Press <b>+</b> next to a place, or on any point on the map.</p>
+      <ol class="trip-list"></ol>
+      <div class="trip-actions">
+        <button type="button" class="map-btn" data-trip="three">Add the 3 places</button>
+        <button type="button" class="map-btn" data-trip="order">Shortest order</button>
+        <button type="button" class="map-btn" data-trip="clear">Clear</button>
+        <a class="map-btn cta" data-trip="go" href="#" target="_blank" rel="noopener">Google Maps ↗</a>
+      </div>
+    </div>`;
+  const side = document.createElement("div");
+  side.className = "map-side";
+  card.parentElement.insertBefore(side, card);
+  side.append(card, tripCard);
+
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "chip on";
+  chip.dataset.layer = "archive";
+  chip.setAttribute("aria-pressed", "true");
+  chip.innerHTML = '<i class="dot-arch"></i>Archive works';
+  card.querySelector(".map-actions").appendChild(chip);
+  chip.addEventListener("click", () => {
+    const on = chip.classList.toggle("on");
+    chip.setAttribute("aria-pressed", on);
+    on ? archiveLayer.addTo(map) : map.removeLayer(archiveLayer);
+  });
 
   const listButtons = document.querySelectorAll("#mapList button");
-  listButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const i = Number(btn.dataset.place);
-      flyPoint([places[i].lat, places[i].lng], 16, 1.2);
-      brutalMarkers[i].openPopup();
-      listButtons.forEach(b => b.classList.toggle("on", b === btn));
-    });
+  document.querySelectorAll("#mapList li").forEach((li, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "list-add";
+    b.dataset.add = "p" + i;
+    b.setAttribute("aria-label", "Add " + places[i].name + " to my walk");
+    b.textContent = "+";
+    li.appendChild(b);
   });
 
-  let route = null;
-  function toggleRoute(btn) {
-    if (route) { map.removeLayer(route); route = null; btn.classList.remove("on"); say(""); return; }
-    route = L.polyline(routeOrder.map(i => [places[i].lat, places[i].lng]),
-      { color: "#fff", weight: 3, dashArray: "2 8", lineCap: "square" }).addTo(map);
-    btn.classList.add("on");
-    say("Afternoon route: Vents → Medená → over Starý most → Sundial. About 3.5 km, 50 min walking + stops.");
-    map.flyToBounds(route.getBounds(), { ...mapPad(), duration: 1 });
-  }
+  const mapPad = () => getComputedStyle(side).position === "absolute"
+    ? { paddingTopLeft: [side.offsetLeft + side.offsetWidth + 50, 60], paddingBottomRight: [60, 60] }
+    : { padding: [60, 60] };
+  const point = p => L.latLngBounds([[p.lat, p.lng], [p.lat, p.lng]]);
+  const fly = (p, duration = 1) => map.flyToBounds(point(p), { ...mapPad(), maxZoom: 16, duration });
+  const fitStart = () => focus !== null
+    ? map.fitBounds(point(places[focus]), { ...mapPad(), maxZoom: 16 })
+    : map.fitBounds(L.latLngBounds(places.map(p => [p.lat, p.lng])), mapPad());
+  fitStart();
+  new ResizeObserver(() => map.invalidateSize()).observe(mapBox);
+  addEventListener("load", () => { map.invalidateSize(); fitStart(); });
+
+  listButtons.forEach(btn => btn.addEventListener("click", () => {
+    const i = Number(btn.dataset.place);
+    fly(places[i], 1.2);
+    markers[i].openPopup();
+    listButtons.forEach(b => b.classList.toggle("on", b === btn));
+  }));
 
   let me = null;
-  document.querySelectorAll("[data-map]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const what = btn.dataset.map;
-      if (what === "all") { map.closePopup(); showAll(); }
-      if (what === "focus" && focus !== null) showFocus();
-      if (what === "route") toggleRoute(btn);
-      if (what === "locate") { say("Looking for you"); map.locate({ setView: false, enableHighAccuracy: true, timeout: 10000 }); }
-    });
-  });
-
+  document.querySelectorAll('[data-map="locate"]').forEach(btn => btn.addEventListener("click", () => {
+    say("Looking for you");
+    map.locate({ setView: false, enableHighAccuracy: true, timeout: 10000 });
+  }));
   map.on("locationfound", e => {
     if (me) map.removeLayer(me);
     me = L.circleMarker(e.latlng, { radius: 8, color: "#000", weight: 3, fillColor: "#fff", fillOpacity: 1 })
       .addTo(map).bindTooltip("You are here", { direction: "top" });
     const km = places.map(p => e.latlng.distanceTo([p.lat, p.lng]) / 1000);
-    document.querySelectorAll("#mapList .dist").forEach((el, i) => { el.textContent = `, ${km[i].toFixed(1)} km`; });
     const nearest = km.indexOf(Math.min(...km));
     const target = focus !== null ? focus : nearest;
     say(focus !== null
@@ -352,169 +344,108 @@ if (mapBox && window.L) {
     map.flyToBounds(L.latLngBounds([e.latlng, [places[target].lat, places[target].lng]]), { ...mapPad(), maxZoom: 16 });
   });
   map.on("locationerror", () => say("Location is not available - allow it in the browser (needs https or localhost)."));
-}
 
-const isHorizontal = () => false;
+  const items = {};
+  places.forEach((p, i) => { items["p" + i] = { key: "p" + i, name: p.name.replace(/\.$/, ""), lat: p.lat, lng: p.lng, kind: "main", marker: markers[i] }; });
+  buildings.forEach((b, i) => { items["a" + i] = { key: "a" + i, name: b.name, lat: b.lat, lng: b.lng, kind: "archive", marker: archiveMarkers["a" + i] }; });
 
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener("click", e => {
-    const id = a.getAttribute("href");
-    const el = id.length > 1 && document.querySelector(id);
-    if (!el) return;
-    e.preventDefault();
-    el.scrollIntoView({ behavior: reduceMotionPref() ? "auto" : "smooth", block: "start" });
-    history.replaceState(null, "", id);
-  });
-});
-function reduceMotionPref() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  const KEY = "brutalba-walk";
+  let trip = [];
+  try { trip = (JSON.parse(localStorage.getItem(KEY)) || []).filter(k => items[k]); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(trip)); } catch (e) {} };
+  const tripLayer = L.layerGroup().addTo(map);
+  const list = tripCard.querySelector(".trip-list");
+  const sum = tripCard.querySelector(".trip-sum");
+  const go = tripCard.querySelector('[data-trip="go"]');
+  const km = (a, b) => L.latLng(a.lat, a.lng).distanceTo([b.lat, b.lng]) / 1000;
 
-{
-  const bar = document.createElement("div");
-  bar.className = "hprogress";
-  document.body.appendChild(bar);
-  const update = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-  };
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-  update();
-}
+  function draw() {
+    const s = trip.map(k => items[k]);
+    tripLayer.clearLayers();
+    list.innerHTML = s.map((it, i) => `<li class="${it.kind}">
+        <span class="trip-no">${i + 1}</span>
+        <button type="button" class="trip-name" data-fly="${it.key}">${esc(it.name)}</button>
+        <button type="button" class="trip-x" data-remove="${i}" aria-label="Remove ${esc(it.name)}">×</button></li>`).join("");
+    tripCard.querySelector(".trip-hint").hidden = s.length > 0;
+    tripCard.classList.toggle("empty", !s.length);
 
-const parallaxItems = document.querySelectorAll(".parallax, .place .strip");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let d = 0;
+    for (let i = 1; i < s.length; i++) d += km(s[i - 1], s[i]);
+    d *= 1.3;
+    const min = Math.round(d / 4.8 * 60);
+    sum.textContent = s.length > 1 ? `${d.toFixed(1)} km - ${min < 60 ? min + " min" : Math.floor(min / 60) + " h " + (min % 60) + " min"}` : "";
 
-function updateParallax() {
-  const horizontal = isHorizontal();
-  parallaxItems.forEach(el => {
-    const r = el.getBoundingClientRect();
-    if (horizontal) {
-      const pos = (r.left + r.width / 2 - innerWidth / 2) / innerWidth;
-      el.style.setProperty("--sx", `${pos * -60}px`);
-      el.style.setProperty("--sy", "0px");
-    } else {
-      const pos = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      el.style.setProperty("--sy", `${pos * -40}px`);
-      el.style.setProperty("--sx", "0px");
-    }
-  });
-}
-if (parallaxItems.length && !reduceMotion) {
-  let ticking = false;
-  const onMove = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { updateParallax(); ticking = false; });
-  };
-  window.addEventListener("scroll", onMove, { passive: true });
-  if (track) track.addEventListener("scroll", onMove, { passive: true });
-  window.addEventListener("resize", onMove);
-  updateParallax();
-}
+    if (s.length > 1) L.polyline(s.map(p => [p.lat, p.lng]), { color: "#fff", weight: 3, opacity: .9, dashArray: "1 9", lineCap: "round" }).addTo(tripLayer);
+    s.forEach((it, i) => L.marker([it.lat, it.lng], {
+      icon: L.divIcon({ className: "trip-badge", html: `<span>${i + 1}</span>`, iconSize: [20, 20], iconAnchor: it.kind === "main" ? [-8, 30] : [-4, 22] }),
+      interactive: false, keyboard: false
+    }).addTo(tripLayer));
 
-const spots = document.querySelectorAll(".spot");
-const card = document.getElementById("spotCard");
-
-if (spots.length && card) {
-  const cardTitle = document.getElementById("spotTitle");
-  const cardText = document.getElementById("spotText");
-
-  spots.forEach(spot => {
-    spot.setAttribute("aria-expanded", "false");
-    spot.addEventListener("click", () => {
-      const already = spot.classList.contains("on");
-      spots.forEach(s => { s.classList.remove("on"); s.setAttribute("aria-expanded", "false"); });
-      if (already) { card.hidden = true; return; }
-      spot.classList.add("on");
-      spot.setAttribute("aria-expanded", "true");
-      cardTitle.textContent = spot.dataset.title;
-      cardText.textContent = spot.dataset.text;
-      card.hidden = false;
+    Object.entries(archiveMarkers).forEach(([k, m]) => {
+      const on = trip.includes(k);
+      m.setStyle(on ? { color: "#fff", fillColor: "#8a8a8a" } : { color: "#9a9a9a", fillColor: "#2a2a2a" });
+      m.setRadius(on ? 8 : 6);
     });
+    document.querySelectorAll("[data-add]").forEach(b => {
+      const on = trip.includes(b.dataset.add);
+      b.classList.toggle("added", on);
+      b.textContent = b.classList.contains("pop-add") ? (on ? "✓ In your walk" : "+ Add to my walk") : (on ? "✓" : "+");
+    });
+
+    go.classList.toggle("off", !s.length);
+    if (!s.length) { go.removeAttribute("href"); return; }
+    const ll = p => `${p.lat},${p.lng}`;
+    let url = "https://www.google.com/maps/dir/?api=1&travelmode=walking";
+    if (s.length === 1) url += "&destination=" + ll(s[0]);
+    else {
+      url += "&origin=" + ll(s[0]) + "&destination=" + ll(s[s.length - 1]);
+      if (s.length > 2) url += "&waypoints=" + encodeURIComponent(s.slice(1, -1).map(ll).join("|"));
+    }
+    go.href = url;
+  }
+  const update = () => { save(); draw(); };
+
+  function shortestOrder() {
+    if (trip.length < 3) return;
+    const left = trip.map(k => items[k]);
+    let cur = left.shift();
+    const out = [cur];
+    while (left.length) {
+      left.sort((a, b) => km(cur, a) - km(cur, b));
+      out.push(cur = left.shift());
+    }
+    trip = out.map(it => it.key);
+  }
+  const fitTrip = () => trip.length && map.flyToBounds(L.latLngBounds(trip.map(k => [items[k].lat, items[k].lng])), { ...mapPad(), maxZoom: 16, duration: 1 });
+
+  document.addEventListener("click", e => {
+    const add = e.target.closest("[data-add]");
+    if (add) {
+      e.preventDefault();
+      const k = add.dataset.add;
+      trip = trip.includes(k) ? trip.filter(x => x !== k) : trip.concat(k);
+      return update();
+    }
+    const t = e.target.closest("[data-trip]");
+    if (t) {
+      const what = t.dataset.trip;
+      if (what === "go") { if (!trip.length) e.preventDefault(); return; }
+      e.preventDefault();
+      if (what === "three") { trip = ["p2", "p1", "p0"]; update(); fitTrip(); }
+      if (what === "clear") { trip = []; update(); }
+      if (what === "order") { shortestOrder(); update(); fitTrip(); }
+      return;
+    }
+    const f = e.target.closest("[data-fly]");
+    if (f) {
+      const it = items[f.dataset.fly];
+      fly(it);
+      setTimeout(() => it.marker.openPopup(), 900);
+      return;
+    }
+    const rem = e.target.closest("[data-remove]");
+    if (rem) { trip.splice(Number(rem.dataset.remove), 1); update(); }
   });
 
-  card.querySelector(".spot-close").addEventListener("click", () => {
-    card.hidden = true;
-    spots.forEach(s => { s.classList.remove("on"); s.setAttribute("aria-expanded", "false"); });
-  });
+  draw();
 }
-
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const ball = document.createElement("div");
-  ball.className = "cursor";
-  document.body.appendChild(ball);
-
-  let mx = innerWidth / 2, my = innerHeight / 2;
-  let bx = mx, by = my;
-
-  document.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; ball.classList.remove("hide"); });
-  document.addEventListener("mouseleave", () => ball.classList.add("hide"));
-
-  document.addEventListener("mouseover", e => {
-    ball.classList.toggle("big", !!e.target.closest("a, button, .spot, input, .leaflet-marker-icon"));
-  });
-
-  (function follow() {
-    bx += (mx - bx) * 0.25;
-    by += (my - by) * 0.25;
-    ball.style.left = bx + "px";
-    ball.style.top = by + "px";
-    requestAnimationFrame(follow);
-  })();
-}
-
-const AUDIO_FILES = ["audio/01-sundial.mp3", "audio/02-medena.mp3", "audio/03-vents.mp3"];
-let guideAudio = null, guideBtn = null;
-function resetGuideBtn() {
-  if (!guideBtn) return;
-  guideBtn.classList.remove("on");
-  guideBtn.textContent = guideBtn.dataset.label || "▶ Listen.";
-  guideBtn = null;
-}
-function playGuide(i, btn) {
-  const same = guideBtn === btn && guideAudio && !guideAudio.paused;
-  if (guideAudio) { guideAudio.pause(); guideAudio.currentTime = 0; }
-  resetGuideBtn();
-  if (same) return;
-  guideAudio = new Audio(AUDIO_FILES[i]);
-  btn.dataset.label = btn.dataset.label || btn.textContent;
-  btn.textContent = "■ Stop.";
-  btn.classList.add("on");
-  guideBtn = btn;
-  guideAudio.addEventListener("ended", resetGuideBtn);
-  guideAudio.play().catch(() => speakFallback(i, btn));
-}
-function speakFallback(i, btn) {
-  if (!("speechSynthesis" in window) || typeof stationText === "undefined") { resetGuideBtn(); return; }
-  const u = new SpeechSynthesisUtterance(stationText[i]);
-  u.lang = "en-GB"; u.rate = 0.95;
-  u.onend = resetGuideBtn;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
-  guideAudio = { pause: () => speechSynthesis.cancel(), get paused() { return !speechSynthesis.speaking; }, set currentTime(v) {} };
-}
-
-const audioBtn = document.querySelector("[data-audio]");
-if (audioBtn) {
-  const here = Number(audioBtn.dataset.audio || 0);
-  const status = document.querySelector(".audio-status");
-  const probe = new Audio(AUDIO_FILES[here]);
-  probe.preload = "metadata";
-  probe.addEventListener("loadedmetadata", () => {
-    const m = Math.floor(probe.duration / 60), sec = String(Math.round(probe.duration % 60)).padStart(2, "0");
-    if (status) status.textContent = `${m}:${sec} min, narrated audio guide`;
-  });
-  audioBtn.addEventListener("click", () => playGuide(here, audioBtn));
-  window.addEventListener("pagehide", () => { if (guideAudio) guideAudio.pause(); });
-}
-
-document.querySelectorAll("[data-share]").forEach(btn => {
-  btn.addEventListener("click", async () => {
-    const data = { title: document.title, text: "A hidden place of concrete Bratislava:", url: location.href };
-    try {
-      if (navigator.share) { await navigator.share(data); return; }
-      await navigator.clipboard.writeText(location.href);
-      btn.textContent = "Link copied.";
-    } catch (e) { }
-  });
-});
