@@ -390,97 +390,35 @@ if (mapBox && window.L) {
 }
 
 
-/* ---------- 5. HORIZONTAL SCROLL (desktop) ---------- */
-// The CSS turns <main id="track"> into a sideways row of screens on desktop.
-// Here the vertical mouse wheel is translated into smooth horizontal movement.
-const isHorizontal = () => track && getComputedStyle(track).overflowX === "auto";
+/* ---------- 5. NORMAL VERTICAL SCROLL ---------- */
+// The site scrolls down on every device (the old sideways desktop track was removed).
+const isHorizontal = () => false;
 
-if (track) {
-  let target = 0;          // where we want to be
-  let animating = false;
-
-  function animate() {
-    const diff = target - track.scrollLeft;
-    if (Math.abs(diff) < 0.5) { animating = false; return; }
-    track.scrollLeft += diff * 0.14;     // ease towards the target
-    requestAnimationFrame(animate);
-  }
-
-  track.addEventListener("wheel", e => {
-    if (!isHorizontal()) return;
-    if (e.target.closest(".leaflet-container.is-active")) return;   // an activated map zooms itself
-    // a panel with its own long content (archive, story) scrolls down first
-    const panel = e.target.closest(".panel");
-    if (panel && panel.scrollHeight > panel.clientHeight + 2) {
-      const atTop = panel.scrollTop <= 0, atBottom = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2;
-      if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
-    }
+// links to #map, #archive ... glide down to that section
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener("click", e => {
+    const id = a.getAttribute("href");
+    const el = id.length > 1 && document.querySelector(id);
+    if (!el) return;
     e.preventDefault();
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    const max = track.scrollWidth - track.clientWidth;
-    if (!animating) target = track.scrollLeft;
-    target = Math.max(0, Math.min(max, target + delta * 1.2));
-    if (!animating) { animating = true; requestAnimationFrame(animate); }
-  }, { passive: false });
-
-  // ---- no vertical scrolling on desktop ----
-  // A screen whose content is taller than the window gets the class "flow":
-  // CSS lays its long part out in columns, and here the screen is widened to fit them.
-  function fitPanels() {
-    document.querySelectorAll(".panel").forEach(p => { p.classList.remove("flow"); p.style.flexBasis = ""; });
-    if (!isHorizontal()) return;
-    document.querySelectorAll(".panel").forEach(p => {
-      if (p.scrollHeight <= p.clientHeight + 2) return;
-      p.classList.add("flow");
-      const extra = p.scrollWidth - p.clientWidth;
-      if (extra > 2) p.style.flexBasis = (p.clientWidth + extra + 60) + "px";
-    });
-  }
-  let fitTimer;
-  const refit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitPanels, 120); };
-  window.addEventListener("load", fitPanels);
-  window.addEventListener("resize", refit);
-  if (document.fonts) document.fonts.ready.then(refit);
-  document.querySelectorAll(".panel img").forEach(img => { img.loading = "eager"; img.addEventListener("load", refit); });
-  document.addEventListener("click", e => { if (e.target.closest(".row > button, [data-f]")) setTimeout(fitPanels, 420); });
-  document.addEventListener("input", e => { if (e.target.id === "q") refit(); });
-  fitPanels();
-
-  // keyboard: arrow keys and Page Up / Down jump one screen
-  document.addEventListener("keydown", e => {
-    if (!isHorizontal() || e.target.closest("input")) return;
-    const step = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    track.scrollBy({ left: step * track.clientWidth, behavior: "smooth" });
+    el.scrollIntoView({ behavior: reduceMotionPref() ? "auto" : "smooth", block: "start" });
+    history.replaceState(null, "", id);
   });
+});
+function reduceMotionPref() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
-  // links to #map, #archive ... slide to that screen
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener("click", e => {
-      const el = document.querySelector(a.getAttribute("href"));
-      if (!el || !isHorizontal()) return;
-      e.preventDefault();
-      // #places has no box of its own on desktop (display: contents) - use its first panel
-      const panel = el.closest(".panel") || el.querySelector(".panel") || el;
-      track.scrollTo({ left: panel.offsetLeft, behavior: "smooth" });
-      history.replaceState(null, "", a.getAttribute("href"));
-    });
-  });
-  // arriving from another page with index.html#map
-  window.addEventListener("load", () => {
-    const el = location.hash && document.querySelector(location.hash);
-    if (el && isHorizontal()) track.scrollLeft = (el.closest(".panel") || el.querySelector(".panel") || el).offsetLeft;
-  });
-
-  // progress line at the bottom of the screen
+// thin progress line at the bottom of the screen
+{
   const bar = document.createElement("div");
   bar.className = "hprogress";
   document.body.appendChild(bar);
-  track.addEventListener("scroll", () => {
-    const max = track.scrollWidth - track.clientWidth;
-    bar.style.transform = `scaleX(${max > 0 ? track.scrollLeft / max : 0})`;
-  }, { passive: true });
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 }
 
 /* ---------- 6. PARALLAX ON THE PHOTOS ---------- */

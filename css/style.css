@@ -294,35 +294,11 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 }
 
 /* =========================================================
-   13. HORIZONTAL SCROLL (desktop with mouse/trackpad only)
-   <main class="hscroll"> becomes a horizontal track of full
-   screens (.panel). js/main.js part 5 turns the mouse wheel
-   into sideways movement. Phones keep normal vertical scroll.
+   13. SCROLLING
+   The whole site scrolls vertically on every device.
    ========================================================= */
-@media (min-width: 821px) and (hover: hover) {
-  html, body { height: 100%; overflow: hidden; }
-  body { display: flex; flex-direction: column; }
-  .top { position: relative; flex: 0 0 auto; }
-  .hscroll { flex: 1 1 auto; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
-  .hscroll::-webkit-scrollbar { display: none; }
-  .hscroll article, .hscroll .places { display: contents; }       /* their children become panels */
-  .panel { flex: 0 0 100vw; height: 100%; overflow-y: auto; overflow-x: hidden; border-top: 0 !important; border-left: 1px solid var(--line); scrollbar-width: thin; }
-  .panel:first-child { border-left: 0; }
-
-  /* panel-specific sizes */
-  .hero.panel { min-height: 0; padding-bottom: 6vh; }
-  .hero.panel .collage { min-height: 0; height: 100%; }
-  .place.panel { padding: 0 var(--side); align-content: center; }
-  .mapsec.panel { align-content: center; padding: 6vh var(--side); }
-  .mapsec.panel .map-box { height: 72vh; }
-  .archive.panel { padding: 8vh var(--side); }
-  footer.panel { flex-basis: 70vw; align-content: center; }
-  .d-intro.panel { display: flex; flex-direction: column; justify-content: center; padding-bottom: 6vh; }
-  .d-intro.panel .d-title { padding-top: 4vh; padding-bottom: 4vh; }
-  .d-intro.panel .d-strip { aspect-ratio: auto; flex: 1 1 auto; min-height: 200px; max-height: 46vh; }
-  .d-body.panel, .visit.panel, .dial-wrap.panel { align-content: center; }
-  .d-nav.panel { flex-basis: 60vw; align-items: center; }
-}
+/* The desktop now scrolls down normally, like the phone version. */
+.panel { scroll-margin-top: 90px; }   /* sections are not hidden under the header after a menu click */
 
 /* thin progress line at the bottom (made by JS on desktop) */
 .hprogress { position: fixed; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); z-index: 60; pointer-events: none; }
@@ -647,56 +623,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .drawing .sketch .yel, .drawing .sketch .win, .drawing .sketch .plant { fill: none; }
 
 /* =========================================================
-   NO VERTICAL SCROLLING ON DESKTOP
-   Every screen fits the window height. When the content of a
-   screen is longer, it flows into columns to the right and the
-   screen gets wider (js/main.js part 5, fitPanels).
-   ========================================================= */
-@media (min-width: 821px) and (hover: hover) {
-  .panel { overflow-y: hidden; }
-  .panel.flow { padding-top: 6vh !important; padding-bottom: 6vh !important; }
-
-  /* story text */
-  .d-body.panel.flow { display: flex; gap: 4vw; align-items: stretch; align-content: stretch; }
-  .d-body.panel.flow .facts { flex: 0 0 min(26vw, 380px); align-self: center; }
-  .d-body.panel.flow .d-text { flex: 0 0 auto; width: 380px; height: 100%; column-width: 380px; column-gap: 4vw; column-fill: auto; }
-  .d-body.panel.flow .d-text > * { break-inside: avoid; }
-  .d-body.panel.flow .story-photo { margin: 0 0 1.6em; }
-  .d-body.panel.flow .story-photo img { max-height: 40vh; width: auto; max-width: 100%; }
-  .d-body.panel.flow .d-text .quote { margin: 0 0 1.6em; }
-
-  /* archive: title, intro and search on the left, rows flow in columns to the right */
-  .archive.panel.flow { display: grid; grid-template-columns: minmax(260px, 30vw) auto; grid-template-rows: auto auto 1fr; column-gap: 4vw; justify-content: start; }
-  .archive.panel.flow > h2, .archive.panel.flow > p, .archive.panel.flow .tools { grid-column: 1; }
-  .archive.panel.flow > p { margin: 14px 0 22px; }
-  .archive.panel.flow .tools { align-self: start; }
-  .archive.panel.flow .rows, .archive.panel.flow #nores { grid-column: 2; grid-row: 1 / 4; }
-  .archive.panel.flow .rows { height: 100%; min-height: 0; width: 460px; column-width: 460px; column-gap: 4vw; column-fill: auto; border-top: 0; }
-  .hscroll .archive .row { display: block; }
-  .hscroll .archive .row.hide { display: none; }
-  .archive.panel.flow .row { break-inside: avoid; border-top: 1px solid var(--line); border-bottom: 0; }
-  .archive.panel.flow .row > button { grid-template-columns: 48px 1fr 90px; }
-  .archive.panel.flow .row .rarch { display: none; }
-  .archive.panel.flow .row .text p, .archive.panel.flow .row .facts { padding-left: 48px; }
-
-  /* history */
-  .history.panel.flow { display: flex; flex-direction: column; justify-content: center; }
-  .history.panel.flow .timeline { flex: 0 1 auto; min-height: 0; height: 76vh; width: 400px; column-width: 400px; column-gap: 4vw; column-fill: auto; border-left: 0; padding-left: 0; display: block; }
-  .history.panel.flow .timeline li { break-inside: avoid; border-left: 1.5px solid var(--ink); padding-left: 22px; margin-bottom: 22px; }
-  .history.panel.flow .timeline li::before { left: -7px; }
-  .history.panel.flow .tl-photo img { max-height: 34vh; width: auto; max-width: 100%; }
-
-  /* title screen of a place on low screens: the photo gets smaller */
-  .d-intro.panel.flow .d-strip { min-height: 0; }
-  .d-intro.panel.flow .d-title { padding-top: 2vh; padding-bottom: 2vh; }
-
-  /* sketch to 3D: a bit smaller on low screens */
-  .build.panel.flow { gap: 14px; }
-  .build.panel.flow .model3d { height: 40vh; }
-  .build.panel.flow .drawing svg { max-height: 34vh; }
-}
-
-/* =========================================================
    THE MAP: full screen width, dark mode
    The map fills the whole screen, the text sits on it
    as a dark card on the left.
@@ -727,7 +653,7 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 
 /* desktop: map covers the whole screen, text card on top */
 @media (min-width: 821px) and (hover: hover) {
-  .mapsec.panel { display: block; padding: 0 !important; overflow: hidden; }
+  .mapsec.panel { display: block; padding: 0 !important; overflow: hidden; height: 100vh; min-height: 620px; }
   .mapsec.panel .map-box { position: absolute; inset: 0; height: auto !important; min-height: 0; z-index: 0; }
   .mapsec.panel .map-txt {
     position: absolute; z-index: 500; left: var(--side); top: 50%; transform: translateY(-50%);
