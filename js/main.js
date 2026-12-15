@@ -1,3 +1,9 @@
+/* Brutalba. - js/main.js
+   Shared JavaScript for all pages: navigation, scroll effects, cursor, archive and map.
+   Author: Nina Mondočková, Multimedia Design, BAAA 2026 */
+
+/* 1. ARCHIVE DATA - public artworks around the three hidden places
+   (sources: umeniemesta.sk, Bratislava City Gallery). Used for the archive rows and the map dots. */
 const buildings = [
   { name: "Drinking Doves", lat: 48.1335422, lng: 17.1116180, img: "https://umeniemesta.sk/storage/media/1514/YFDUXGlJY03EF00qHUo9anU4ttYqv_lUpOBEK3K-nTc.jpeg",
     years: "1981 - 1982", arch: "Ambróz Balážik, Alfonz Torma",
@@ -73,11 +79,17 @@ const buildings = [
     url: "http://www.supissoch.sk/geometricke-reliefy/" }
 ];
 
+
+/* 2. SMALL HELPERS - number padding, HTML escaping, device checks */
 const pad2 = n => String(n).padStart(2, "0");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+
+/* 3. RESPONSIVE NAVIGATION (the JavaScript feature shown in the video)
+   On mobile the menu is hidden. Clicking the burger toggles the class "open"
+   on the nav (CSS then shows it) and updates aria-expanded for screen readers. */
 const burger = document.querySelector(".burger");
 const nav = document.querySelector(".main-nav");
 if (burger && nav) {
@@ -92,11 +104,15 @@ if (burger && nav) {
   }));
 }
 
+
+/* 4. HEADER LOGO - fades in after the user scrolls past the big title */
 const topBar = document.querySelector(".top");
 const updateLogo = () => topBar && topBar.classList.toggle("scrolled", scrollY > 280);
 addEventListener("scroll", updateLogo, { passive: true });
 updateLogo();
 
+
+/* 5. SMOOTH SCROLL for links inside the page (#places, #map, #archive) */
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
   const id = a.getAttribute("href");
   const el = id.length > 1 && document.querySelector(id);
@@ -106,6 +122,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click
   history.replaceState(null, "", id);
 }));
 
+
+/* 6. SCROLL PROGRESS BAR at the bottom of the screen */
 const bar = document.createElement("div");
 bar.className = "hprogress";
 document.body.appendChild(bar);
@@ -117,6 +135,8 @@ addEventListener("scroll", updateBar, { passive: true });
 addEventListener("resize", updateBar);
 updateBar();
 
+
+/* 7. PARALLAX - photos move a bit slower than the page while scrolling */
 const parallaxItems = document.querySelectorAll(".parallax, .place .strip");
 if (parallaxItems.length && !reduceMotion) {
   const update = () => parallaxItems.forEach(el => {
@@ -135,6 +155,8 @@ if (parallaxItems.length && !reduceMotion) {
   update();
 }
 
+
+/* 8. BALL CURSOR - follows the mouse and grows over links (mouse devices only) */
 if (finePointer) {
   const ball = document.createElement("div");
   ball.className = "cursor";
@@ -152,6 +174,8 @@ if (finePointer) {
   })();
 }
 
+
+/* 9. ARCHIVE - builds the rows from the data above, search field, filters and accordion */
 const rows = document.getElementById("rows");
 if (rows) {
   rows.innerHTML = buildings.map((b, i) => `
@@ -201,6 +225,9 @@ if (rows) {
   }));
 }
 
+
+/* 10. MAP - Leaflet map with the three hidden places, archive dots,
+    "Where am I?" (geolocation) and the trip planner */
 const places = [
   { name: "The Sundial.", where: "Dolnozemská cesta, Petržalka", page: "sundial.html", lat: 48.1294870, lng: 17.1308640,
     img: "https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" },

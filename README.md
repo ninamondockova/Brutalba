@@ -1,34 +1,46 @@
-# Brutalba.
+# Brutalba. - Hidden places in concrete
 
-**Hidden in concrete. Three places, one city.**
+Exam project, Multimedia Production 1, 1st semester, Autumn 2026
+Multimedia Design, Business Academy Aarhus - Nina Mondočková
 
-A responsive website about three hidden places of brutalist Bratislava:
+A responsive experience site about three overlooked places of brutalist and
+socialist-era art in Bratislava:
 
-1. **The Sundial** – Štefan Prokop's monumental sundial by Prístavný most, Petržalka (1988)
-2. **The Block on Medená** – residential building by Štefan Svetko and Julián Hauskrecht (1969–1974)
-3. **The Vents** – Ivan Matušík's vents behind the former Prior department store, Kamenné námestie (1994–1999)
+1. **The Sundial** - a monumental concrete sundial by Štefan Prokop (1988), Petržalka
+2. **The Block on Medená** - a stepped residential building by Š. Svetko and J. Hauskrecht (1969 - 1974), Old Town
+3. **The Vents** - three vent towers by Ivan Matušík (1994 - 1999) behind the former Prior department store
 
-Exam project *Hidden Places* – Multimedia Production 1, Multimedia Design, Business Academy Aarhus, 2026.
-Designed & coded by Nina Mondočková.
+## Pages
 
-## Features
-- Responsive layout, EN / SK language switch, dark mode
-- Full-width hero video
-- Dark interactive map (Leaflet) with the 3 places and 9 archive works, "plan your walk" with Google Maps directions
-- Audio guide (ElevenLabs voice), sharing, small photo gallery on every place page
-- "Go there" + "Can I go there?" info, history timeline, sketch → drawing → interactive 3D model (Three.js)
-- Live sundial, archive with search and opening rows
-- Blueprint mode and city soundscape (Web Audio) on the place pages
+| File | Content |
+|---|---|
+| `index.html` | Frontpage: video hero, the three places, map, archive |
+| `sundial.html` | Subpage 1 |
+| `medena.html` | Subpage 2 |
+| `vents.html` | Subpage 3 |
 
-## Files
-- `index.html`, `sundial.html`, `medena.html`, `vents.html`
-- `css/style.css` (all pages), `css/redesign.css` (place pages), `css/fonts.css`
-- `js/main.js` (menu, archive, map, walk), `js/place.js` (place pages), `js/i18n.js` (language + dark mode)
+## Built with
+
+- HTML5 (semantic markup), CSS (mobile first, `@media (min-width: 821px)` for desktop), plain JavaScript
+- [Leaflet](https://leafletjs.com) for the map, map data © OpenStreetMap contributors
+- [Three.js](https://threejs.org) for the small 3D models on the subpages
+- Fonts: Unbounded, Archivo, Space Mono (Google Fonts)
+
+## JavaScript features
+
+- Responsive burger navigation (`js/main.js`, part 3)
+- Archive with search, filters and accordion (`js/main.js`, part 9)
+- Interactive map with "Where am I?" and a trip planner (`js/main.js`, part 10)
+- Live sundial showing real solar time (`js/place.js`, part 1)
+- Audio guide, photo gallery, drawings, 3D model (`js/place.js`)
+- EN / SK language switch (`js/i18n.js`)
 
 ## Run it
-Open `index.html` in a browser, or serve the folder (e.g. `python3 -m http.server 8000`).
-Location (Where am I?) needs https or localhost.
 
-## Credits
-Photos of the Vents: by the author. Sundial and the archive works: umeniemesta.sk (Galéria mesta Bratislavy).
-Map tiles © Esri, map data © OpenStreetMap contributors. Libraries: Leaflet, Three.js. Fonts (self-hosted, OFL): Archivo, Inter, IBM Plex Mono, Unbounded.
+Open `index.html` in a browser, or visit the live version on GitHub Pages:
+`https://USERNAME.github.io/brutalba-hidden-places/`
+
+## Sources
+
+Facts and some photos: Umenie mesta Bratislavy (umeniemesta.sk), Slovenská komora architektov,
+Register architektúry, Web umenia / SNG. Full bibliography in the hand-in PDF.

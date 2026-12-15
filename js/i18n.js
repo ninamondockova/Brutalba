@@ -1,3 +1,6 @@
+/* Brutalba. - js/i18n.js
+   EN / SK language switch. SK is a dictionary: English text -> Slovak text.
+   When the user picks SK, every text node on the page is swapped; the choice is saved in localStorage. */
 (() => {
   const SK = {
     "Sundial.": "Hodiny.", "Medená.": "Medená.", "Vents.": "Výduchy.", "Map.": "Mapa.", "Archive.": "Archív.",
@@ -143,8 +146,8 @@
     "Kamenné námestie is one of the busiest places in Bratislava: trams, shoppers, the hotel Kyjev slab above everything. The whole complex came out of an architecture competition in 1960. The department store was finished in 1968 and the hotel in 1973, held together by a cladding of Spiš travertine.":
       "Kamenné námestie je jedno z najrušnejších miest v Bratislave: električky, nakupujúci a nad všetkým doska hotela Kyjev. Celý komplex vzišiel z architektonickej súťaže v roku 1960. Obchodný dom bol hotový v roku 1968, hotel v roku 1973 a spája ich obklad zo spišského travertínu.",
     "“Pure function, poured in concrete - and it looks like sculpture.”": "„Čistá funkcia, odliata do betónu - a vyzerá ako socha.“",
-    "Behind the department store, in the car park, stand the vents - massive concrete forms that let the underground garage below breathe. They were added in the 1990s, designed by Ivan Matušík himself - the same architect who created Prior 30 years earlier. Most people walking to their car never look at them. Seen with fresh eyes, they are some of the most sculptural objects in the city centre.":
-      "Za obchodným domom, na parkovisku, stoja výduchy - masívne betónové tvary, cez ktoré dýcha podzemná garáž. Pribudli v 90. rokoch a navrhol ich sám Ivan Matušík - ten istý architekt, ktorý o 30 rokov skôr vytvoril Prior. Väčšina ľudí, čo idú k autu, sa na ne ani nepozrie. Novými očami sú to jedny z najsochárskejších objektov v centre.",
+    "Behind the department store, in the car park, stand the vents - three tall shafts that pull fresh air into the machine room of the department store. They were added in the 1990s, when K-Mart rebuilt the air systems, designed by Ivan Matušík himself - the same architect who created Prior 30 years earlier. Most people walking to their car never look at them. Seen with fresh eyes, they are some of the most sculptural objects in the city centre.":
+      "Za obchodným domom, na parkovisku, stoja výduchy - tri vysoké šachty, ktoré privádzajú čerstvý vzduch do strojovne obchodného domu. Pribudli v 90. rokoch, keď K-Mart prerábal vzduchotechniku a navrhol ich sám Ivan Matušík - ten istý architekt, ktorý o 30 rokov skôr vytvoril Prior. Väčšina ľudí, čo idú k autu, sa na ne ani nepozrie. Novými očami sú to jedny z najsochárskejších objektov v centre.",
     "The area around Kamenné námestie is planned to change, including an underground car park. Objects like these are easy to lose in a renovation - which is exactly why they are worth seeing now.":
       "Okolie Kamenného námestia sa má meniť, aj s podzemným parkoviskom. Takéto objekty sa pri prestavbe ľahko stratia - a práve preto stojí za to vidieť ich teraz.",
     "Sources: Web umenia / SNG - Obchodný dom Prior; Urbanita (2021) - Živé námestie; umeniemesta.sk - Vents.": "Zdroje: Web umenia / SNG - Obchodný dom Prior; Urbanita (2021) - Živé námestie; umeniemesta.sk - Výduchy.",
