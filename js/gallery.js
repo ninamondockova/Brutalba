@@ -58,8 +58,8 @@ document.querySelectorAll("[data-gallery]").forEach(gal => {
   box.className = "gal-box";
   box.setAttribute("aria-label", "Photo gallery, full screen");
   box.innerHTML = `<img alt=""><p class="gal-box-cap tiny"></p>
-    <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo">←</button>
-    <button type="button" class="gal-arrow gal-next" aria-label="Next photo">→</button>
+    <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="gal-arrow gal-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" class="gal-close" aria-label="Close">×</button>`;
   document.body.appendChild(box);
   const bImg = box.querySelector("img"), bCap = box.querySelector(".gal-box-cap");

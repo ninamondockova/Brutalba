@@ -867,3 +867,15 @@ html[data-theme="dark"] .strip img, html[data-theme="dark"] .gal-main img, html[
 html[data-theme="dark"] .place .strip img, html[data-theme="dark"] .story-photo img, html[data-theme="dark"] .tl-photo img {
   filter: invert(1) hue-rotate(180deg) grayscale(1) contrast(1.15) !important;
 }
+
+/* gallery arrows: just small chevrons with rounded ends */
+.gal-arrow, .gal-arrow:hover { width: 34px; height: 44px; border: 0 !important; border-radius: 0; background: none !important; display: flex; align-items: center; justify-content: center; padding: 0; }
+.gal-arrow svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 3px rgba(0,0,0,.65)); transition: transform .2s; }
+.gal-arrow:hover { transform: translateY(-50%); }
+.gal-prev:hover svg { transform: translateX(-3px); }
+.gal-next:hover svg { transform: translateX(3px); }
+.gal-prev { left: 4px; } .gal-next { right: 4px; }
+.gal-box .gal-arrow { width: 56px; height: 72px; }
+.gal-box .gal-arrow svg { width: 40px; height: 40px; stroke-width: 2.2; }
+.gal-box .gal-prev { left: 2vw; } .gal-box .gal-next { right: 2vw; }
+html[data-theme="dark"] .gal-stage .gal-arrow svg { stroke: #000; filter: drop-shadow(0 1px 3px rgba(255,255,255,.65)); }
