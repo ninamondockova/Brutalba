@@ -1,6 +1,3 @@
-/* Brutalba. - css/redesign.css
-   Extra look for the three subpages (loaded after style.css, so these rules win):
-   concrete / asphalt colours, Inter + IBM Plex Mono and rounded buttons. */
 :root { --concrete: #ffffff; --asphalt: #171717; --signal: #171717; --stone: #A5A49E; --paper: #ffffff; --ink: var(--asphalt); --bg: var(--concrete); --grey: #6b6a64; --line: rgba(23, 23, 23, .14); --body: "Inter", "Helvetica Neue", Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); }
 ::selection { background: var(--signal); color: var(--concrete); }

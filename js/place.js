@@ -1,10 +1,3 @@
-/* Brutalba. - js/place.js
-   Features used on the three hidden-place subpages (sundial.html, medena.html, vents.html).
-   Each block below only runs if its element exists on the page. */
-
-/* 1. LIVE SUNDIAL (Sundial page only)
-   Works out the real solar time in Bratislava (longitude 17.11° E + the
-   "equation of time") and rotates the CSS shadow on the dial to match it. */
 const dial = document.getElementById("dial");
 
 if (dial) {
@@ -21,7 +14,6 @@ if (dial) {
     dial.appendChild(tick);
   }
 
-  // Difference between clock time and sun time during the year (in minutes)
   function equationOfTime(date) {
     const start = Date.UTC(date.getUTCFullYear(), 0, 0);
     const day = Math.floor((date - start) / 86400000);
@@ -29,7 +21,6 @@ if (dial) {
     return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
   }
 
-  // Converts the current UTC time to solar time and moves the shadow (15° per hour)
   function updateSundial() {
     const now = new Date();
     const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
@@ -54,10 +45,6 @@ if (dial) {
   setInterval(updateSundial, 30000);
 }
 
-
-/* 2. AUDIO GUIDE
-   Plays a short recorded story for each place (audio/*.mp3). If the file
-   cannot play, the browser reads the same text aloud with speech synthesis. */
 const stationText = [
   "Station: the Sundial. You are standing in front of the largest sundial in Slovakia. Sculptor Štefan Prokop made it in 1988 as an art addition to the Prístavný bridge. The half-ring dial lies parallel to the equator, and the steel rod is parallel to the Earth's axis. On a sunny day its shadow tells the time from seven in the morning to five in the afternoon. Look for the ten round discs that show the sun rising and setting, and the relief of a standing figure in the middle.",
   "Station: the block on Medená. This residential building was designed by Štefan Svetko and Julián Hauskrecht and built between 1969 and 1974. Svetko also co-designed the upside-down pyramid of the Slovak Radio, a few minutes from here. Look up: on one side, terraces full of plants step back floor by floor like a giant staircase. Deep concrete fins cut the facade into vertical stripes, yellow panels sit between the windows, and the whole block stands on tall yellow pillars. It is a private home, so look at it from the pavement.",
@@ -109,8 +96,6 @@ if (audioBtn) {
   window.addEventListener("pagehide", () => { if (guideAudio) guideAudio.pause(); });
 }
 
-
-/* 3. SHARE BUTTON - uses the phone's share sheet, or copies the link on desktop */
 document.querySelectorAll("[data-share]").forEach(btn => {
   btn.addEventListener("click", async () => {
     const data = { title: document.title, text: "A hidden place of concrete Bratislava:", url: location.href };
@@ -122,8 +107,6 @@ document.querySelectorAll("[data-share]").forEach(btn => {
   });
 });
 
-
-/* 4. SVG DRAWINGS - simple line drawings of each building (sketch / technical) */
 const drawings = {
   sundial: {
     shape: `
@@ -211,8 +194,6 @@ document.querySelectorAll("[data-draw]").forEach(box => {
     ${tech ? d.dims : ""}</svg>`;
 });
 
-
-/* 5. 3D MODEL - a small Three.js model of the building you can rotate with the mouse */
 const modelBox = document.querySelector("[data-model3d]");
 if (modelBox) {
   const T = THREE;
@@ -386,8 +367,6 @@ if (modelBox) {
   else start();
 }
 
-
-/* 6. BLUEPRINT MODE - toggles the technical drawing over the photo */
 document.querySelectorAll("[data-blueprint]").forEach(btn => {
   const fig = btn.closest("figure");
   btn.addEventListener("click", () => {
@@ -397,8 +376,6 @@ document.querySelectorAll("[data-blueprint]").forEach(btn => {
   });
 });
 
-
-/* 7. AMBIENT SOUND - city noise made with the Web Audio API (no audio file needed) */
 (function () {
   const btns = document.querySelectorAll("[data-sound]");
   if (!btns.length || !(window.AudioContext || window.webkitAudioContext)) { btns.forEach(b => b.hidden = true); return; }
@@ -439,8 +416,6 @@ document.querySelectorAll("[data-blueprint]").forEach(btn => {
   }));
 })();
 
-
-/* 8. PHOTO GALLERY + LIGHTBOX - thumbnails, arrows, keyboard and full-screen view */
 document.querySelectorAll("[data-gallery]").forEach(gal => {
   const thumbs = [...gal.querySelectorAll(".gal-thumbs button")];
   const img = gal.querySelector(".gal-main img");

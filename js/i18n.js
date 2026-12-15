@@ -1,6 +1,3 @@
-/* Brutalba. - js/i18n.js
-   EN / SK language switch. SK is a dictionary: English text -> Slovak text.
-   When the user picks SK, every text node on the page is swapped; the choice is saved in localStorage. */
 (() => {
   const SK = {
     "Sundial.": "Hodiny.", "Medená.": "Medená.", "Vents.": "Výduchy.", "Map.": "Mapa.", "Archive.": "Archív.",
