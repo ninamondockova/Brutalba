@@ -705,3 +705,96 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 /* map markers as circles */
 .pin, .mapsec .pin { border-radius: 50%; }
 .pin-got::after { border-radius: 50%; }
+
+/* =========================================================
+   GALLERY (place pages) - js/gallery.js
+   ========================================================= */
+.gallery.panel { padding: 10vh var(--side); border-top: 1px solid var(--line); display: grid; gap: 22px; }
+.gal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.gal-head h2 { font-size: clamp(30px, 4vw, 56px); line-height: 1; }
+.gal-count { font-size: 13px; letter-spacing: .1em; }
+.gal-count b { font-size: 22px; font-family: var(--display); font-weight: 900; }
+.gal-stage { position: relative; background: #111; border-radius: 18px; overflow: hidden; }
+.gal-main { margin: 0; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; }
+.gal-main img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1) contrast(1.15); cursor: zoom-in; transition: opacity .25s; }
+.gal-main img.swap { opacity: .25; }
+.gal-main figcaption { position: absolute; left: 18px; bottom: 16px; background: rgba(17,17,17,.75); color: #fff; padding: 6px 12px; border-radius: 999px; }
+.gal-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid #fff; background: rgba(17,17,17,.55); color: #fff; font: 700 20px var(--body); cursor: pointer; transition: background .2s, color .2s, transform .2s; z-index: 2; }
+.gal-arrow:hover { background: #fff; color: #111; transform: translateY(-50%) scale(1.06); }
+.gal-prev { left: 16px; } .gal-next { right: 16px; }
+.gal-full { position: absolute; right: 16px; bottom: 14px; z-index: 2; background: rgba(17,17,17,.6) !important; color: #fff !important; border-color: #fff !important; }
+.gal-full:hover { background: #fff !important; color: #111 !important; }
+.gal-thumbs { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: thin; }
+.gal-thumbs button { display: block; width: 120px; height: 80px; border-radius: 12px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; opacity: .55; transition: opacity .2s, border-color .2s; background: #111; }
+.gal-thumbs button.on, .gal-thumbs button:hover { opacity: 1; border-color: var(--ink); }
+.gal-thumbs img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); display: block; }
+@media (max-width: 700px) {
+  .gal-main { aspect-ratio: 4 / 5; }
+  .gal-arrow { width: 42px; height: 42px; font-size: 16px; }
+  .gal-thumbs button { width: 84px; height: 60px; }
+  .gal-full { display: none; }
+}
+.gal-box { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(10,10,10,.96); color: #fff; }
+.gal-box[open] { display: flex; align-items: center; justify-content: center; }
+.gal-box::backdrop { background: rgba(0,0,0,.8); }
+.gal-box img { max-width: 92vw; max-height: 84vh; object-fit: contain; filter: grayscale(1) contrast(1.15); }
+.gal-box-cap { position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); color: #ccc; white-space: nowrap; }
+.gal-close { position: absolute; top: 18px; right: 22px; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #fff; color: #fff; background: none; font-size: 26px; cursor: pointer; }
+.gal-close:hover { background: #fff; color: #111; }
+@media (hover: hover) and (pointer: fine) { .gal-box, .gal-box * { cursor: auto !important; } .gal-box button { cursor: pointer !important; } }
+
+/* =========================================================
+   MAP PLUS - archive points, layers, plan your walk
+   ========================================================= */
+.map-tip { background: #111; color: #fff; border: 1px solid #555; border-radius: 999px; padding: 4px 10px; font: 600 11px var(--body); box-shadow: none; }
+.map-tip::before { display: none; }
+.leaflet-interactive.arch-dot { cursor: pointer; transition: stroke .2s; }
+.pop-kind { font-size: 10px !important; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+.pop-add { margin-top: 6px; align-self: stretch; border: 1.5px solid var(--ink); border-radius: 999px; padding: 8px 12px; background: var(--ink); color: #fff; font: 700 12px var(--body); cursor: pointer; }
+.pop-add.added { background: #fff; color: var(--ink); }
+.map-plus { margin-top: 22px; display: grid; gap: 18px; }
+.map-layers { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid #666; border-radius: 999px; padding: 7px 13px; font: 700 12px var(--body); color: #888; background: none; cursor: pointer; transition: all .2s; }
+.chip.on { border-color: #fff; color: #fff; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot-main { background: #fff; border: 2px solid #111; outline: 1.5px solid #fff; }
+.dot-arch { background: #2a2a2a; border: 2px solid #9a9a9a; }
+.trip { border-top: 1.5px solid #fff; padding-top: 16px; display: grid; gap: 12px; }
+.trip-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; }
+.trip h3 { font-family: var(--display); font-weight: 800; font-size: 22px; margin: 0; }
+.trip-sum { color: #fff; }
+.trip-hint { text-transform: none; letter-spacing: 0; font-size: 13px; line-height: 1.5; margin: 0; }
+.trip-hint b { color: #fff; }
+.trip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.trip-list li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #444; border-radius: 14px; }
+.trip-list li.main { border-color: #bbb; }
+.trip-no { width: 24px; height: 24px; border-radius: 50%; background: #fff; color: #111; display: flex; align-items: center; justify-content: center; font: 700 11px var(--body); }
+.trip-list li.archive .trip-no { background: #8a8a8a; }
+.trip-name { text-align: left; color: #fff; font: 700 14px var(--body); background: none; border: 0; padding: 0; cursor: pointer; }
+.trip-name small { display: block; font-weight: 400; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #999; margin-top: 2px; }
+.trip-move { display: flex; gap: 4px; }
+.trip-move button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #666; color: #fff; background: none; font-size: 13px; cursor: pointer; }
+.trip-move button:hover:not(:disabled) { background: #fff; color: #111; }
+.trip-move button:disabled { opacity: .3; cursor: default; }
+.trip-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mapsec .trip-actions .cta { background: #fff; color: #111; }
+.mapsec .trip-actions .cta.off { opacity: .35; pointer-events: none; }
+.trip-badge span { width: 20px; height: 20px; border-radius: 50%; background: #fff; color: #111; border: 2px solid #111; display: flex; align-items: center; justify-content: center; font: 800 10px var(--body); }
+.map-list li { position: relative; }
+.map-list button.list-add { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px solid #fff; color: #fff; background: none; font: 700 18px var(--body); cursor: pointer; }
+.map-list li > button:first-child { padding-right: 46px; }
+.map-list button.list-add:hover, .map-list button.list-add.added { background: #fff; color: #111; }
+.leaflet-popup-content .gps { font-size: 11px; }
+.trip-card { background: #111; color: #fff; padding: 22px var(--side) 30px; }
+.trip-card .trip { border-top: 0; padding-top: 0; }
+@media (min-width: 821px) and (hover: hover) {
+  .mapsec.panel { min-height: 720px; height: 100vh; }
+  .mapsec.panel .map-txt { scrollbar-width: thin; scrollbar-color: #555 transparent; }
+  .mapsec.panel .trip-card {
+    position: absolute; z-index: 500; right: var(--side); top: 50%; transform: translateY(-50%);
+    width: min(380px, 30vw); max-height: calc(100% - 8vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #555 transparent;
+    background: rgba(17, 17, 17, .88); backdrop-filter: blur(6px); border: 1px solid #333; padding: 26px 24px;
+  }
+  .mapsec.panel .leaflet-bottom.leaflet-right .leaflet-control-zoom { margin-right: calc(var(--side) + min(380px, 30vw) + 20px); margin-bottom: 30px; }
+}
+.trip-card .trip-hint { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; color: #aaa; }
