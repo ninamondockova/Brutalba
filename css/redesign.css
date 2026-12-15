@@ -59,7 +59,6 @@ footer .slab { font-size: clamp(60px,12vw,220px); line-height: .85; }
 .map-box .leaflet-tile-pane { filter: grayscale(1) brightness(1.12) contrast(1.08); }
 .pin { background: 0 0; border: 0; width: auto!important; height: auto!important; display: flex; align-items: center; }
 .pin span { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: var(--asphalt); color: var(--concrete); font: 600 13px var(--mono); box-shadow: 3px 3px 0 var(--signal); }
-.pin em { font: 500 10px var(--mono); font-style: normal; text-transform: uppercase; letter-spacing: .08em; background: var(--paper); color: var(--ink); padding: 3px 7px; margin-left: 6px; border-left: 3px solid var(--signal); white-space: nowrap; }
 .pin-here span { background: var(--signal); box-shadow: 3px 3px 0 var(--asphalt); width: 44px; height: 44px; font-size: 15px; }
 .pin-dim { opacity: .5; }
 .map-list button { grid-template-columns: 72px 1fr; grid-template-rows: auto auto auto; gap: 2px 14px; align-items: start; padding: 12px 8px 12px 0; border-left: 3px solid transparent; transition: background .25s,border-color .25s,padding .25s; }
@@ -106,7 +105,6 @@ footer .slab { font-size: clamp(60px,12vw,220px); line-height: .85; }
 }
 .mapsec .pin { background: 0 0; border: 0; }
 .mapsec .pin span { background: #fff; color: #111; }
-.mapsec .pin em { background: #111; color: #fff; }
 .mapsec .pin-here span { background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.25); }
 .pin span, .mapsec .pin span { border-radius: 50%; }
 .top .logo, footer .slab, .logo { font-family: "Unbounded","Archivo","Arial Black",sans-serif!important; font-weight: 900!important; font-stretch: normal!important; letter-spacing: -.02em!important; }

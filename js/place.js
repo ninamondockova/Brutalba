@@ -195,7 +195,7 @@ document.querySelectorAll("[data-draw]").forEach(box => {
 });
 
 const modelBox = document.querySelector("[data-model3d]");
-if (modelBox && window.THREE) {
+if (modelBox) {
   const T = THREE;
   let started = false;
   const start = () => {
@@ -365,8 +365,6 @@ if (modelBox && window.THREE) {
   };
   if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting && start()), { rootMargin: "200px" }).observe(modelBox);
   else start();
-} else if (modelBox) {
-  modelBox.innerHTML = '<p class="spaced grey" style="padding:20px">The 3D model needs an internet connection.</p>';
 }
 
 document.querySelectorAll("[data-blueprint]").forEach(btn => {

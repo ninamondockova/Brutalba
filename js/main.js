@@ -102,7 +102,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click
   const el = id.length > 1 && document.querySelector(id);
   if (!el) return;
   e.preventDefault();
-  el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   history.replaceState(null, "", id);
 }));
 
@@ -142,7 +142,7 @@ if (finePointer) {
   let mx = innerWidth / 2, my = innerHeight / 2, bx = mx, by = my;
   document.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; ball.classList.remove("hide"); });
   document.addEventListener("mouseleave", () => ball.classList.add("hide"));
-  document.addEventListener("mouseover", e => ball.classList.toggle("big", !!e.target.closest("a, button, .spot, input, .leaflet-marker-icon")));
+  document.addEventListener("mouseover", e => ball.classList.toggle("big", !!e.target.closest("a, button, input, .leaflet-marker-icon")));
   (function follow() {
     bx += (mx - bx) * 0.25;
     by += (my - by) * 0.25;
