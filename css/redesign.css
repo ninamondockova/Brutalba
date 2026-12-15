@@ -228,3 +228,4 @@ footer .slab { font-size: clamp(60px, 12vw, 220px); line-height: .85; }
 .mapsec .pin span { background: #fff; color: #111; }
 .mapsec .pin em { background: #111; color: #fff; }
 .mapsec .pin-here span { background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.25); }
+.pin span, .mapsec .pin span { border-radius: 50%; }

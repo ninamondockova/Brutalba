@@ -698,3 +698,10 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .visit-cards { grid-template-columns: 1fr 1fr; gap: 16px; }
   .vcard { padding: 26px 28px 28px; }
 }
+
+/* Sundial page: the dial sits in the lower part of the photo - show that part */
+.d-strip--low img { object-position: 50% 82%; }
+
+/* map markers as circles */
+.pin, .mapsec .pin { border-radius: 50%; }
+.pin-got::after { border-radius: 50%; }
