@@ -11,7 +11,7 @@ button { font: inherit; color: inherit; background: 0 0; border: 0; cursor: poin
 .spaced { font-size: 12px; line-height: 1.7; letter-spacing: .01em; font-weight: 400; }
 .tiny { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
 .grey { color: var(--grey); }
-.visually-hidden { position: absolute!important; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.visually-hidden { position: absolute!important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .top { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 18px var(--side) 12px; }
 .logo { font-size: 44px; line-height: 1; }
@@ -149,8 +149,8 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .hero .arrow:hover::after { transform: translateX(5px); }
 .hero .photo { position: absolute; inset: 0; margin: 0; overflow: hidden; background: #9c9a95; clip-path: polygon(0 0,100%0,100% 100%,24% 100%,24% 46%); }
 .hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.15) brightness(.95); }
-.home .top .logo { opacity: 0; pointer-events: none; transition: opacity .3s; }
-.home .top.scrolled .logo { opacity: 1; pointer-events: auto; }
+.home .top .logo { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.home .top.scrolled .logo { opacity: 1; visibility: visible; }
 @media (min-width:821px) {
   .hero { grid-template-columns: repeat(12,1fr); min-height: calc(100vh - 110px); padding: 0 0 50px var(--side); align-items: end; gap: 0 2vw; }
   .hero h1 { grid-column: 1/11; grid-row: 1; font-size: clamp(90px,10.5vw,190px); align-self: center; margin-top: 12vh; }
@@ -382,7 +382,7 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .hero--video .hero-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,rgba(0,0,0,.55)0,rgba(0,0,0,.15) 60%,rgba(0,0,0,.05) 100%); }
 .hero--video h1, .hero--video .intro-txt { position: relative; z-index: 2; color: #fff; }
 .hero--video .ruled { border-left-color: #fff; }
-.hero--video .arrow { position: relative; z-index: 3; color: #fff; border-bottom-color: #fff; cursor: pointer; pointer-events: auto; padding: 6px 0 4px; }
+.hero--video .arrow { position: relative; z-index: 3; color: #fff; border-bottom-color: #fff; cursor: pointer; padding: 6px 0 4px; }
 .hero--video .arrow:hover { opacity: .7; }
 @media (min-width:821px) {
   .hero--video { padding-right: var(--side); }
