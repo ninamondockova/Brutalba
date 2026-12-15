@@ -1,8 +1,3 @@
-/* =========================================================
-   BRUTALBA - PHOTO GALLERY (place pages)
-   arrows, thumbnails, keyboard ← →, swipe on phones,
-   full screen view in a <dialog>
-   ========================================================= */
 document.querySelectorAll("[data-gallery]").forEach(gal => {
   const thumbs = [...gal.querySelectorAll(".gal-thumbs button")];
   const img = gal.querySelector(".gal-main img");
@@ -30,7 +25,6 @@ document.querySelectorAll("[data-gallery]").forEach(gal => {
   thumbs.forEach((b, i) => b.addEventListener("click", () => show(i)));
   img.addEventListener("click", () => openBox());
 
-  // keyboard: arrows work while the gallery is on screen
   let visible = false;
   if ("IntersectionObserver" in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: .4 }).observe(gal);
   document.addEventListener("keydown", e => {
@@ -40,7 +34,6 @@ document.querySelectorAll("[data-gallery]").forEach(gal => {
     if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
   });
 
-  // swipe
   let x0 = null;
   const stage = gal.querySelector(".gal-stage");
   const onStart = e => { x0 = e.touches[0].clientX; };
@@ -53,7 +46,6 @@ document.querySelectorAll("[data-gallery]").forEach(gal => {
   stage.addEventListener("touchstart", onStart, { passive: true });
   stage.addEventListener("touchend", onEnd);
 
-  // full screen
   const box = document.createElement("dialog");
   box.className = "gal-box";
   box.setAttribute("aria-label", "Photo gallery, full screen");

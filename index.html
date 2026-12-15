@@ -7,19 +7,15 @@
   <meta name="description" content="Three hidden places of brutalist Bratislava: a monumental sundial in Petržalka, a residential block on Medená street and the concrete vents behind Prior.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Archivo (headlines) + Space Mono (text) -->
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Unbounded:wght@900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <!-- Leaflet: small open-source library for the interactive map (OpenStreetMap data) -->
   <link rel="stylesheet" href="js/vendor/leaflet.css">
   <script>try{if(localStorage.getItem("brutalba-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="home">
 
-<!-- ===== HEADER + NAVIGATION (same on every page) ===== -->
 <header class="top">
   <a class="logo slab" href="index.html">Brutalba.</a>
-  <!-- burger only shows on mobile; js/main.js opens/closes the menu -->
   <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
     <span></span><span></span><span></span>
   </button>
@@ -34,17 +30,13 @@
   </nav>
 </header>
 
-<!-- the page scrolls down normally on every device -->
 <main class="hscroll" id="track">
-  <!-- ===== HERO - first screen (poster style) ===== -->
   <section class="hero hero--video panel" aria-labelledby="heroTitle">
-    <!-- the name is split into 3 stacked lines so it reads big and clear next to the photo -->
     <h1 id="heroTitle" aria-label="Brutalba."><span aria-hidden="true">BRU</span><span aria-hidden="true">TAL</span><span aria-hidden="true">BA.</span></h1>
     <div class="intro-txt">
       <p class="ruled">Hidden in concrete.<br>Three places, one city.<br>A different perspective.</p>
       <a class="arrow" href="#places">explore</a>
     </div>
-    <!-- full-width video of the Vents at night (own footage) - replaces the hero photo -->
     <div class="hero-video" aria-hidden="true">
       <video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg">
         <source src="video/hero-vents.mp4" type="video/mp4">
@@ -52,7 +44,6 @@
     </div>
   </section>
 
-  <!-- ===== THE 3 HIDDEN PLACES - each links to its own subpage ===== -->
   <section class="places" id="places" aria-label="The three hidden places">
     <a class="place panel" href="sundial.html">
       <figure class="strip"><img src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" alt="The concrete sundial by Štefan Prokop on Dolnozemská cesta, Petržalka" loading="lazy"><figcaption class="credit">Photo: Matej Hakár, 2024, umeniemesta.sk</figcaption></figure>
@@ -85,7 +76,6 @@
     </a>
   </section>
 
-  <!-- ===== INTERACTIVE MAP - built with Leaflet in js/main.js (part 4) ===== -->
   <section class="mapsec panel" id="map" aria-labelledby="mapTitle">
     <div class="map-txt">
       <h2 class="slab" id="mapTitle">The map.</h2>
@@ -99,13 +89,11 @@
         <button class="map-btn" data-map="locate">Where am I?</button>
       </div>
       <p class="tiny grey map-msg" aria-live="polite"></p>
-      <!-- step-by-step stations, built by js/extras.js part B -->
       <div class="route-panel" id="routePanel" aria-live="polite" hidden></div>
     </div>
     <div class="map-box" id="mapBox" role="region" aria-label="Interactive map of the three hidden places"></div>
   </section>
 
-  <!-- ===== WIDER ARCHIVE (context) ===== -->
   <section class="archive panel" id="archive" aria-labelledby="archiveTitle">
     <h2 class="slab" id="archiveTitle">The archive. <span class="grey" id="cnt">09</span></h2>
     <p class="spaced">The bigger concrete picture - smaller works of socialist-era public art around the three hidden places. Click a row to read more.</p>
@@ -117,7 +105,6 @@
         <button data-f="art">Public art.</button>
       </div>
     </div>
-    <!-- rows are built from the data array in js/main.js -->
     <div class="rows" id="rows"></div>
     <p class="spaced" id="nores">Nothing found. Try another word.</p>
   </section>
@@ -125,7 +112,6 @@
   <span class="slab">Brutalba.</span>
 </footer>
 </main>
-
 
 <script src="js/vendor/leaflet.js"></script>
 <script src="js/main.js"></script>

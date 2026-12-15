@@ -1,28 +1,13 @@
-/* =========================================================
-   BRUTALBA. - main.js
-   Shared JavaScript for all pages. Every feature first checks
-   that its HTML exists, so the same file can be loaded on the
-   frontpage and on all three place subpages.
-     1. Responsive navigation (burger menu)
-     2. Archive: build rows from data, search, filter, accordion
-     3. Live sundial (only on sundial.html)
-     4. Interactive map (frontpage + mini map on each place page)
-     9. Audio guide, 10. Share  (ideas from the user survey)
-   ========================================================= */
-
-/* ---------- 1. RESPONSIVE NAVIGATION ---------- */
 const burger = document.querySelector(".burger");
 const nav = document.querySelector(".main-nav");
 
 if (burger && nav) {
-  // Toggle the mobile menu when the burger is clicked
   burger.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open"); // CSS shows/hides the menu with .open
-    burger.setAttribute("aria-expanded", isOpen); // tell screen readers the new state
+    const isOpen = nav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", isOpen);
     burger.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
   });
 
-  // Close the menu again after a link is chosen (useful for #archive on the same page)
   nav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       nav.classList.remove("open");
@@ -31,9 +16,8 @@ if (burger && nav) {
   });
 }
 
-/* ---------- 1b. Show the small logo in the header after moving past the hero ---------- */
 const topBar = document.querySelector(".top");
-const track = document.getElementById("track");   // horizontal track (desktop)
+const track = document.getElementById("track");
 function updateLogo() {
   if (!topBar) return;
   const moved = window.scrollY > 280 || (track && track.scrollLeft > 280);
@@ -43,12 +27,7 @@ window.addEventListener("scroll", updateLogo, { passive: true });
 if (track) track.addEventListener("scroll", updateLogo, { passive: true });
 updateLogo();
 
-/* ---------- 2. ARCHIVE (frontpage only) ---------- */
-// Data for the wider archive. One object = one building.
 const buildings = [
-  // Facts from umeniemesta.sk (Bratislava City Art) and supissoch.sk (Súpis sôch).
-  // year, author, material, size, address, state, text = shown when a row is opened.
-  // lat / lng (GPS from the same sources) and img put every work on the map as a small grey point.
   { name: "Drinking Doves", lat: 48.1335422, lng: 17.1116180, img: "https://umeniemesta.sk/storage/media/1514/YFDUXGlJY03EF00qHUo9anU4ttYqv_lUpOBEK3K-nTc.jpeg",
     years: "1981 - 1982", arch: "Ambróz Balážik, Alfonz Torma", tags: ["standing", "art"],
     material: "Hydronalium, concrete, white concrete, travertine",
@@ -126,9 +105,8 @@ const buildings = [
 const rows = document.getElementById("rows");
 
 if (rows) {
-  const pad = n => String(n).padStart(2, "0"); // 3 -> "03"
+  const pad = n => String(n).padStart(2, "0");
 
-  // Build one row per building. The <button> opens the accordion text.
   rows.innerHTML = buildings.map((b, i) => `
     <article class="row ${b.tags.includes("demolished") ? "gone" : ""}"
              data-tags="${b.tags.join(" ")}"
@@ -153,7 +131,6 @@ if (rows) {
       </div>
     </article>`).join("");
 
-  // Accordion: open / close the text of a row
   rows.addEventListener("click", e => {
     const btn = e.target.closest(".row > button");
     if (!btn) return;
@@ -162,7 +139,6 @@ if (rows) {
     btn.setAttribute("aria-expanded", open);
   });
 
-  // Search + filter work together: a row is shown only if it passes both
   const q = document.getElementById("q");
   const count = document.getElementById("cnt");
   const noResults = document.getElementById("nores");
@@ -178,12 +154,12 @@ if (rows) {
       row.classList.toggle("hide", !ok);
       if (ok) shown++;
     });
-    count.textContent = pad(shown);                  // update the number in the heading
-    noResults.classList.toggle("show", shown === 0);  // message when nothing matches
+    count.textContent = pad(shown);
+    noResults.classList.toggle("show", shown === 0);
   }
 
   q.addEventListener("input", applyFilters);
-  applyFilters(); // set the correct count on page load
+  applyFilters();
 
   document.querySelectorAll("[data-f]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -194,18 +170,14 @@ if (rows) {
   });
 }
 
-/* ---------- 3. LIVE SUNDIAL (sundial.html only) ---------- */
-// Shows where the shadow of an equatorial sundial in Bratislava
-// would point right now. The sun moves 15° per hour.
 const dial = document.getElementById("dial");
 
 if (dial) {
-  const LONGITUDE = 17.11;           // Bratislava, degrees east
+  const LONGITUDE = 17.11;
   const shadow = dial.querySelector(".shadow");
   const readTime = document.getElementById("solarTime");
   const readNote = document.getElementById("solarNote");
 
-  // Draw hour marks 6-18 around the dial
   for (let h = 6; h <= 18; h++) {
     const tick = document.createElement("span");
     tick.className = "tick";
@@ -214,7 +186,6 @@ if (dial) {
     dial.appendChild(tick);
   }
 
-  // Equation of time: correction (in minutes) for the Earth's elliptical orbit
   function equationOfTime(date) {
     const start = Date.UTC(date.getUTCFullYear(), 0, 0);
     const day = Math.floor((date - start) / 86400000);
@@ -224,20 +195,17 @@ if (dial) {
 
   function updateSundial() {
     const now = new Date();
-    // Solar time = UTC + 4 minutes per degree of longitude + equation of time
     const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
     let solar = utcMinutes + LONGITUDE * 4 + equationOfTime(now);
-    solar = (solar + 1440) % 1440;    // keep it inside 0-24 h
+    solar = (solar + 1440) % 1440;
     const hours = solar / 60;
 
-    // Rotate the shadow: 0° at noon, 15° for every hour away from noon
     shadow.style.transform = `rotate(${-(hours - 12) * 15}deg)`;
 
     const hh = String(Math.floor(hours)).padStart(2, "0");
     const mm = String(Math.floor(solar % 60)).padStart(2, "0");
     readTime.textContent = `${hh}:${mm}`;
 
-    // Between sunset and sunrise a real sundial shows nothing
     const night = hours < 6 || hours > 18;
     shadow.style.opacity = night ? 0.15 : 1;
     readNote.textContent = night
@@ -246,12 +214,9 @@ if (dial) {
   }
 
   updateSundial();
-  setInterval(updateSundial, 30000); // refresh every 30 seconds
+  setInterval(updateSundial, 30000);
 }
 
-/* ---------- 4. INTERACTIVE MAP (frontpage + every place page, uses Leaflet) ---------- */
-// Survey: "map with routes, navigation, GPS, what's around me, a recommended route" (R2, R4, R5, R7, R8)
-// The 3 hidden places with GPS coordinates (umeniemesta.sk + OpenStreetMap) and a photo for the popup.
 const places = [
   { name: "The Sundial.", where: "Dolnozemská cesta, Petržalka", page: "sundial.html", lat: 48.1294870, lng: 17.1308640,
     img: "https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" },
@@ -260,7 +225,6 @@ const places = [
   { name: "The Vents.", where: "Behind Prior, Kamenné námestie", page: "vents.html", lat: 48.1452410, lng: 17.1151858,
     img: "img/vents-card.jpg" }
 ];
-// recommended afternoon route: Vents -> Medená -> over Starý most -> Sundial
 const routeOrder = [2, 1, 0];
 const routeLink = "https://www.google.com/maps/dir/?api=1&travelmode=walking"
   + "&origin=48.1452410,17.1151858&waypoints=48.1418473,17.1124993&destination=48.1294870,17.1308640";
@@ -271,7 +235,6 @@ const pad2 = n => String(n).padStart(2, "0");
 const directions = p => `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${p.lat},${p.lng}`;
 const say = t => { if (mapMsg) mapMsg.textContent = t; };
 
-// Placeholder map: if Leaflet or the internet is not available, show the drawn map with 3 pins.
 if (mapBox && !window.L) {
   const spots = [[64, 78], [46, 38], [54, 26]];
   mapBox.classList.add("map-fake");
@@ -288,26 +251,22 @@ if (mapBox && !window.L) {
   say("The live map needs an internet connection - showing a drawn map instead.");
 }
 
-let brutalMap = null;           // shared with other parts
+let brutalMap = null;
 let brutalMarkers = [];
 
 if (mapBox && window.L) {
-  const focus = mapBox.dataset.focus !== undefined ? Number(mapBox.dataset.focus) : null; // set on place pages
+  const focus = mapBox.dataset.focus !== undefined ? Number(mapBox.dataset.focus) : null;
 
-  // 1. Scroll-zoom starts off so the page still scrolls; a click on the map switches it on.
   const map = L.map(mapBox, { scrollWheelZoom: false, zoomControl: true });
   brutalMap = map;
   mapBox.title = "Click the map to zoom with the scroll wheel";
   map.on("click", () => { map.scrollWheelZoom.enable(); mapBox.classList.add("is-active"); });
   mapBox.addEventListener("mouseleave", () => { map.scrollWheelZoom.disable(); mapBox.classList.remove("is-active"); });
 
-  // 2. map tiles without an API key: Esri "Dark Gray Canvas" (dark mode).
-  //    If they fail to load, switch once to the standard OpenStreetMap tiles.
   const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
   let tiles = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
     attribution: 'Tiles &copy; Esri - Esri, HERE, Garmin, ' + osm, maxZoom: 16
   }).addTo(map);
-  // street names on top of the dark base
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
   let errors = 0;
   tiles.on("tileerror", () => {
@@ -317,7 +276,6 @@ if (mapBox && window.L) {
   });
   map.setMaxZoom(16);
 
-  // 3. numbered square markers, popup with photo, GPS and directions
   brutalMarkers = places.map((p, i) => {
     const here = i === focus;
     const icon = L.divIcon({
@@ -332,11 +290,8 @@ if (mapBox && window.L) {
       .bindPopup(`<img src="${p.img}" alt="" loading="lazy"><b>${p.name}</b><span>${p.where}</span>${link}`, { maxWidth: 220, minWidth: 200 });
   });
 
-  // 4. starting view
   const all = L.latLngBounds(places.map(p => [p.lat, p.lng]));
-  // on desktop the text card covers the left part of the map: keep the places to the right of it
   const mapPad = () => {
-    // the cards sit on the left of the map on desktop (.map-side, made by js/map-plus.js)
     const card = mapBox.parentElement.querySelector(".map-side") || mapBox.parentElement.querySelector(".map-txt");
     const over = card && getComputedStyle(card).position === "absolute";
     return over ? { paddingTopLeft: [card.offsetLeft + card.offsetWidth + 50, 60], paddingBottomRight: [60, 60] } : { padding: [60, 60] };
@@ -352,7 +307,6 @@ if (mapBox && window.L) {
   if ("ResizeObserver" in window) new ResizeObserver(() => map.invalidateSize()).observe(mapBox);
   window.addEventListener("load", () => { map.invalidateSize(); fitStart(); });
 
-  // 5. list of places flies the map to the marker
   const listButtons = document.querySelectorAll("#mapList button");
   listButtons.forEach(btn => {
     btn.addEventListener("click", () => {
@@ -363,7 +317,6 @@ if (mapBox && window.L) {
     });
   });
 
-  // 6. recommended route (dashed line in walking order)
   let route = null;
   function toggleRoute(btn) {
     if (route) { map.removeLayer(route); route = null; btn.classList.remove("on"); say(""); return; }
@@ -374,7 +327,6 @@ if (mapBox && window.L) {
     map.flyToBounds(route.getBounds(), { ...mapPad(), duration: 1 });
   }
 
-  // 7. buttons: all / this place / route / where am I?
   let me = null;
   document.querySelectorAll("[data-map]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -402,12 +354,8 @@ if (mapBox && window.L) {
   map.on("locationerror", () => say("Location is not available - allow it in the browser (needs https or localhost)."));
 }
 
-
-/* ---------- 5. NORMAL VERTICAL SCROLL ---------- */
-// The site scrolls down on every device (the old sideways desktop track was removed).
 const isHorizontal = () => false;
 
-// links to #map, #archive ... glide down to that section
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener("click", e => {
     const id = a.getAttribute("href");
@@ -420,7 +368,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 function reduceMotionPref() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
-// thin progress line at the bottom of the screen
 {
   const bar = document.createElement("div");
   bar.className = "hprogress";
@@ -434,8 +381,6 @@ function reduceMotionPref() { return window.matchMedia("(prefers-reduced-motion:
   update();
 }
 
-/* ---------- 6. PARALLAX ON THE PHOTOS ---------- */
-// Each photo moves a little slower than the page, so the buildings get depth.
 const parallaxItems = document.querySelectorAll(".parallax, .place .strip");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -444,7 +389,6 @@ function updateParallax() {
   parallaxItems.forEach(el => {
     const r = el.getBoundingClientRect();
     if (horizontal) {
-      // -1 (photo on the left) ... 0 (centre) ... 1 (photo on the right)
       const pos = (r.left + r.width / 2 - innerWidth / 2) / innerWidth;
       el.style.setProperty("--sx", `${pos * -60}px`);
       el.style.setProperty("--sy", "0px");
@@ -468,8 +412,6 @@ if (parallaxItems.length && !reduceMotion) {
   updateParallax();
 }
 
-/* ---------- 7. CLICKABLE ARCHITECTURAL DETAILS ---------- */
-// Every "+" on the photo opens a small card that explains that part of the building.
 const spots = document.querySelectorAll(".spot");
 const card = document.getElementById("spotCard");
 
@@ -482,7 +424,7 @@ if (spots.length && card) {
     spot.addEventListener("click", () => {
       const already = spot.classList.contains("on");
       spots.forEach(s => { s.classList.remove("on"); s.setAttribute("aria-expanded", "false"); });
-      if (already) { card.hidden = true; return; }      // second click closes it again
+      if (already) { card.hidden = true; return; }
       spot.classList.add("on");
       spot.setAttribute("aria-expanded", "true");
       cardTitle.textContent = spot.dataset.title;
@@ -497,21 +439,17 @@ if (spots.length && card) {
   });
 }
 
-/* ---------- 8. CUSTOM CURSOR - a small ball ---------- */
-// Only for a real mouse. The ball follows the pointer with a little delay
-// and grows over anything you can click.
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const ball = document.createElement("div");
   ball.className = "cursor";
   document.body.appendChild(ball);
 
-  let mx = innerWidth / 2, my = innerHeight / 2;   // mouse position
-  let bx = mx, by = my;                            // ball position
+  let mx = innerWidth / 2, my = innerHeight / 2;
+  let bx = mx, by = my;
 
   document.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; ball.classList.remove("hide"); });
   document.addEventListener("mouseleave", () => ball.classList.add("hide"));
 
-  // grow over links, buttons and the clickable details
   document.addEventListener("mouseover", e => {
     ball.classList.toggle("big", !!e.target.closest("a, button, .spot, input, .leaflet-marker-icon"));
   });
@@ -525,11 +463,8 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   })();
 }
 
-/* ---------- 9. AUDIO GUIDE (place pages) ---------- */
-// Survey: "an audio guide - stop at the place and hear a short story" (R2, R4, R8, R9)
-// Recorded voice: ElevenLabs (voice "Solomon - Calm Narrator"), saved as mp3 files in audio/.
 const AUDIO_FILES = ["audio/01-sundial.mp3", "audio/02-medena.mp3", "audio/03-vents.mp3"];
-let guideAudio = null, guideBtn = null;                   // only one recording plays at a time
+let guideAudio = null, guideBtn = null;
 function resetGuideBtn() {
   if (!guideBtn) return;
   guideBtn.classList.remove("on");
@@ -540,16 +475,15 @@ function playGuide(i, btn) {
   const same = guideBtn === btn && guideAudio && !guideAudio.paused;
   if (guideAudio) { guideAudio.pause(); guideAudio.currentTime = 0; }
   resetGuideBtn();
-  if (same) return;                                        // second click = stop
+  if (same) return;
   guideAudio = new Audio(AUDIO_FILES[i]);
   btn.dataset.label = btn.dataset.label || btn.textContent;
   btn.textContent = "■ Stop.";
   btn.classList.add("on");
   guideBtn = btn;
   guideAudio.addEventListener("ended", resetGuideBtn);
-  guideAudio.play().catch(() => speakFallback(i, btn));   // no mp3 yet? the browser reads the text instead
+  guideAudio.play().catch(() => speakFallback(i, btn));
 }
-// fallback: the browser's own voice reads the station text (js/extras.js part A)
 function speakFallback(i, btn) {
   if (!("speechSynthesis" in window) || typeof stationText === "undefined") { resetGuideBtn(); return; }
   const u = new SpeechSynthesisUtterance(stationText[i]);
@@ -574,8 +508,6 @@ if (audioBtn) {
   window.addEventListener("pagehide", () => { if (guideAudio) guideAudio.pause(); });
 }
 
-/* ---------- 10. SHARE WITH FRIENDS ---------- */
-// Survey: people find places through friends, Instagram and TikTok (R2, R3, R5, R7, R8)
 document.querySelectorAll("[data-share]").forEach(btn => {
   btn.addEventListener("click", async () => {
     const data = { title: document.title, text: "A hidden place of concrete Bratislava:", url: location.href };
@@ -583,6 +515,6 @@ document.querySelectorAll("[data-share]").forEach(btn => {
       if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(location.href);
       btn.textContent = "Link copied.";
-    } catch (e) { /* share sheet closed */ }
+    } catch (e) { }
   });
 });

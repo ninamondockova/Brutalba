@@ -1,27 +1,16 @@
-/* =========================================================
-   BRUTALBA. - Hidden places of concrete Bratislava
-   Shared stylesheet: frontpage + 3 place subpages.
-   Clean white layout, heavy wide grotesk headlines (Archivo)
-   + monospace text (Space Mono), photocopied black & white photo strips.
-   The frontpage starts with a poster-style hero (section 12).
-   Mobile-first: the 12-column grid starts at 821px.
-   ========================================================= */
-
-/* ---------- 1. Design tokens ---------- */
 :root {
-  --ink: #0b0b0b;     /* text + lines */
-  --grey: #8c8c8c;    /* secondary text */
-  --line: #e6e6e6;    /* thin dividers */
+  --ink: #0b0b0b;
+  --grey: #8c8c8c;
+  --line: #e6e6e6;
   --bg: #ffffff;
-  --track: .19em;     /* letter-spacing of body text */
-  --side: 6vw;        /* page margin left/right */
-  --display: "Archivo", "Arial Black", sans-serif;  /* headlines: heavy, wide grotesk */
-  --body: "Space Mono", ui-monospace, monospace;     /* text, labels, nav */
+  --track: .19em;
+  --side: 6vw;
+  --display: "Archivo", "Arial Black", sans-serif;
+  --body: "Space Mono", ui-monospace, monospace;
   --serif: var(--display);
   --mono: var(--body);
 }
 
-/* ---------- 2. Reset & base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
@@ -30,14 +19,12 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* text styles */
 .slab   { font-family: var(--display); font-weight: 800; font-stretch: 125%; letter-spacing: -.03em; }
 .spaced { font-size: 12px; line-height: 1.7; letter-spacing: .01em; font-weight: 400; }
 .tiny   { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
 .grey   { color: var(--grey); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- 3. Header + responsive navigation ---------- */
 .top {
   position: sticky; top: 0; z-index: 40;
   background: rgba(255, 255, 255, .94); backdrop-filter: blur(6px);
@@ -58,18 +45,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .main-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .top .count { display: none; }
 
-/* ---------- 4. Photocopied photo strip ---------- */
 .strip { position: relative; aspect-ratio: 4 / 1; overflow: hidden; background: #111; margin: 0; }
 .strip img {
   width: 100%; height: 100%; object-fit: cover;
   filter: grayscale(1) contrast(1.75) brightness(.95);
   transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .4s;
 }
-.strip::before { /* photocopy grit */
+.strip::before {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: url(../img/grunge-inv.jpg) center / cover; mix-blend-mode: multiply; opacity: .45;
 }
-.strip::after { /* torn tile seams */
+.strip::after {
   content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
   background:
     linear-gradient(90deg, transparent calc(25.6% - 1px), rgba(255,255,255,.85) 25.6%, transparent calc(25.6% + 1px)),
@@ -77,7 +63,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     linear-gradient(90deg, transparent calc(77.5% - 1px), rgba(255,255,255,.8) 77.5%, transparent calc(77.5% + 1px)),
     linear-gradient(0deg, transparent calc(62% - 1px), rgba(255,255,255,.55) 62%, transparent calc(62% + 1px));
 }
-/* placeholder until my own photo is added */
 .strip.ph { background: #fff; border: 1px solid var(--line); }
 .strip.ph::before { opacity: .22; }
 .strip.ph figcaption {
@@ -85,11 +70,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-align: center; padding: 10px; color: var(--grey);
 }
 
-/* ---------- 5. Intro (frontpage) ---------- */
 .intro { padding: 10vh var(--side) 6vh; display: grid; gap: 28px; align-items: center; }
 .intro h1 { font-size: clamp(34px, 9vw, 64px); line-height: 1; margin-bottom: 18px; }
 
-/* ---------- 6. The 3 hidden places (zig-zag rows) ---------- */
 .places { padding: 0 var(--side) 6vh; }
 .place { display: grid; gap: 22px; align-items: center; padding: 7vh 0; }
 .place .head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
@@ -99,7 +82,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .place .meta { margin-top: 14px; }
 .place .more { display: inline-block; margin-top: 16px; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
 
-/* ---------- 7. Wider archive ---------- */
 .archive { padding: 10vh var(--side); border-top: 1px solid var(--line); }
 .archive h2 { font-size: clamp(30px, 4vw, 56px); line-height: 1; }
 .archive > p { margin: 14px 0 28px; max-width: 520px; }
@@ -122,7 +104,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .row > button:hover .rname, .row.open .rname { letter-spacing: .02em; }
 .row.gone .rname { text-decoration: line-through; text-decoration-thickness: 2px; }
 .row .rarch { display: none; }
-.row .text { max-height: 0; overflow: hidden; transition: max-height .35s ease; } /* accordion */
+.row .text { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
 .row.open .text { max-height: 300px; }
 .row .text p { padding: 0 0 20px 48px; max-width: 760px; }
 .row.hide { display: none; }
@@ -131,14 +113,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #nores { display: none; padding: 6vh 0; }
 #nores.show { display: block; }
 
-/* ---------- 8. Footer ---------- */
 footer { display: grid; gap: 20px; padding: 12vh var(--side) 6vh; border-top: 1px solid var(--line); align-items: end; }
 footer .slab { font-size: clamp(46px, 6.6vw, 96px); line-height: 1; }
 footer .spaced { color: var(--grey); font-size: 11px; }
 
-/* =========================================================
-   9. PLACE SUBPAGE
-   ========================================================= */
 .d-head { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: baseline; padding: 4vh var(--side) 0; }
 .d-head a { border-bottom: 1px solid currentColor; }
 .d-title { padding: 6vh var(--side) 5vh; display: grid; gap: 10px; align-items: end; }
@@ -154,7 +132,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .d-text .quote { font-family: var(--display); font-weight: 800; font-stretch: 125%; font-style: normal; text-transform: uppercase; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.25; letter-spacing: 0; margin: 5vh 0; }
 .d-text .src { color: var(--grey); }
 
-/* visit tips */
 .visit { padding: 10vh var(--side); border-top: 1px solid var(--line); display: grid; gap: 30px; }
 .visit h2 { font-size: clamp(30px, 4vw, 56px); line-height: 1; }
 .tips { display: grid; gap: 0 2vw; }
@@ -162,29 +139,24 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .tip h3 { margin-bottom: 8px; color: var(--grey); }
 .map { display: inline-block; margin-top: 8px; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
 
-/* previous / next place */
 .d-nav { display: flex; justify-content: space-between; gap: 20px; padding: 6vh var(--side) 8vh; border-top: 1px solid var(--line); }
 .d-nav a { display: flex; flex-direction: column; gap: 6px; }
 .d-nav a:last-child { text-align: right; align-items: flex-end; }
 .d-nav b { font-family: var(--display); font-weight: 800; font-stretch: 125%; letter-spacing: -.02em; font-size: clamp(18px, 2vw, 30px); }
 .d-nav a:hover b { text-decoration: underline; text-underline-offset: 6px; }
 
-/* ---------- 10. Live sundial (sundial.html) ---------- */
 .dial-wrap { display: grid; gap: 34px; align-items: center; padding: 10vh var(--side); border-top: 1px solid var(--line); }
 .dial { position: relative; width: min(78vw, 380px); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--ink); justify-self: center; }
 .dial .tick { position: absolute; left: 50%; top: 50%; width: 1px; height: 50%; background: var(--line); transform-origin: top center; }
 .dial .tick b { position: absolute; bottom: 8px; left: -10px; width: 20px; text-align: center; font: 600 10px var(--body); letter-spacing: .1em; }
 .dial .gnomon { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--ink); z-index: 2; }
-.dial .shadow { /* rotated by JavaScript */
+.dial .shadow {
   position: absolute; left: 50%; top: 50%; width: 4px; height: 44%; margin-left: -2px;
   background: linear-gradient(var(--ink), rgba(11, 11, 11, .1)); transform-origin: top center; transition: transform 1s ease;
 }
 .dial-read .time { font-size: clamp(56px, 9vw, 120px); line-height: 1; margin: 10px 0 18px; }
 .dial-read p { max-width: 440px; margin-bottom: 1em; }
 
-/* =========================================================
-   11. DESKTOP (from 821px) - 12-column layouts
-   ========================================================= */
 @media (min-width: 821px) {
   .top { display: grid; grid-template-columns: repeat(12, 1fr); align-items: baseline; padding: 26px var(--side) 18px; }
   .burger { display: none; }
@@ -232,10 +204,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .spaced { font-size: 13px; letter-spacing: .01em; }
 }
 
-/* =========================================================
-   12. HERO - first screen of the frontpage (poster style)
-   Big serif "Brutalba." + photo with a diagonal cut.
-   ========================================================= */
 .hero { position: relative; display: grid; gap: 28px; padding: 30px var(--side) 50px; overflow: hidden; }
 .hero h1 { font-family: var(--display); font-weight: 900; font-stretch: 125%; letter-spacing: -.05em; line-height: .9; font-size: 17vw; position: relative; z-index: 3; }
 .hero .ruled { font-family: var(--mono); font-size: 14px; line-height: 1.6; border-left: 1px solid var(--ink); padding-left: 20px; }
@@ -244,10 +212,9 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .hero .arrow:hover::after { transform: translateX(5px); }
 .hero .collage { position: relative; display: block; height: 110vw; }
 .hero .photo { position: absolute; inset: 0; margin: 0; overflow: hidden; background: #9c9a95;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 24% 100%, 24% 46%); } /* the diagonal cut */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 24% 100%, 24% 46%); }
 .hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.15) brightness(.95); }
 
-/* on the frontpage the small header logo only appears after scrolling past the big title */
 .home .top .logo { opacity: 0; pointer-events: none; transition: opacity .3s; }
 .home .top.scrolled .logo { opacity: 1; pointer-events: auto; }
 @media (min-width: 821px) {
@@ -258,17 +225,15 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .hero .arrow { margin-top: 70px; }
 }
 
-/* ---------- Hero title split into stacked letters: Bru / tal / ba. ---------- */
 .hero h1 span { display: block; }
 .hero h1 { font-size: 30vw; line-height: .82; letter-spacing: -.04em; }
 @media (min-width: 821px) {
   .hero h1 { grid-column: 1 / 6; font-size: clamp(120px, 14vw, 250px); line-height: .8; margin-top: 6vh; align-self: start; }
-  .hero h1 span:nth-child(2) { padding-left: .35em; }   /* small steps, like stacked concrete blocks */
+  .hero h1 span:nth-child(2) { padding-left: .35em; }
   .hero h1 span:nth-child(3) { padding-left: .7em; }
   .hero .intro-txt { grid-column: 1 / 5; }
 }
 
-/* ---------- Interactive map (Leaflet) ---------- */
 .mapsec { display: grid; gap: 30px; padding: 10vh var(--side); border-top: 1px solid var(--line); }
 .mapsec h2 { font-size: clamp(30px, 4vw, 56px); line-height: 1; }
 .map-txt > p { margin: 14px 0 26px; max-width: 420px; }
@@ -279,7 +244,7 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .map-list .tiny:last-child { grid-column: 2; }
 .map-list button:hover b, .map-list button.on b { padding-left: 8px; }
 .map-box { height: 70vh; min-height: 380px; border: 1px solid var(--ink); background: #eee; }
-.map-box .leaflet-tile-pane { filter: grayscale(1) contrast(1.05); }          /* black & white map */
+.map-box .leaflet-tile-pane { filter: grayscale(1) contrast(1.05); }
 .pin { display: flex; align-items: center; justify-content: center; background: var(--ink); color: #fff; font: 700 11px var(--body); border: 2px solid #fff; }
 .leaflet-popup-content-wrapper { border-radius: 0; box-shadow: none; border: 1px solid var(--ink); }
 .leaflet-popup-tip { box-shadow: none; border: 1px solid var(--ink); }
@@ -293,24 +258,14 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .map-box { grid-column: 6 / 13; }
 }
 
-/* =========================================================
-   13. SCROLLING
-   The whole site scrolls vertically on every device.
-   ========================================================= */
-/* The desktop now scrolls down normally, like the phone version. */
-.panel { scroll-margin-top: 90px; }   /* sections are not hidden under the header after a menu click */
+.panel { scroll-margin-top: 90px; }
 
-/* thin progress line at the bottom (made by JS on desktop) */
 .hprogress { position: fixed; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); z-index: 60; pointer-events: none; }
 
-/* =========================================================
-   14. PARALLAX - photos move slower than the page
-   (--sx / --sy are set by js/main.js part 6)
-   ========================================================= */
 .photo.parallax { container-type: size; }
 .photo.parallax .ph-inner {
   position: absolute; left: 50%; top: 50%;
-  width: max(100cqw, 100cqh * 1095 / 1302); aspect-ratio: 1095 / 1302;   /* "cover", but keeps the hotspot positions exact */
+  width: max(100cqw, 100cqh * 1095 / 1302); aspect-ratio: 1095 / 1302;
   transform: translate(-50%, -45%) translate(var(--sx, 0px), var(--sy, 0px)) scale(1.08);
   will-change: transform;
 }
@@ -318,9 +273,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .strip.parallax::before, .place .strip::before { transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(1.25); }
 .place .strip img { transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(1.15); }
 
-/* =========================================================
-   15. CLICKABLE ARCHITECTURAL DETAILS on the hero photo
-   ========================================================= */
 .spot {
   position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
   width: 30px; height: 30px; border-radius: 50%;
@@ -328,7 +280,7 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   font: 700 16px/1 var(--body); display: flex; align-items: center; justify-content: center; z-index: 2;
   transition: transform .25s, background .2s, color .2s;
 }
-.spot::after { /* soft pulse so people notice the details */
+.spot::after {
   content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid #fff; animation: pulse 2.2s infinite;
 }
 @keyframes pulse { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
@@ -341,28 +293,22 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .spot-card h3 { font-size: 22px; margin-bottom: 8px; }
 .spot-close { position: absolute; right: 10px; top: 6px; font-size: 22px; line-height: 1; }
 
-/* =========================================================
-   16. CUSTOM CURSOR - a small ball (js/main.js part 8)
-   Only for a real mouse; touch screens keep their normal behaviour.
-   ========================================================= */
 @media (hover: hover) and (pointer: fine) {
   html, body, a, button, input, label, .leaflet-container, .leaflet-interactive, .leaflet-grab { cursor: none !important; }
 }
 .cursor {
   position: fixed; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%;
-  background: #fff; mix-blend-mode: difference;      /* black on white, white on dark photos */
+  background: #fff; mix-blend-mode: difference;
   pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
   transition: width .2s, height .2s, opacity .2s;
 }
 .cursor.big { width: 46px; height: 46px; }
 .cursor.hide { opacity: 0; }
 
-/* header with 5 links: smaller logo so nothing overlaps */
 @media (min-width: 821px) {
   .main-nav { grid-column: 1 / 6; }
   .logo { grid-column: 6 / 10; font-size: clamp(36px, 4.2vw, 64px); margin-left: 0; justify-self: center; }
 }
-/* horizontal mode: each place is a narrower screen with a big photo */
 @media (min-width: 821px) and (hover: hover) {
   .place.panel { flex-basis: 78vw; grid-template-columns: repeat(12, 1fr); }
   .place.panel .strip { grid-column: 1 / 8; aspect-ratio: 4 / 3; }
@@ -371,22 +317,18 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .place.panel:nth-child(even) .body { grid-column: 1 / 6; text-align: right; }
 }
 
-/* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; animation: none !important; }
 }
 
-/* ---------- Hero title in Unbounded Black: BRU / TAL / BA., flush left ---------- */
 .hero h1 { font-family: "Unbounded", var(--display); font-weight: 900; font-stretch: normal; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.12; font-size: 21vw; }
 .hero h1 span:nth-child(2), .hero h1 span:nth-child(3) { padding-left: 0; }
 @media (min-width: 821px) {
   .hero h1 { font-size: clamp(90px, 11.5vw, 200px); line-height: 1.12; }
 }
 
-/* subpage photo moves with the parallax too */
 .d-strip.parallax img { transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(1.15); }
 
-/* ---------- Header: logo sits right after the menu, nothing can overlap ---------- */
 @media (min-width: 821px) {
   .top { display: flex; align-items: baseline; gap: 3.5vw; flex-wrap: nowrap; }
   .top .main-nav { flex: 0 0 auto; order: 1; }
@@ -394,26 +336,19 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .top .count { order: 3; margin-left: auto; white-space: nowrap; }
 }
 
-/* ---------- Every "Brutalba." (header logo, footer) in Unbounded Black ---------- */
 .logo, footer .slab { font-family: "Unbounded", var(--display); font-weight: 900; font-stretch: normal; letter-spacing: -.02em; }
 @media (min-width: 821px) {
   .top .logo { font-size: clamp(26px, 2.9vw, 46px); }
 }
 
-/* ---------- Placeholder map (drawn) - shown under the real map and when it can't load ---------- */
 .map-box { position: relative; background: #ececec url(../img/map-placeholder.svg) center / cover no-repeat; overflow: hidden; }
 .fake-pin { position: absolute; width: 34px; height: 34px; transform: translate(-50%, -50%); transition: transform .25s; z-index: 2; }
 .fake-pin:hover, .fake-pin.on { transform: translate(-50%, -50%) scale(1.35); }
 
-/* =========================================================
-   17. RESPONSIVE TUNING - phones, short laptops, big monitors
-   ========================================================= */
-
-/* phones + tablets: photos taller so buildings are actually visible */
 @media (max-width: 820px) {
   .place .strip { aspect-ratio: 3 / 2; }
   .d-strip { aspect-ratio: 4 / 3; margin: 0 var(--side); }
-  .spot { width: 34px; height: 34px; }                 /* bigger touch target */
+  .spot { width: 34px; height: 34px; }
   .spot-card { left: 4%; right: 4%; bottom: 4%; max-width: none; }
   .map-box { height: 60vh; min-height: 320px; }
   .hero h1 { font-size: min(21vw, 120px); }
@@ -422,14 +357,12 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .d-strip { aspect-ratio: 16 / 9; }
 }
 
-/* desktop with a short screen (e.g. 1280x720, 1366x768): title shrinks with the height too */
 @media (min-width: 821px) and (hover: hover) {
   .hero h1 { font-size: clamp(70px, min(11.5vw, 19vh), 200px); margin-top: 3vh; }
   .hero .arrow { margin-top: 3vh; }
   .d-title h1 { font-size: clamp(44px, min(9vw, 14vh), 160px); }
 }
 
-/* big monitors (1800px+): small text grows so it is still readable */
 @media (min-width: 1800px) {
   .spaced { font-size: 15px; }
   .tiny { font-size: 12px; }
@@ -469,10 +402,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .spaced { font-size: 20px; }
 }
 
-/* =========================================================
-   18. PHOTO CREDITS, MAP, SURVEY FEATURES
-   (audio guide, stamps, share, route - from the user survey)
-   ========================================================= */
 .strip .credit {
   position: absolute; right: 0; bottom: 0; z-index: 5;
   background: var(--ink); color: #fff; font: 400 10px/1.3 var(--body);
@@ -498,17 +427,12 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .leaflet-popup-content img { width: 100%; height: 110px; object-fit: cover; filter: grayscale(1) contrast(1.4); margin-bottom: 4px; display: block; }
 .leaflet-popup-content .gps { color: var(--grey); font-size: 11px; }
 
-/* stamps */
 .stamps { margin-top: 26px; border-top: 1px solid var(--ink); padding-top: 14px; }
 .stamps ol { list-style: none; display: flex; gap: 10px; margin: 12px 0; }
 .stamps li { width: 72px; height: 72px; border: 1.5px dashed var(--grey); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 10px var(--body); color: var(--grey); text-transform: uppercase; transform: rotate(-8deg); transition: all .3s; }
 .stamps li span { font: 800 18px var(--display); }
 .stamps li.got { border-style: solid; border-color: var(--ink); color: #fff; background: var(--ink); transform: rotate(6deg) scale(1.05); }
 
-/* =========================================================
-   19. ROUTES, ACCESS, HISTORY, SKETCH → 3D, MASCOT
-   ========================================================= */
-/* route stations panel (frontpage map) */
 .route-panel { margin-top: 20px; border: 1.5px solid var(--ink); padding: 16px; background: #fff; }
 .route-panel .legs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 14px; }
 .route-panel .legs li { font: 700 12px var(--body); color: var(--grey); display: flex; gap: 6px; align-items: center; }
@@ -519,7 +443,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .route-panel .map-actions { margin-top: 12px; }
 .pop-listen { margin-top: 6px; align-self: flex-start; padding: 5px 9px; }
 
-/* can I go there? */
 .access, .history, .build { padding: 10vh var(--side); border-top: 1px solid var(--line); display: grid; gap: 26px; align-content: center; }
 .access h2, .history h2, .build h2 { font-size: clamp(30px, 4vw, 56px); line-height: 1; }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -531,13 +454,11 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .badge.half { border-style: dashed; }
 .badge.half::before { content: "!"; }
 
-/* history timeline */
 .timeline { list-style: none; border-left: 1.5px solid var(--ink); padding-left: 22px; display: grid; gap: 22px; max-width: 760px; }
 .timeline li { position: relative; }
 .timeline li::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; background: var(--ink); }
 .timeline b { display: block; font-size: 20px; margin-bottom: 4px; }
 
-/* sketch → drawing → 3D */
 .steps { display: grid; gap: 22px; }
 .step { margin: 0; display: grid; gap: 8px; align-content: start; }
 .drawing { border: 1px solid var(--ink); background: #fff; aspect-ratio: 400 / 260; }
@@ -571,29 +492,20 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .model3d { aspect-ratio: auto; height: 46vh; }
 }
 
-
-/* ---------- Medená: photos inside the story and the timeline ---------- */
 .story-photo { margin: 4vh 0; }
 .story-photo img, .tl-photo img { width: 100%; max-width: 560px; filter: grayscale(1) contrast(1.15); }
 .tl-photo::before { display: none; }
 .tl-photo figure { margin: 0; display: grid; gap: 6px; }
 
-/* ---------- white map (no warm / beige tint from the map tiles) ---------- */
 .map-box, .map-box.leaflet-container { background-color: #fff; }
 .map-box .leaflet-tile-pane { filter: grayscale(1) brightness(1.12) contrast(1.08) !important; }
 
-/* ---------- all buttons rounded ---------- */
 .map-btn, .sound-btn, .bp-btn, .random-btn, .badge { border-radius: 999px !important; }
 .map-btn { padding-left: 16px; padding-right: 16px; }
 .leaflet-bar { border-radius: 999px !important; overflow: hidden; }
 .leaflet-bar a, .leaflet-bar a:first-child, .leaflet-bar a:last-child { border-radius: 0 !important; }
 .route-panel .legs li span { border-radius: 50%; }
 
-/* =========================================================
-   HERO WITH FULL-WIDTH VIDEO (frontpage)
-   The video fills the whole first screen; title, text and
-   "explore" sit on top of it in white.
-   ========================================================= */
 .hero--video { position: relative; overflow: hidden; color: #fff; min-height: calc(100svh - 70px); align-content: end; }
 .hero--video .hero-video { position: absolute; inset: 0; z-index: 0; background: #111; }
 .hero--video .hero-video video { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05) brightness(.92); }
@@ -606,9 +518,7 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .hero--video { padding-right: var(--side); }
   .hero--video h1 { grid-column: 1 / 13; }
 }
-/* the header sits on white above the video; the small header logo stays hidden until scrolling (as before) */
 
-/* ---------- archive: fact list inside an opened row ---------- */
 .row.open .text { max-height: 900px; }
 .row .facts { display: grid; grid-template-columns: 90px 1fr; gap: 6px 16px; padding: 4px 0 16px 48px; max-width: 760px; margin: 0; }
 .row .facts dt { text-transform: uppercase; letter-spacing: .08em; color: var(--grey); font-size: 11px; padding-top: 2px; }
@@ -616,17 +526,11 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .row .facts dd { margin: 0; text-transform: none; font-weight: 400; letter-spacing: 0; font-family: inherit; }
 @media (min-width: 900px) { .row .facts { padding-left: 76px; } }
 
-/* ---------- Medená drawing: yellow panels, windows, plants ---------- */
 .drawing .yel { fill: #e3cf55; stroke: #111; stroke-width: 1.2; }
 .drawing .win { fill: #cfd4d8; stroke: #111; stroke-width: .8; }
 .drawing .plant { fill: #8a9a6c; stroke: #111; stroke-width: 1; }
 .drawing .sketch .yel, .drawing .sketch .win, .drawing .sketch .plant { fill: none; }
 
-/* =========================================================
-   THE MAP: full screen width, dark mode
-   The map fills the whole screen, the text sits on it
-   as a dark card on the left.
-   ========================================================= */
 .mapsec { position: relative; background: #111; color: #fff; border-top: 0; }
 .mapsec .map-box, .mapsec .map-box.leaflet-container { background: #1b1b1b; border: 0 !important; }
 .mapsec .map-box .leaflet-tile-pane { filter: none !important; }
@@ -646,12 +550,10 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .mapsec .leaflet-control-attribution { background: rgba(17,17,17,.7); color: #888; }
 .mapsec .leaflet-control-attribution a { color: #bbb; }
 
-/* phones: map edge to edge under the text */
 @media (max-width: 820px), (hover: none) {
   .mapsec .map-box { margin: 0 calc(-1 * var(--side)); height: 70vh; }
 }
 
-/* desktop: map covers the whole screen, text card on top */
 @media (min-width: 821px) and (hover: hover) {
   .mapsec.panel { display: block; padding: 0 !important; overflow: hidden; height: 100vh; min-height: 620px; }
   .mapsec.panel .map-box { position: absolute; inset: 0; height: auto !important; min-height: 0; z-index: 0; }
@@ -667,9 +569,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .mapsec .route-panel { background: transparent; border-color: #555; }
 .mapsec .route-panel .legs li.on { color: #fff; }
 
-/* =========================================================
-   GALLERY (place pages) - js/gallery.js
-   ========================================================= */
 .gallery.panel { padding: 10vh var(--side); border-top: 1px solid var(--line); display: grid; gap: 22px; }
 .gal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
 .gal-head h2 { font-size: clamp(30px, 4vw, 56px); line-height: 1; }
@@ -704,9 +603,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .gal-close:hover { background: #fff; color: #111; }
 @media (hover: hover) and (pointer: fine) { .gal-box, .gal-box * { cursor: auto !important; } .gal-box button { cursor: pointer !important; } }
 
-/* =========================================================
-   MAP PLUS - archive points, layers, plan your walk
-   ========================================================= */
 .map-tip { background: #111; color: #fff; border: 1px solid #555; border-radius: 999px; padding: 4px 10px; font: 600 11px var(--body); box-shadow: none; }
 .map-tip::before { display: none; }
 .leaflet-interactive.arch-dot { cursor: pointer; transition: stroke .2s; }
@@ -760,7 +656,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 }
 .trip-card .trip-hint { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; color: #aaa; }
 
-/* ---------- archive: no second thick line, a clear "open" sign on every row ---------- */
 .rows { border-top: 0; }
 .row > button { grid-template-columns: 34px 1fr auto 34px; align-items: center; }
 .rtoggle { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--ink); display: flex; align-items: center; justify-content: center; font: 400 18px/1 var(--body); justify-self: end; transition: transform .3s, background .2s, color .2s; }
@@ -768,11 +663,9 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .row.open .rtoggle { transform: rotate(45deg); background: var(--ink); color: #fff; }
 @media (min-width: 821px) { .row > button { grid-template-columns: 60px 4fr 2fr 4fr 40px; } }
 
-/* the map section keeps its layers under the sticky header */
 .mapsec { isolation: isolate; z-index: 0; }
 .top { z-index: 1100; }
 
-/* ---------- gallery: small ---------- */
 .gallery.panel { padding: 6vh var(--side); gap: 12px; max-width: calc(440px + 2 * var(--side)); }
 .gal-head h2 { font-size: 24px; }
 .gal-count b { font-size: 15px; }
@@ -787,7 +680,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .gal-thumbs button { width: 58px; height: 42px; border-radius: 8px; }
 @media (max-width: 700px) { .gal-main { aspect-ratio: 4 / 3; } .gal-arrow { width: 32px; height: 32px; } .gal-thumbs button { width: 54px; height: 40px; } }
 
-/* ---------- map: both cards in one column on the left, less text ---------- */
 .map-side { display: flex; flex-direction: column; }
 .map-plus { margin-top: 16px; }
 .trip-card .trip-actions .map-btn { padding: 7px 12px; font-size: 11px; }
@@ -809,9 +701,7 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .mapsec.panel .leaflet-bottom.leaflet-right .leaflet-control-zoom { margin-right: 24px; margin-bottom: 30px; }
 }
 
-/* Sundial page: the dial sits in the lower part of the photo - show that part */
 .d-strip--low img { object-position: 50% 82%; }
-/* map markers as circles */
 .pin, .mapsec .pin { border-radius: 50%; }
 .pin-got::after { border-radius: 50%; }
 .map-msg:empty { display: none; }
@@ -826,7 +716,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
 .gallery.panel { max-width: none; }
 .gallery.panel > * { width: 100%; max-width: 340px; }
 
-/* ---------- gallery inside the facts column (no separate section) ---------- */
 .d-body .gallery { display: grid; gap: 10px; margin-top: 34px; max-width: 360px; }
 .d-body .gal-head h2 { font-size: 18px; }
 @media (min-width: 821px) {
@@ -836,9 +725,6 @@ footer .spaced { color: var(--grey); font-size: 11px; }
   .d-body .gallery { grid-column: 1 / 5; grid-row: 2; align-self: start; }
 }
 
-/* =========================================================
-   LANGUAGE + DARK MODE SWITCHES (js/i18n.js)
-   ========================================================= */
 .site-switches { display: flex; align-items: center; gap: 10px; margin-left: auto; margin-right: 14px; }
 .lang-switch { display: flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
 .lang-switch button { font: 700 11px var(--body); letter-spacing: .08em; padding: 6px 10px; color: var(--ink); background: none; cursor: pointer; transition: background .2s, color .2s; }
@@ -854,7 +740,6 @@ html[data-theme="dark"] .ts-dot { transform: rotate(180deg); }
 }
 @media (max-width: 820px) { .site-switches .sound-btn, .site-switches .count { display: none !important; } .top .site-switches { order: 2; } .top .burger { order: 3; } .top .logo { order: 1; } }
 
-/* dark mode: the whole page is turned negative, photos, video, the map and the 3D model are turned back */
 html[data-theme="dark"] { filter: invert(1) hue-rotate(180deg); background: #fff; }
 html[data-theme="dark"] body { background: #f2f2f2; }
 html[data-theme="dark"] img:not(.mapsec img):not(.gal-box img),
@@ -868,7 +753,6 @@ html[data-theme="dark"] .place .strip img, html[data-theme="dark"] .story-photo 
   filter: invert(1) hue-rotate(180deg) grayscale(1) contrast(1.15) !important;
 }
 
-/* gallery arrows: just small chevrons with rounded ends */
 .gal-arrow, .gal-arrow:hover { width: 34px; height: 44px; border: 0 !important; border-radius: 0; background: none !important; display: flex; align-items: center; justify-content: center; padding: 0; }
 .gal-arrow svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 3px rgba(0,0,0,.65)); transition: transform .2s; }
 .gal-arrow:hover { transform: translateY(-50%); }

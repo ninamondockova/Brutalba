@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Residential building on Medená street - Brutalba.</title>
   <meta name="description" content="A stepped late-modernist residential building with terraces on Medená street in Bratislava's Old Town by Štefan Svetko and Julián Hauskrecht (1969-1974).">
-  <!-- fonts saved in the project (fonts/): Archivo (headlines), Inter (text), IBM Plex Mono (technical data) -->
   <link rel="stylesheet" href="css/fonts.css">
-  <!-- Leaflet (saved locally in js/vendor): library for the interactive map, OpenStreetMap data -->
   <link rel="stylesheet" href="js/vendor/leaflet.css">
   <script>try{if(localStorage.getItem("brutalba-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
@@ -15,7 +13,6 @@
 </head>
 <body>
 
-<!-- ===== HEADER + NAVIGATION (same on every page) ===== -->
 <header class="top">
   <a class="logo slab" href="index.html">Brutalba.</a>
   <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
@@ -33,10 +30,8 @@
   <button class="sound-btn tiny" data-sound aria-pressed="false">Sound: off</button>
 </header>
 
-<!-- the page scrolls down normally on every device -->
 <main class="hscroll" id="track">
   <article>
-    <!-- ===== TITLE ===== -->
     <section class="d-intro panel" aria-label="Title">
     <div class="d-head">
       <a class="tiny" href="index.html#places">← All hidden places</a>
@@ -56,7 +51,6 @@
     <figure class="strip d-strip parallax"><img src="img/medena-street.jpg" alt="The stepped residential building on Medená street: terraces with plants, deep concrete fins, yellow panels and tall yellow pillars"><div class="drawing blueprint" data-draw="tech" data-model="medena" aria-hidden="true"></div><button class="map-btn bp-btn" data-blueprint aria-pressed="false">Blueprint mode</button></figure>
     </section>
 
-    <!-- ===== FACTS + STORY ===== -->
     <section class="d-body panel" aria-label="Facts and story">
       <dl class="facts">
         <div><dt class="tiny">Years</dt><dd>1969 - 1974</dd></div>
@@ -74,7 +68,6 @@
         <p>That is exactly what makes it a hidden place. It is not on postcards, it has no observation deck - just concrete, rhythm, plants and windows, lived in every day.</p>
         <p class="tiny src">Sources: Architectuul / Kathmandu & Beyond - Residential Building (Medená Street); register-architektury.sk.</p>
       </div>
-      <!-- small gallery under the facts (js/gallery.js) -->
       <div class="gallery" id="gallery" role="region" aria-labelledby="galTitle" data-gallery>
         <div class="gal-head">
           <h2 class="slab" id="galTitle">Photos.</h2>
@@ -96,7 +89,6 @@
       </div>
     </section>
 
-    <!-- ===== VISIT ===== -->
     <section class="visit panel" aria-labelledby="visitTitle">
       <h2 class="slab" id="visitTitle">Go there.</h2>
       <div class="tips">
@@ -107,19 +99,16 @@
         <div class="tip"><h3 class="tiny">Map</h3><a class="map tiny" href="https://www.google.com/maps/search/?api=1&query=Medená+21,+Bratislava" target="_blank" rel="noopener">Open in Google Maps</a></div>
       </div>
     </section>
-    <!-- ===== CAN I GO THERE? (survey: "where can I visit it, is it publicly accessible") ===== -->
     <section class="access panel" aria-labelledby="accessTitle">
       <h2 class="slab" id="accessTitle">Can I go there?</h2>
       <div class="badges"><span class="badge no">Private building</span><span class="badge yes">View from the street 24/7</span><span class="badge yes">Free</span></div>
       <dl class="facts"><div><dt class="tiny">Public?</dt><dd>Only from the outside - it is a private residential building</dd></div><div><dt class="tiny">When</dt><dd>Any time, from the street pavement, free</dd></div><div><dt class="tiny">Where exactly</dt><dd>Medená 21 - 29, Old Town - 5 min walk from the Slovak Radio pyramid</dd></div><div><dt class="tiny">Please</dt><dd>Don't enter stairwells or courtyards and don't photograph people in their windows</dd></div><div><dt class="tiny">Use</dt><dd>Flats with terraces, ground floor on pillars</dd></div></dl>
     </section>
-    <!-- ===== HISTORY (survey: "history, why it was built, who designed it") ===== -->
     <section class="history panel" aria-labelledby="histTitle">
       <h2 class="slab" id="histTitle">History.</h2>
       <ol class="timeline"><li><b class="slab">1967</b><p class="spaced">Štefan Svetko, with Štefan Ďurkovič and Barnabáš Kissling, starts work on the Slovak Radio building - the upside-down pyramid (finished 1983).</p></li><li><b class="slab">1969</b><p class="spaced">Construction of the residential block on Medená starts, designed by Štefan Svetko and Julián Hauskrecht - squeezed between older houses of the Old Town.</p></li><li><b class="slab">Design idea</b><p class="spaced">A stepped silhouette: terraces with gardens step back towards the top, deep vertical concrete fins and yellow panels on the facade, heavy cantilevered balcony boxes, and a ground floor lifted on tall pillars.</p></li><li><b class="slab">1974</b><p class="spaced">The building is finished and people move in.</p></li><li class="tl-photo"><figure><img src="img/medena-archive.jpg" alt="Archive photo of the new building on Medená with its terraces and balconies" loading="lazy"><figcaption class="tiny grey">Archive photo, soon after completion.</figcaption></figure></li><li><b class="slab">Today</b><p class="spaced">Still lived in every day - a quiet, human-scale side of the same era as the pyramid.</p></li></ol>
     </section>
 
-    <!-- ===== FROM SKETCH TO 3D (survey: "first designs, drawings, a 3D model") - js/extras.js parts C + D ===== -->
     <section class="build panel" id="model" aria-labelledby="buildTitle">
       <h2 class="slab" id="buildTitle">From sketch to 3D.</h2>
       <div class="steps">
@@ -139,7 +128,6 @@
       <p class="tiny grey">Sketch, drawing and 3D model: my own simplified reconstruction based on photos and published dimensions - not the original architects' plans. More about the building: <a href="https://www.kathmanduandbeyond.com/?p=257776" target="_blank" rel="noopener">Residential Building (Medená Street) ↗</a></p>
     </section>
 
-    <!-- ===== MINI MAP - Leaflet, js/main.js part 4 ===== -->
     <section class="mapsec panel" id="map" aria-labelledby="miniMapTitle">
       <div class="map-txt">
         <h2 class="slab" id="miniMapTitle">On the map.</h2>
@@ -154,7 +142,6 @@
     </section>
   </article>
 
-  <!-- ===== PREVIOUS / NEXT PLACE ===== -->
   <nav class="d-nav panel" aria-label="Other hidden places">
     <a href="sundial.html"><span class="tiny">← Previous</span><b>The Sundial.</b></a>
     <a href="vents.html"><span class="tiny">Next →</span><b>The Vents.</b></a>

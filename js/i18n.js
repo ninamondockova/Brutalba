@@ -1,13 +1,5 @@
-/* =========================================================
-   BRUTALBA - LANGUAGE (EN / SK) + DARK MODE
-   The pages are written in English. In Slovak mode every
-   English text (also texts made later by the other scripts)
-   is swapped for its Slovak version from the list below.
-   Choice of language and theme is remembered.
-   ========================================================= */
 (() => {
   const SK = {
-    /* ---- header, navigation, common ---- */
     "Sundial.": "Hodiny.", "Medená.": "Medená.", "Vents.": "Výduchy.", "Map.": "Mapa.", "Archive.": "Archív.",
     "Main": "Hlavné menu", "Open menu": "Otvoriť menu", "Sound: off": "Zvuk: vyp.", "Sound: on": "Zvuk: zap.",
     "Hidden in concrete.": "Skryté v betóne.", "Three places, one city.": "Tri miesta, jedno mesto.", "A different perspective.": "Iný pohľad.",
@@ -19,13 +11,11 @@
     "▶ Listen.": "▶ Počúvať (EN).", "■ Stop.": "■ Stop.", "Share.": "Zdieľať.", "Link copied.": "Odkaz skopírovaný.",
     "Blueprint mode": "Režim výkresu", "Photo mode": "Režim fotky",
 
-    /* ---- titles of the pages ---- */
     "Brutalba. - Hidden places of concrete Bratislava": "Brutalba. - Skryté miesta betónovej Bratislavy",
     "The Sundial, Petržalka - Brutalba.": "Slnečné hodiny, Petržalka - Brutalba.",
     "Residential building on Medená street - Brutalba.": "Obytný dom na Medenej ulici - Brutalba.",
     "The Vents behind Prior, Kamenné námestie - Brutalba.": "Výduchy za Priorom, Kamenné námestie - Brutalba.",
 
-    /* ---- the three places ---- */
     "The Sundial.": "Slnečné hodiny.", "The Sundial": "Slnečné hodiny",
     "The Block on Medená.": "Dom na Medenej.", "The Block on Medená": "Dom na Medenej",
     "The Vents.": "Výduchy.", "The Vents": "Výduchy",
@@ -43,7 +33,6 @@
     "The stepped residential building on Medená street with terraces, fins and yellow pillars": "Terasovitý obytný dom na Medenej ulici s terasami, rebrami a žltými stĺpmi",
     "Three vents with T-shaped heads in front of the travertine wall of the former Prior": "Tri výduchy s hlavicami v tvare T pred travertínovou stenou bývalého Prioru",
 
-    /* ---- map ---- */
     "The map.": "Mapa.", "Three hidden places, one walk.": "Tri skryté miesta, jedna prechádzka.", "On the map.": "Na mape.",
     "Where am I?": "Kde som?", "Directions ↗": "Navigovať ↗", "Archive works": "Diela z archívu", "Archive": "Archív",
     "Interactive map of the three hidden places": "Interaktívna mapa troch skrytých miest", "Interactive map": "Interaktívna mapa",
@@ -59,7 +48,6 @@
     "Dolnozemská cesta, by Prístavný most - on the Petržalka side of the Danube.": "Dolnozemská cesta, pri Prístavnom moste - na petržalskej strane Dunaja.",
     "The car park behind the triangular Prior building, Kamenné námestie.": "Parkovisko za trojuholníkovou budovou Prioru, Kamenné námestie.",
 
-    /* ---- archive ---- */
     "The archive.": "Archív.", "The bigger concrete picture - smaller works of socialist-era public art around the three hidden places. Click a row to read more.":
       "Širší betónový obraz - menšie diela socialistického umenia vo verejnom priestore okolo troch skrytých miest. Klikni na riadok a dozvieš sa viac.",
     "Search the archive": "Hľadať v archíve", "Search a building, architect or year": "Hľadaj dielo, autora alebo rok",
@@ -114,7 +102,6 @@
     "Four concrete panels with geometric patterns on the housing estate. Typical decoration of Petržalka in the late 1970s, when plain panel buildings got their own small details. Not signed.":
       "Štyri betónové panely s geometrickými vzormi na sídlisku. Typická výzdoba Petržalky z konca 70. rokov, keď jednoduché panelové domy dostávali vlastné drobné detaily. Nesignované.",
 
-    /* ---- place pages: facts ---- */
     "Type": "Typ", "Author & year": "Autor a rok", "Context": "Kontext", "Years": "Roky", "Architects": "Architekti", "Address": "Adresa",
     "Part of": "Súčasť", "Completed": "Dokončené", "Author of the vents": "Autor výduchov", "Condition": "Stav",
     "Sculpture, Petržalka, Standing": "Socha, Petržalka, stojí", "Housing, Old Town, In use": "Bývanie, Staré Mesto, užíva sa", "Technical object, Old Town, Standing": "Technický objekt, Staré Mesto, stojí",
@@ -130,7 +117,6 @@
     "Department store 1968, hotel 1973": "Obchodný dom 1968, hotel 1973", "Ivan Matušík, designed 1994, built 1994 - 1999": "Ivan Matušík, návrh 1994, realizácia 1994 - 1999",
     "Preserved but neglected - graffiti, advertising banners and rust (umeniemesta.sk, 2025)": "Zachované, ale zanedbané - grafity, reklamné plachty a hrdza (umeniemesta.sk, 2025)",
 
-    /* ---- place pages: stories ---- */
     "A giant concrete sundial standing by the road next to the Prístavný bridge. Thousands of drivers pass it every day. Almost nobody stops to read the time.":
       "Obrovské betónové slnečné hodiny stoja pri ceste vedľa Prístavného mosta. Denne okolo nich prejdú tisíce vodičov. Takmer nikto nezastaví, aby si prečítal čas.",
     "Petržalka is known as Slovakia's largest panel housing estate - grey, endless, repetitive. But while the blocks were being built, artists were commissioned to add sculptures, fountains, mosaics and reliefs between them. Local guide Martin Kleibl counts around 150 artworks in Petržalka, and most of them were made during the construction of the estate.":
@@ -164,7 +150,6 @@
       "Okolie Kamenného námestia sa má meniť, aj s podzemným parkoviskom. Takéto objekty sa pri prestavbe ľahko stratia - a práve preto stojí za to vidieť ich teraz.",
     "Sources: Web umenia / SNG - Obchodný dom Prior; Urbanita (2021) - Živé námestie; umeniemesta.sk - Vents.": "Zdroje: Web umenia / SNG - Obchodný dom Prior; Urbanita (2021) - Živé námestie; umeniemesta.sk - Výduchy.",
 
-    /* ---- gallery ---- */
     "Photos.": "Fotky.", "Previous photo": "Predchádzajúca fotka", "Next photo": "Ďalšia fotka", "Full screen ⤢": "Celá obrazovka ⤢",
     "Photo gallery, full screen": "Galéria cez celú obrazovku", "Close": "Zavrieť",
     "The concrete half-ring of the sundial among the trees": "Betónový polkruh hodín medzi stromami",
@@ -186,14 +171,12 @@
     "Archive photo of the new building on Medená with its terraces and balconies": "Archívna fotka novostavby na Medenej s terasami a balkónmi",
     "Archive photo, soon after completion.": "Archívna fotka, krátko po dokončení.",
 
-    /* ---- live sundial ---- */
     "Live sundial, solar time in Bratislava": "Živé slnečné hodiny, slnečný čas v Bratislave",
     "Sundial showing the current solar time in Bratislava": "Slnečné hodiny s aktuálnym slnečným časom v Bratislave",
     "The sun is down - the real sundial is asleep. Come back in daylight.": "Slnko zapadlo - skutočné hodiny spia. Príď cez deň.",
     "This is the time the concrete sundial in Petržalka shows right now - if the sky is clear.": "Toto je čas, ktorý práve teraz ukazujú betónové hodiny v Petržalke - ak je jasno.",
     "Solar time is not your phone's clock: it depends on longitude (17.11° E) and on the season. The shadow moves 15° every hour.": "Slnečný čas nie je čas v mobile: závisí od zemepisnej dĺžky (17,11° v. d.) a od ročného obdobia. Tieň sa posunie o 15° každú hodinu.",
 
-    /* ---- go there / can I go there ---- */
     "Go there.": "Choď tam.", "How to get there": "Ako sa tam dostať", "Best time": "Najlepší čas", "Photo tip": "Tip na fotku", "Nearby": "V okolí",
     "Respect": "Rešpekt", "Map": "Mapa", "Open in Google Maps": "Otvoriť v Google Mapách",
     "From the Old Town cross the Danube over Starý most and follow the dam path east, or cycle the Petržalka Loop. The sundial stands right by Prístavný most.":
@@ -230,7 +213,6 @@
     "It is a working car park - watch out for cars": "Je to fungujúce parkovisko - daj pozor na autá",
     "Preserved but neglected: graffiti, banners, rust (umeniemesta.sk, 2025)": "Zachované, ale zanedbané: grafity, plachty, hrdza (umeniemesta.sk, 2025)",
 
-    /* ---- history ---- */
     "History.": "História.", "Design idea": "Idea návrhu", "Today": "Dnes",
     "The motorway and railway bridge is built. Until 1993 it is called Most hrdinov Dukly, today Prístavný most.": "Stavia sa diaľničný a železničný most. Do roku 1993 sa volá Most hrdinov Dukly, dnes Prístavný most.",
     "Sculptor Štefan Prokop - with architects Ladislav Beisetzer, Juraj Šimek and Juraj Jakubík - creates a monumental equatorial sundial as the art addition to the bridge. 11 × 13.45 m, concrete and metal.":
@@ -254,7 +236,6 @@
     "1990s": "90. roky",
     "Štefan Svetko, with Štefan Ďurkovič and Barnabáš Kissling, starts work on the Slovak Radio building - the upside-down pyramid (finished 1983).": "Štefan Svetko so Štefanom Ďurkovičom a Barnabášom Kisslingom začína pracovať na budove Slovenského rozhlasu - obrátenej pyramíde (dokončená 1983).",
 
-    /* ---- sketch to 3D ---- */
     "From sketch to 3D.": "Od skice k 3D.", "(01) First sketch": "(01) Prvá skica", "(02) Drawing": "(02) Výkres", "(03) 3D model, drag to rotate": "(03) 3D model, otáčaj ťahaním",
     "Quick hand sketch of the main shape.": "Rýchla skica hlavného tvaru.", "Elevation with the main dimensions.": "Pohľad s hlavnými rozmermi.",
     "Sketch of the place": "Skica miesta", "Technical drawing of the place": "Technický výkres miesta", "Interactive 3D model": "Interaktívny 3D model",
@@ -268,7 +249,6 @@
     "FRONT": "PREDOK", "SIDE": "BOK", "two flared mouths,": "dve rozšírené ústia,", "opposite directions": "do opačných strán", "grilles, travertine rings": "mriežky, travertínové prstence"
   };
 
-  // texts with numbers or names inside
   const PATTERNS = [
     [/^(\d+:\d+) min, narrated audio guide$/, "$1 min, nahovorený sprievodca (EN)"],
     [/^Photo (\d+): (.+)$/, (m, n, t) => `Fotka ${n}: ${tr(t)}`],
@@ -285,11 +265,10 @@
     return t;
   }
 
-  /* ---- swapping texts ---- */
   const KEY_LANG = "brutalba-lang", KEY_THEME = "brutalba-theme";
   let lang = "en";
   try { lang = localStorage.getItem(KEY_LANG) || "en"; } catch (e) {}
-  const original = new WeakMap();          // text node -> its English text
+  const original = new WeakMap();
   const ATTRS = ["alt", "aria-label", "placeholder", "title", "data-alt"];
   const SKIP = "script, style, .leaflet-control-attribution, .lang-switch";
 
@@ -298,7 +277,6 @@
     if (!p || p.closest(SKIP)) return;
     let en = original.get(node);
     const now = node.nodeValue;
-    // the page changed this text itself: the new text is the English one
     if (en === undefined || (now !== en && now !== swap(en))) { en = now; original.set(node, en); }
     const want = lang === "sk" ? swap(en) : en;
     if (now !== want) node.nodeValue = want;
@@ -342,7 +320,6 @@
     busy = false;
   }
 
-  // texts made later by the other scripts (popups, archive rows, the walk...)
   let busy = false;
   new MutationObserver(list => {
     if (busy) return;
@@ -355,7 +332,6 @@
     busy = false;
   }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
 
-  /* ---- switches in the header: EN / SK and light / dark ---- */
   const top = document.querySelector(".top");
   const box = document.createElement("div");
   box.className = "site-switches";
@@ -367,7 +343,6 @@
   if (top) {
     const logo = top.querySelector(".logo");
     top.insertBefore(box, logo ? logo.nextSibling : top.firstChild);
-    // sound button and "hidden place 0x / 03" join the same group (place pages)
     const sound = top.querySelector(".sound-btn"), count = top.querySelector(".count");
     if (sound) box.insertBefore(sound, box.firstChild);
     if (count) box.appendChild(count);

@@ -1,11 +1,3 @@
-/* =========================================================
-   BRUTALBA - MAP PLUS
-   1. archive works on the map as small grey points
-   2. show / hide layers, names on hover
-   3. plan your own walk: add places, change the order,
-      distance + walking time, open the walk in Google Maps
-   Uses brutalMap, brutalMarkers, places and buildings from main.js.
-   ========================================================= */
 (() => {
   const map = window.brutalMap || (typeof brutalMap !== "undefined" ? brutalMap : null);
   const mapBox = document.getElementById("mapBox");
@@ -14,13 +6,11 @@
   const pad2 = n => String(n).padStart(2, "0");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  /* ---------- all points: "p0".."p2" = hidden places, "a0".."a8" = archive ---------- */
   const archive = (typeof buildings !== "undefined" ? buildings : []).filter(b => b.lat);
   const items = {};
   places.forEach((p, i) => { items["p" + i] = { key: "p" + i, name: p.name.replace(/\.$/, ""), lat: p.lat, lng: p.lng, kind: "main", no: pad2(i + 1) }; });
   archive.forEach((b, i) => { items["a" + i] = { key: "a" + i, name: b.name, lat: b.lat, lng: b.lng, kind: "archive" }; });
 
-  /* ---------- 1. archive layer: small, quiet points ---------- */
   const archiveLayer = L.layerGroup().addTo(map);
   const archiveMarkers = {};
   archive.forEach((b, i) => {
@@ -37,14 +27,12 @@
     archiveMarkers["a" + i] = m;
   });
 
-  // names on hover for the 3 hidden places, and an "add" button in their popups
   brutalMarkers.forEach((m, i) => {
     m.bindTooltip(places[i].name, { direction: "top", offset: [0, -18], className: "map-tip" });
     const pop = m.getPopup();
     if (pop) pop.setContent(pop.getContent() + `<button class="pop-add" type="button" data-add="p${i}">+ Add to my walk</button>`);
   });
 
-  /* ---------- 2. layer switches + the walk panel in the map card ---------- */
   const tools = document.createElement("div");
   tools.className = "map-plus";
   tools.innerHTML = `
@@ -62,12 +50,10 @@
         <a class="map-btn cta" data-trip="go" href="#" target="_blank" rel="noopener">Google Maps ↗</a>
       </div>
     </div>`;
-  // layer switches go into the text card, the walk gets its own card (right side of the map on desktop)
   const tripCard = document.createElement("aside");
   tripCard.className = "trip-card";
   tripCard.setAttribute("aria-label", "Plan your walk");
   tripCard.appendChild(tools.querySelector(".trip"));
-  // the archive switch sits next to the other map buttons
   const actions = card && card.querySelector(".map-actions");
   if (actions) actions.appendChild(tools.querySelector(".chip"));
   tools.querySelector(".map-layers").remove();
@@ -83,7 +69,6 @@
     on ? archiveLayer.addTo(map) : map.removeLayer(archiveLayer);
   }));
 
-  // the list of the 3 places on the frontpage gets a small "+" too
   document.querySelectorAll("#mapList li").forEach((li, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "list-add"; b.dataset.add = "p" + i;
@@ -92,7 +77,6 @@
     li.appendChild(b);
   });
 
-  /* ---------- 3. the walk ---------- */
   const KEY = "brutalba-walk";
   let trip = [];
   try { trip = (JSON.parse(localStorage.getItem(KEY)) || []).filter(k => items[k]); } catch (e) { trip = []; }
@@ -113,7 +97,6 @@
   function draw() {
     tripLayer.clearLayers();
     const s = stops();
-    // list
     list.innerHTML = trip.map((k, i) => {
       const it = items[k];
       return `<li class="${it.kind}">
@@ -122,14 +105,12 @@
         <button type="button" class="trip-x" data-remove="${i}" aria-label="Remove ${esc(it.name)}">×</button></li>`;
     }).join("");
     hint.hidden = trip.length > 0;
-    // distance and time (straight lines x 1.3 for real streets, walking 4.8 km/h)
     let d = 0;
     for (let i = 1; i < s.length; i++) d += km(s[i - 1], s[i]);
     d *= 1.3;
     const min = Math.round(d / 4.8 * 60);
     sum.textContent = s.length > 1 ? `${d.toFixed(1)} km - ${min < 60 ? min + " min" : Math.floor(min / 60) + " h " + (min % 60) + " min"}` : "";
     tripCard.classList.toggle("empty", !trip.length);
-    // line + numbers on the map
     if (s.length > 1) L.polyline(s.map(p => [p.lat, p.lng]), { color: "#fff", weight: 3, opacity: .9, dashArray: "1 9", lineCap: "round" }).addTo(tripLayer);
     trip.forEach((k, i) => {
       const it = items[k];
@@ -138,7 +119,6 @@
         interactive: false, keyboard: false
       }).addTo(tripLayer);
     });
-    // archive points in the walk are brighter
     Object.entries(archiveMarkers).forEach(([k, m]) => m.setStyle(isIn(k) ? { color: "#fff", fillColor: "#8a8a8a", radius: 8 } : { color: "#9a9a9a", fillColor: "#2a2a2a" }) && m.setRadius(isIn(k) ? 8 : 6));
     document.querySelectorAll("[data-add]").forEach(b => {
       const on = isIn(b.dataset.add);
@@ -146,7 +126,6 @@
       if (b.classList.contains("pop-add")) b.textContent = on ? "✓ In your walk" : "+ Add to my walk";
       else b.textContent = on ? "✓" : "+";
     });
-    // Google Maps link
     if (!s.length) { go.classList.add("off"); go.removeAttribute("href"); return; }
     go.classList.remove("off");
     const ll = p => `${p.lat},${p.lng}`;
@@ -165,7 +144,6 @@
     save(); draw();
   }
 
-  // nearest neighbour: from the first stop (or from you) always walk to the closest next one
   function shortest() {
     if (trip.length < 3 && !(fromMe && me)) return;
     const left = trip.map(k => items[k]);
@@ -188,7 +166,6 @@
     map.flyToBounds(b, { ...(window.brutalMapPad ? window.brutalMapPad() : { padding: [50, 50] }), maxZoom: 16, duration: 1 });
   }
 
-  // clicks: popups, list, walk panel
   document.addEventListener("click", e => {
     const add = e.target.closest("[data-add]");
     if (add) { e.preventDefault(); toggle(add.dataset.add); return; }

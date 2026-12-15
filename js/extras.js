@@ -1,28 +1,13 @@
-/* =========================================================
-   BRUTALBA. - extras.js  (ideas from the user survey)
-     A. Station texts + listen buttons (recorded mp3s)
-     B. Routes with stations + step-by-step navigation (frontpage map)
-     C. Drawings: sketch + technical drawing of each place (SVG)
-     D. Interactive 3D model of each place (Three.js)
-     F. Explore button that follows the mouse, G. Blueprint mode, H. Soundscape
-   Loaded after main.js, so it can use places, brutalMap, brutalMarkers.
-   ========================================================= */
-
-/* ---------- A. STATION TEXTS (the same words are recorded in audio/0X-*.mp3) ---------- */
 const stationText = [
   "Station: the Sundial. You are standing in front of the largest sundial in Slovakia. Sculptor Štefan Prokop made it in 1988 as an art addition to the Prístavný bridge. The half-ring dial lies parallel to the equator, and the steel rod is parallel to the Earth's axis. On a sunny day its shadow tells the time from seven in the morning to five in the afternoon. Look for the ten round discs that show the sun rising and setting, and the relief of a standing figure in the middle.",
   "Station: the block on Medená. This residential building was designed by Štefan Svetko and Julián Hauskrecht and built between 1969 and 1974. Svetko also co-designed the upside-down pyramid of the Slovak Radio, a few minutes from here. Look up: on one side, terraces full of plants step back floor by floor like a giant staircase. Deep concrete fins cut the facade into vertical stripes, yellow panels sit between the windows, and the whole block stands on tall yellow pillars. It is a private home, so look at it from the pavement.",
   "Station: the Vents. Behind the triangular Prior department store, today Tesco, stand three tall vents. Each carries a T-shaped pipe with two flared mouths that look in opposite directions, one to the car park and one to the wall. Architect Ivan Matušík, who designed Prior itself, added them between 1994 and 1999, when the air system of the store was rebuilt. They breathe for the building, and they look like sculptures. Notice the travertine rings at their base: the same stone as on Prior."
 ];
-// Every [data-listen] button plays the recorded station (audio guide in js/main.js part 9).
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-listen]");
   if (b) playGuide(Number(b.dataset.listen), b);
 });
 
-/* ---------- B. ROUTES + STATIONS + NAVIGATION ---------- */
-// Survey: "a mini map where you walk from station to station and click an audio recording" (R2),
-// "recommended routes", "navigation" (R4, R7, R8)
 const routes = [
   { name: "Old Town in 20 minutes.", stops: [2, 1], note: "Two stops a few streets apart - perfect between lectures." },
   { name: "Concrete afternoon.", stops: [2, 1, 0], note: "All three: Old Town, over Starý most and along the Danube to Petržalka." }
@@ -34,14 +19,12 @@ const compass = (a, b) => {
   const deg = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
   return ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"][Math.round(deg / 45) % 8];
 };
-const walkKm = (a, b) => L.latLng(a.lat, a.lng).distanceTo([b.lat, b.lng]) / 1000 * 1.35; // streets are not straight
+const walkKm = (a, b) => L.latLng(a.lat, a.lng).distanceTo([b.lat, b.lng]) / 1000 * 1.35;
 
 if (typeof brutalMap !== "undefined" && brutalMap && document.getElementById("routePanel")) {
   const map = brutalMap;
   const panel = document.getElementById("routePanel");
   let line = null, current = null, step = 0;
-
-  // add a "listen" button to every popup on the map
 
   function draw() {
     const r = routes[current];
@@ -65,7 +48,7 @@ if (typeof brutalMap !== "undefined" && brutalMap && document.getElementById("ro
       const r = Number(btn.dataset.route);
       document.querySelectorAll("[data-route]").forEach(b => b.classList.toggle("on", b === btn && current !== r));
       if (line) { map.removeLayer(line); line = null; }
-      if (current === r) { current = null; panel.hidden = true; return; }   // second click hides the route
+      if (current === r) { current = null; panel.hidden = true; return; }
       current = r; step = 0;
       line = L.polyline(routes[r].stops.map(i => [places[i].lat, places[i].lng]),
         { color: "#fff", weight: 3, dashArray: "2 8", lineCap: "square" }).addTo(map);
@@ -80,8 +63,6 @@ if (typeof brutalMap !== "undefined" && brutalMap && document.getElementById("ro
   });
 }
 
-/* ---------- C. DRAWINGS: sketch + technical drawing ---------- */
-// My own drawings after photos and published dimensions - NOT the original architects' plans.
 const drawings = {
   sundial: {
     shape: `
@@ -98,8 +79,6 @@ const drawings = {
       <text x="300" y="54" class="note">(tilted 48° - Bratislava)</text>`
   },
   vents: {
-    // FRONT view (as in the photo from the car park) + SIDE view of one vent:
-    // each shaft carries a horizontal T-pipe with two flared mouths pointing in opposite directions
     shape: `
       <line x1="10" y1="230" x2="390" y2="230" class="gr"/>
       ${[[55, 82], [125, 79], [195, 77]].map(([x, cy]) => `
@@ -123,39 +102,31 @@ const drawings = {
       <text x="125" y="40" class="note">grilles, travertine rings</text>`
   },
   medena: {
-    // street elevation after the photos: ground floor on tall yellow pillars, finned facade with
-    // windows + yellow panels on the right, terraces stepping up to the right on the left side,
-    // a two-storey balcony box over the entrance, small balconies on the right edge
     shape: (() => {
-      const G = 230, P = 34, FH = 16, N = 9, top = G - P - N * FH;     // floor height 16 px
-      const fy = i => G - P - (i + 1) * FH;                             // top of floor i (0 = first)
-      const L = i => 70 + i * 11;                                       // left edge of the stepped part
+      const G = 230, P = 34, FH = 16, N = 9, top = G - P - N * FH;
+      const fy = i => G - P - (i + 1) * FH;
+      const L = i => 70 + i * 11;
       let s = `<line x1="10" y1="${G}" x2="390" y2="${G}" class="gr"/>`;
-      // ground floor: dark glazed hall set back, small entrance block, yellow pillars under the fins
       s += `<rect x="78" y="${G - P}" width="250" height="${P}" class="dark"/>`;
       s += `<rect x="62" y="${G - P + 6}" width="22" height="${P - 6}" class="fill"/><rect x="54" y="${G - P + 6}" width="8" height="${P - 6}" class="yel"/>`;
       for (let k = 0; k < 6; k++) s += `<rect x="${185 + k * 30}" y="${G - P}" width="12" height="${P}" class="yel"/>`;
-      // stepped part on the left: each floor reaches a bit further left, deep horizontal parapets
       for (let i = 0; i < N; i++) {
         s += `<rect x="${L(i)}" y="${fy(i)}" width="${188 - L(i)}" height="${FH}" class="fill"/>`;
       }
       for (let i = 0; i < N; i++) {
         const x = L(i), y = fy(i);
-        s += `<rect x="${x - 4}" y="${y + FH - 6}" width="${192 - x}" height="6" class="band"/>`;      // parapet
-        s += `<rect x="${x}" y="${y + 2}" width="${188 - x}" height="${FH - 9}" class="win"/>`;      // glass behind
+        s += `<rect x="${x - 4}" y="${y + FH - 6}" width="${192 - x}" height="6" class="band"/>`;
+        s += `<rect x="${x}" y="${y + 2}" width="${188 - x}" height="${FH - 9}" class="win"/>`;
         s += `<line x1="${x}" y1="${y - 4}" x2="${x}" y2="${y + FH}" class="fin"/>`;
         if (i % 2 === 1) s += `<circle cx="${x + 8}" cy="${y - 3}" r="4" class="plant"/><circle cx="${x + 16}" cy="${y - 2}" r="3" class="plant"/>`;
       }
-      // two-storey balcony box over the entrance
       s += `<rect x="44" y="${fy(1)}" width="66" height="${2 * FH}" class="fill"/><rect x="50" y="${fy(1) + 5}" width="54" height="${FH - 8}" class="dark"/><rect x="50" y="${fy(0) + 4}" width="54" height="${FH - 10}" class="dark"/>`;
-      // finned facade: 5 bays, every floor a window over a yellow panel
       s += `<rect x="188" y="${top}" width="150" height="${N * FH}" class="fill"/>`;
       for (let b = 0; b < 5; b++) for (let i = 0; i < N; i++) {
         const x = 188 + b * 30, y = fy(i);
         s += `<rect x="${x + 9}" y="${y + 1}" width="14" height="8" class="win"/><rect x="${x + 7}" y="${y + 9}" width="18" height="6" class="yel"/>`;
       }
       for (let k = 0; k < 6; k++) s += `<rect x="${185 + k * 30}" y="${top - 8}" width="7" height="${N * FH + 8}" class="fill"/>`;
-      // small balcony boxes on the right edge, and the roof with plants
       for (let i = 0; i < N; i++) s += `<rect x="342" y="${fy(i) + 4}" width="12" height="${FH - 6}" class="band"/>`;
       s += `<circle cx="214" cy="${top - 10}" r="5" class="plant"/><circle cx="270" cy="${top - 10}" r="6" class="plant"/><circle cx="300" cy="${top - 9}" r="4" class="plant"/>`;
       return s;
@@ -179,8 +150,6 @@ document.querySelectorAll("[data-draw]").forEach(box => {
     ${tech ? d.dims : ""}</svg>`;
 });
 
-/* ---------- D. INTERACTIVE 3D MODEL (Three.js) ---------- */
-// Simplified reconstruction by the author. Drag to rotate.
 const modelBox = document.querySelector("[data-model3d]");
 if (modelBox && window.THREE) {
   const T = THREE;
@@ -221,76 +190,69 @@ if (modelBox && window.THREE) {
     let target = new T.Vector3(0, 3, 0), camPos = new T.Vector3(16, 9, 20);
 
     if (type === "sundial") {
-      // half ring parallel to the equator, stylus parallel to the Earth's axis (latitude 48.1°)
       const dial = new T.Group();
       const sh = new T.Shape();
       sh.absarc(0, 0, 6.72, 0, Math.PI, false);
       sh.absarc(0, 0, 5.6, Math.PI, 0, true);
       add(new T.ExtrudeGeometry(sh, { depth: 0.79, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, curveSegments: 64 }), concrete, 0, 0, 0, dial);
-      for (let k = 0; k < 10; k++) {                         // 10 sun discs
+      for (let k = 0; k < 10; k++) {
         const a = Math.PI * (0.08 + k * 0.093);
         add(new T.SphereGeometry(0.32, 20, 12), concrete, Math.cos(a) * 6.16, Math.sin(a) * 6.16, 0.85, dial);
       }
-      for (let k = 0; k <= 12; k++) {                        // hour marks
+      for (let k = 0; k <= 12; k++) {
         const a = Math.PI * k / 12;
         const tick = add(new T.BoxGeometry(0.08, 0.5, 0.04), darkC, Math.cos(a) * 6.45, Math.sin(a) * 6.45, 0.82, dial);
         tick.rotation.z = a - Math.PI / 2;
       }
       const relief = add(new T.CylinderGeometry(0.75, 0.75, 0.25, 40), darkC, 0, 6.16, 0.9, dial);
       relief.rotation.x = Math.PI / 2;
-      for (const dx of [-0.12, 0, 0.12]) {                    // stylus made of three rods
+      for (const dx of [-0.12, 0, 0.12]) {
         const rod = add(new T.CylinderGeometry(0.05, 0.05, 15, 10), steel, dx, 0, 0.4, dial);
         rod.rotation.x = Math.PI / 2;
       }
       dial.rotation.x = -132 * Math.PI / 180;
       dial.position.y = 0.669 * 6.72 + 0.7;
       model.add(dial);
-      add(new T.BoxGeometry(3, 0.7, 2), concrete, 0, 0.35, -5.0);              // plinth under the lowest point of the dial
-      add(new T.CylinderGeometry(9, 9, 0.06, 64), new T.MeshStandardMaterial({ color: "#c9c4b8", roughness: 1 }), 0, 0.03, -3); // gravel
+      add(new T.BoxGeometry(3, 0.7, 2), concrete, 0, 0.35, -5.0);
+      add(new T.CylinderGeometry(9, 9, 0.06, 64), new T.MeshStandardMaterial({ color: "#c9c4b8", roughness: 1 }), 0, 0.03, -3);
       target.set(0, 3.5, -2.5); camPos.set(5, 8, 17);
     }
 
     if (type === "vents") {
-      // three vents in a row in front of Prior's travertine wall. Each: round shaft + narrow neck +
-      // horizontal T-pipe with two flared mouths (with grilles) pointing in opposite directions.
       const metal = new T.MeshStandardMaterial({ color: "#c9c9c7", roughness: 0.45, metalness: 0.55, side: T.DoubleSide });
       const rust = new T.MeshStandardMaterial({ color: "#9b958c", roughness: 0.9 });
       const grilleMat = new T.MeshStandardMaterial({ color: "#3c3c3c", roughness: 0.8 });
       const bar = new T.MeshStandardMaterial({ color: "#d6d6d6", roughness: 0.5, metalness: 0.4 });
       [[-5, 7.0, black], [0, 7.2, rust], [5, 7.4, white]].forEach(([x, H, mat]) => {
-        add(new T.CylinderGeometry(1.1, 1.1, 0.45, 40), trav, x, 0.225, 0);                 // low ring at the base
-        add(new T.CylinderGeometry(0.85, 0.85, H - 1.0, 40), mat, x, 0.45 + (H - 1.0) / 2 - 0.45, 0); // shaft
-        add(new T.CylinderGeometry(0.5, 0.62, 0.9, 32), metal, x, H - 0.55, 0);                // narrow neck
-        const tube = add(new T.CylinderGeometry(0.55, 0.55, 2.2, 32), metal, x, H, 0);         // horizontal pipe
+        add(new T.CylinderGeometry(1.1, 1.1, 0.45, 40), trav, x, 0.225, 0);
+        add(new T.CylinderGeometry(0.85, 0.85, H - 1.0, 40), mat, x, 0.45 + (H - 1.0) / 2 - 0.45, 0);
+        add(new T.CylinderGeometry(0.5, 0.62, 0.9, 32), metal, x, H - 0.55, 0);
+        const tube = add(new T.CylinderGeometry(0.55, 0.55, 2.2, 32), metal, x, H, 0);
         tube.rotation.x = Math.PI / 2;
-        [1, -1].forEach(d => {                                                                // two mouths
+        [1, -1].forEach(d => {
           const bell = add(new T.CylinderGeometry(1.25, 0.55, 1.0, 40, 1, true), metal, x, H, d * 1.6);
           bell.rotation.x = d * Math.PI / 2;
           const g = add(new T.CircleGeometry(1.18, 40), grilleMat, x, H, d * 2.05);
           g.rotation.y = d > 0 ? 0 : Math.PI;
-          for (let k = -4; k <= 4; k++) {                                                      // horizontal grille slats
+          for (let k = -4; k <= 4; k++) {
             const w = 2 * Math.sqrt(Math.max(0, 1.12 * 1.12 - (k * 0.24) ** 2));
             add(new T.BoxGeometry(w, 0.06, 0.05), bar, x, H + k * 0.24, d * 2.08);
           }
         });
       });
-      add(new T.BoxGeometry(26, 13, 0.6), trav, 0, 6.5, -7);                                 // Prior's travertine wall
-      add(new T.BoxGeometry(26, 0.05, 14), new T.MeshStandardMaterial({ color: "#a7a7a7", roughness: 1 }), 0, 0.03, 0); // car park
+      add(new T.BoxGeometry(26, 13, 0.6), trav, 0, 6.5, -7);
+      add(new T.BoxGeometry(26, 0.05, 14), new T.MeshStandardMaterial({ color: "#a7a7a7", roughness: 1 }), 0, 0.03, 0);
       target.set(0, 4.2, 0); camPos.set(9, 6, 17);
     }
 
     if (type === "medena") {
-      // after the street photos: tall yellow pillars, finned facade with windows + yellow panels,
-      // terraces with planters stepping up to the right (and back), a two-storey balcony box,
-      // small balconies along the long side. Units: metres.
       const light = new T.MeshStandardMaterial({ color: "#c8c5bf", roughness: 0.95 });
       const yellow = new T.MeshStandardMaterial({ color: "#d9c552", roughness: 0.85 });
       const green = new T.MeshStandardMaterial({ color: "#6f7d5a", roughness: 1 });
-      const glass = new T.MeshStandardMaterial({ color: "#59636b", roughness: 0.25, metalness: 0.3 }); // lighter glass, as in the photo
+      const glass = new T.MeshStandardMaterial({ color: "#59636b", roughness: 0.25, metalness: 0.3 });
       const P = 6, F = 3, N = 9, BAYS = 5, BW = 3, DEPTH = 26;
-      const RX = 0, RW = BAYS * BW;                       // finned part: x 0..15
+      const RX = 0, RW = BAYS * BW;
       const top = P + N * F;
-      // finned part: body, windows, yellow panels, deep fins
       add(new T.BoxGeometry(RW, N * F, DEPTH), light, RX + RW / 2, P + N * F / 2, -DEPTH / 2);
       for (let b = 0; b < BAYS; b++) for (let i = 0; i < N; i++) {
         const x = RX + b * BW + BW / 2, y = P + i * F;
@@ -299,46 +261,41 @@ if (modelBox && window.THREE) {
       }
       for (let k = 0; k <= BAYS; k++) {
         const x = RX + k * BW;
-        add(new T.BoxGeometry(0.6, N * F + 1.2, 1.4), light, x, P + (N * F + 1.2) / 2, 0.6);           // fin
-        add(new T.BoxGeometry(1.0, P, 1.0), yellow, x, P / 2, 0.4);                                    // pillar below the fin
-        add(new T.BoxGeometry(1.0, P, 1.0), yellow, x, P / 2, -9);                                     // second row
+        add(new T.BoxGeometry(0.6, N * F + 1.2, 1.4), light, x, P + (N * F + 1.2) / 2, 0.6);
+        add(new T.BoxGeometry(1.0, P, 1.0), yellow, x, P / 2, 0.4);
+        add(new T.BoxGeometry(1.0, P, 1.0), yellow, x, P / 2, -9);
       }
-      add(new T.BoxGeometry(RW + 12, P - 0.6, DEPTH - 6), glass, RW / 2 - 6, (P - 0.6) / 2, -DEPTH / 2 - 2); // glass ground floor, set back
-      add(new T.BoxGeometry(RW + 12.4, 0.6, DEPTH), light, RW / 2 - 6.2, P - 0.3, -DEPTH / 2);            // slab over the pillars
-      // small balcony boxes along the long side (right)
+      add(new T.BoxGeometry(RW + 12, P - 0.6, DEPTH - 6), glass, RW / 2 - 6, (P - 0.6) / 2, -DEPTH / 2 - 2);
+      add(new T.BoxGeometry(RW + 12.4, 0.6, DEPTH), light, RW / 2 - 6.2, P - 0.3, -DEPTH / 2);
       for (let i = 0; i < N; i++) for (const z of [-4, -12, -20]) {
         add(new T.BoxGeometry(1.4, 1.1, 2.6), white, RW + 0.7, P + i * F + 0.55, z);
         add(new T.BoxGeometry(0.1, 1.8, 2.4), glass, RW + 0.05, P + i * F + 1.4, z);
       }
-      // stepped terraces on the left: every floor higher up is narrower and set further back
       for (let i = 0; i < N; i++) {
-        const s = N - 1 - i;                                // 0 = top floor
-        const L = -1.4 - s * 1.2;                           // left edge: lower floors reach further left
-        const z = -i * 0.5;                                 // higher floors step back
+        const s = N - 1 - i;
+        const L = -1.4 - s * 1.2;
+        const z = -i * 0.5;
         const w = RX - L, y = P + i * F;
-        add(new T.BoxGeometry(w, F - 0.3, DEPTH + z - 2), glass, L + w / 2, y + (F - 0.3) / 2 + 0.3, (z - 2 - DEPTH) / 2 - 0); // glazed rooms, set back
-        add(new T.BoxGeometry(w + 0.4, 0.35, DEPTH + z), light, L + w / 2 - 0.2, y + 0.17, (z - DEPTH) / 2);             // floor slab
-        add(new T.BoxGeometry(w + 0.4, 1.1, 0.35), light, L + w / 2 - 0.2, y + 0.9, z - 0.17);                           // deep parapet
-        add(new T.BoxGeometry(0.45, F + 1.1, 4), light, L - 0.2, y + (F + 1.1) / 2, z - 2);                             // side wall of the step
+        add(new T.BoxGeometry(w, F - 0.3, DEPTH + z - 2), glass, L + w / 2, y + (F - 0.3) / 2 + 0.3, (z - 2 - DEPTH) / 2 - 0);
+        add(new T.BoxGeometry(w + 0.4, 0.35, DEPTH + z), light, L + w / 2 - 0.2, y + 0.17, (z - DEPTH) / 2);
+        add(new T.BoxGeometry(w + 0.4, 1.1, 0.35), light, L + w / 2 - 0.2, y + 0.9, z - 0.17);
+        add(new T.BoxGeometry(0.45, F + 1.1, 4), light, L - 0.2, y + (F + 1.1) / 2, z - 2);
         if (i % 2 === 1) add(new T.SphereGeometry(0.55, 10, 8), green, L + 0.9, y + 1.6, z - 0.6);
       }
-      // roof planters
       for (const x of [2, 6.5, 11]) add(new T.SphereGeometry(0.8, 10, 8), green, x, top + 0.6, -1.2);
       add(new T.BoxGeometry(RW + 2, 1.0, 0.4), light, RW / 2 - 1, top + 0.5, -0.2);
-      // two-storey balcony box over the entrance, sticking out towards the street
       const bx = -8.5, bw = 7, by = P, bh = 2 * F, bz = 1.4, bd = 3.6;
-      add(new T.BoxGeometry(bw, 0.4, bd), light, bx, by + 0.2, bz);                 // floor
-      add(new T.BoxGeometry(bw, 0.4, bd), light, bx, by + bh - 0.2, bz);            // roof
-      add(new T.BoxGeometry(bw, 0.3, bd), light, bx, by + F, bz);                   // middle slab
-      add(new T.BoxGeometry(0.4, bh, bd), light, bx - bw / 2 + 0.2, by + bh / 2, bz); // side walls
+      add(new T.BoxGeometry(bw, 0.4, bd), light, bx, by + 0.2, bz);
+      add(new T.BoxGeometry(bw, 0.4, bd), light, bx, by + bh - 0.2, bz);
+      add(new T.BoxGeometry(bw, 0.3, bd), light, bx, by + F, bz);
+      add(new T.BoxGeometry(0.4, bh, bd), light, bx - bw / 2 + 0.2, by + bh / 2, bz);
       add(new T.BoxGeometry(0.4, bh, bd), light, bx + bw / 2 - 0.2, by + bh / 2, bz);
-      add(new T.BoxGeometry(bw, 1.0, 0.3), light, bx, by + 0.9, bz + bd / 2);         // parapets
+      add(new T.BoxGeometry(bw, 1.0, 0.3), light, bx, by + 0.9, bz + bd / 2);
       add(new T.BoxGeometry(bw, 1.0, 0.3), light, bx, by + F + 0.8, bz + bd / 2);
-      // entrance block with a yellow pillar at the corner
       add(new T.BoxGeometry(3, P - 1, 3), light, -10.5, (P - 1) / 2, -0.5);
       add(new T.BoxGeometry(0.9, P - 1, 0.9), yellow, -12.4, (P - 1) / 2, 0.6);
-      add(new T.BoxGeometry(70, 0.05, 12), new T.MeshStandardMaterial({ color: "#8d8d8d" }), 0, 0.03, 9);   // street
-      add(new T.BoxGeometry(70, 0.18, 3), new T.MeshStandardMaterial({ color: "#a9a9a9" }), 0, 0.09, 3.5);  // pavement
+      add(new T.BoxGeometry(70, 0.05, 12), new T.MeshStandardMaterial({ color: "#8d8d8d" }), 0, 0.03, 9);
+      add(new T.BoxGeometry(70, 0.18, 3), new T.MeshStandardMaterial({ color: "#a9a9a9" }), 0, 0.09, 3.5);
       target.set(0, 15, -6); camPos.set(22, 14, 62);
     }
 
@@ -346,7 +303,7 @@ if (modelBox && window.THREE) {
     const controls = new T.OrbitControls(camera, renderer.domElement);
     controls.target.copy(target);
     controls.enableDamping = true;
-    controls.enableZoom = false;              // the page scrolls with the wheel; zoom with the buttons
+    controls.enableZoom = false;
     controls.maxPolarAngle = Math.PI / 2 - 0.05;
     controls.autoRotate = true; controls.autoRotateSpeed = 0.8;
     controls.update();
@@ -362,14 +319,12 @@ if (modelBox && window.THREE) {
     new ResizeObserver(() => { camera.aspect = w() / h(); camera.updateProjectionMatrix(); renderer.setSize(w(), h()); }).observe(modelBox);
     (function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
   };
-  // build the 3D scene only when it comes into view
   if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting && start()), { rootMargin: "200px" }).observe(modelBox);
   else start();
 } else if (modelBox) {
   modelBox.innerHTML = '<p class="spaced grey" style="padding:20px">The 3D model needs an internet connection.</p>';
 }
 
-/* ---------- F. EXPLORE BUTTON - follows the mouse a little (magnetic) ---------- */
 const explore = document.querySelector(".explore");
 if (explore && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   explore.addEventListener("mousemove", e => {
@@ -380,7 +335,6 @@ if (explore && window.matchMedia("(hover: hover) and (pointer: fine)").matches) 
   explore.addEventListener("mouseleave", () => { explore.style.transform = ""; });
 }
 
-/* ---------- G. BLUEPRINT MODE - the photo turns into a technical drawing ---------- */
 document.querySelectorAll("[data-blueprint]").forEach(btn => {
   const fig = btn.closest("figure");
   btn.addEventListener("click", () => {
@@ -390,8 +344,6 @@ document.querySelectorAll("[data-blueprint]").forEach(btn => {
   });
 });
 
-/* ---------- H. SOUNDSCAPE - quiet city sounds, made live in the browser (Web Audio) ---------- */
-// No audio files: a low filtered noise = traffic hum, plus now and then a distant tram passing.
 (function () {
   const btns = document.querySelectorAll("[data-sound]");
   if (!btns.length || !(window.AudioContext || window.webkitAudioContext)) { btns.forEach(b => b.hidden = true); return; }
@@ -400,7 +352,7 @@ document.querySelectorAll("[data-blueprint]").forEach(btn => {
   function noiseBuffer() {
     const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
     let last = 0;
-    for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } // brown noise
+    for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
     return buf;
   }
   function start() {
@@ -410,7 +362,7 @@ document.querySelectorAll("[data-blueprint]").forEach(btn => {
     const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420;
     hum.connect(lp).connect(master); hum.start();
     master.gain.linearRampToValueAtTime(0.22, ctx.currentTime + 1.5);
-    const passBy = () => {                       // a tram or car passing in the distance
+    const passBy = () => {
       const src = ctx.createBufferSource(); src.buffer = noiseBuffer();
       const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 300 + Math.random() * 500; bp.Q.value = 0.8;
       const g = ctx.createGain(); const t = ctx.currentTime; g.gain.setValueAtTime(0, t);
