@@ -4,9 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Residential building on Medená street - Brutalba.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20fill=%22%230b0b0b%22/%3E%3Ctext%20x=%2216%22%20y=%2224%22%20font-family=%22Arial%20Black,sans-serif%22%20font-size=%2222%22%20font-weight=%22900%22%20fill=%22%23fff%22%20text-anchor=%22middle%22%3EB%3C/text%3E%3C/svg%3E">
   <meta name="description" content="A stepped late-modernist residential building with terraces on Medená street in Bratislava's Old Town by Štefan Svetko and Julián Hauskrecht (1969-1974).">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/unbounded-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="js/vendor/leaflet.css">
   <script>try{if(localStorage.getItem("brutalba-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/redesign.css">
@@ -15,6 +20,13 @@
 
 <header class="top">
   <a class="logo slab" href="index.html">Brutalba.</a>
+  <div class="site-switches">
+    <button class="sound-btn tiny" data-sound aria-pressed="false">Sound: off</button>
+    <div class="lang-switch" role="group" aria-label="Language / Jazyk">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="sk" lang="sk">SK</button>
+    </div>
+    <button type="button" class="theme-switch" aria-label="Dark mode" aria-pressed="false"><span class="ts-dot" aria-hidden="true"></span></button>
+  </div>
   <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
     <span></span><span></span><span></span>
   </button>
@@ -27,7 +39,6 @@
       <li><a href="index.html#archive">Archive.</a></li>
     </ul>
   </nav>
-  <button class="sound-btn tiny" data-sound aria-pressed="false">Sound: off</button>
 </header>
 
 <main class="hscroll" id="track">
@@ -48,7 +59,7 @@
       <a class="map-btn" href="#map">Map.</a>
       <p class="tiny grey"><span class="audio-status"></span></p>
     </div>
-    <figure class="strip d-strip parallax"><img src="img/medena-street.jpg" alt="The stepped residential building on Medená street: terraces with plants, deep concrete fins, yellow panels and tall yellow pillars"><div class="drawing blueprint" data-draw="tech" data-model="medena" aria-hidden="true"></div><button class="map-btn bp-btn" data-blueprint aria-pressed="false">Blueprint mode</button></figure>
+    <figure class="strip d-strip parallax"><img fetchpriority="high" src="img/medena-street-strip-800.webp" srcset="img/medena-street-strip-400.webp 400w, img/medena-street-strip-800.webp 800w, img/medena-street-strip-1600.webp 1084w" sizes="88vw" alt="The stepped residential building on Medená street: terraces with plants, deep concrete fins, yellow panels and tall yellow pillars"><div class="drawing blueprint" data-draw="tech" data-model="medena" aria-hidden="true"></div><button class="map-btn bp-btn" data-blueprint aria-pressed="false">Blueprint mode</button></figure>
     </section>
 
     <section class="d-body panel" aria-label="Facts and story">
@@ -63,7 +74,7 @@
         <p>Everyone in Bratislava knows the inverted pyramid of the Slovak Radio. Far fewer people know that one of its architects, Štefan Svetko, also designed - together with Julián Hauskrecht - a residential building on Medená street, a few minutes' walk away.</p>
         <p class="quote">“Not a landmark - a home. You only see it when you stop and look up.”</p>
         <p>Built between 1969 and 1974, the block shows the same era of Slovak architecture at a human scale: not a landmark, but a home. It sits in a narrow street among older houses, so you only see it properly when you stop and look up.</p>
-        <figure class="story-photo"><img src="img/medena-terraces.jpg" alt="Terraces with plants step back floor by floor on the side of the building" loading="lazy"></figure>
+        <figure class="story-photo"><img src="img/medena-terraces-160.webp" data-srcset="img/medena-terraces-400.webp 400w, img/medena-terraces-800.webp 550w" data-sizes="(min-width: 900px) 560px, 90vw" alt="Terraces with plants step back floor by floor on the side of the building" loading="lazy"></figure>
         <p>Look up and the building starts to move. On one side, terraces full of plants step back floor by floor like a giant staircase. Deep concrete fins cut the facade into vertical stripes, yellow panels sit between the windows, balconies hang out as heavy concrete boxes - and the whole block stands on tall yellow pillars.</p>
         <p>That is exactly what makes it a hidden place. It is not on postcards, it has no observation deck - just concrete, rhythm, plants and windows, lived in every day.</p>
         <p class="tiny src">Sources: Architectuul / Kathmandu & Beyond - Residential Building (Medená Street); register-architektury.sk.</p>
@@ -75,16 +86,16 @@
         </div>
         <div class="gal-stage">
           <figure class="gal-main">
-            <img src="img/medena-street.jpg" alt="The finned facade with yellow panels and the balcony box over the entrance">
+            <img loading="lazy" src="img/medena-street-160.webp" width="240" height="160" alt="The finned facade with yellow panels and the balcony box over the entrance">
           </figure>
           <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button type="button" class="gal-arrow gal-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <button type="button" class="map-btn gal-full">Full screen ⤢</button>
         </div>
         <ol class="gal-thumbs">
-          <li><button type="button" data-i="0" data-src="img/medena-street.jpg" data-alt="The finned facade with yellow panels and the balcony box over the entrance" aria-label="Photo 1: The finned facade with yellow panels and the balcony box over the entrance"><img src="img/medena-street.jpg" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-i="1" data-src="img/medena-terraces.jpg" data-alt="The terraces stepping back floor by floor, full of plants" aria-label="Photo 2: The terraces stepping back floor by floor, full of plants"><img src="img/medena-terraces.jpg" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-i="2" data-src="img/medena-archive.jpg" data-alt="Archive photo of the stepped block soon after it was finished" aria-label="Photo 3: Archive photo of the stepped block soon after it was finished"><img src="img/medena-archive.jpg" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="0" data-src="img/medena-street-800.webp" data-alt="The finned facade with yellow panels and the balcony box over the entrance" aria-label="Photo 1: The finned facade with yellow panels and the balcony box over the entrance"><img src="img/medena-street-160.webp" srcset="img/medena-street-160.webp 160w, img/medena-street-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="1" data-src="img/medena-terraces-800.webp" data-alt="The terraces stepping back floor by floor, full of plants" aria-label="Photo 2: The terraces stepping back floor by floor, full of plants"><img src="img/medena-terraces-160.webp" srcset="img/medena-terraces-160.webp 160w, img/medena-terraces-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="2" data-src="img/medena-archive-800.webp" data-alt="Archive photo of the stepped block soon after it was finished" aria-label="Photo 3: Archive photo of the stepped block soon after it was finished"><img src="img/medena-archive-160.webp" srcset="img/medena-archive-160.webp 160w, img/medena-archive-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
         </ol>
       </div>
     </section>
@@ -108,7 +119,7 @@
     </section>
     <section class="history panel" aria-labelledby="histTitle">
       <h2 class="slab" id="histTitle">History.</h2>
-      <ol class="timeline"><li><b class="slab">1967</b><p class="spaced">Štefan Svetko, with Štefan Ďurkovič and Barnabáš Kissling, starts work on the Slovak Radio building - the upside-down pyramid (finished 1983).</p></li><li><b class="slab">1969</b><p class="spaced">Construction of the residential block on Medená starts, designed by Štefan Svetko and Julián Hauskrecht - squeezed between older houses of the Old Town.</p></li><li><b class="slab">Design idea</b><p class="spaced">A stepped silhouette: terraces with gardens step back towards the top, deep vertical concrete fins and yellow panels on the facade, heavy cantilevered balcony boxes, and a ground floor lifted on tall pillars.</p></li><li><b class="slab">1974</b><p class="spaced">The building is finished and people move in.</p></li><li class="tl-photo"><figure><img src="img/medena-archive.jpg" alt="Archive photo of the new building on Medená with its terraces and balconies" loading="lazy"><figcaption class="tiny grey">Archive photo, soon after completion.</figcaption></figure></li><li><b class="slab">Today</b><p class="spaced">Still lived in every day - a quiet, human-scale side of the same era as the pyramid.</p></li></ol>
+      <ol class="timeline"><li><b class="slab">1967</b><p class="spaced">Štefan Svetko, with Štefan Ďurkovič and Barnabáš Kissling, starts work on the Slovak Radio building - the upside-down pyramid (finished 1983).</p></li><li><b class="slab">1969</b><p class="spaced">Construction of the residential block on Medená starts, designed by Štefan Svetko and Julián Hauskrecht - squeezed between older houses of the Old Town.</p></li><li><b class="slab">Design idea</b><p class="spaced">A stepped silhouette: terraces with gardens step back towards the top, deep vertical concrete fins and yellow panels on the facade, heavy cantilevered balcony boxes, and a ground floor lifted on tall pillars.</p></li><li><b class="slab">1974</b><p class="spaced">The building is finished and people move in.</p></li><li class="tl-photo"><figure><img src="img/medena-archive-160.webp" data-srcset="img/medena-archive-400.webp 400w, img/medena-archive-800.webp 800w, img/medena-archive-1600.webp 1600w" data-sizes="(min-width: 900px) 560px, 90vw" alt="Archive photo of the new building on Medená with its terraces and balconies" loading="lazy"><figcaption class="tiny grey">Archive photo, soon after completion.</figcaption></figure></li><li><b class="slab">Today</b><p class="spaced">Still lived in every day - a quiet, human-scale side of the same era as the pyramid.</p></li></ol>
     </section>
 
     <section class="build panel" id="model" aria-labelledby="buildTitle">
@@ -153,9 +164,6 @@
 </footer>
 </main>
 
-<script src="js/vendor/leaflet.js"></script>
-<script src="js/vendor/three.min.js"></script>
-<script src="js/vendor/OrbitControls.js"></script>
 <script src="js/main.js"></script>
 <script src="js/place.js"></script>
 <script src="js/i18n.js"></script>

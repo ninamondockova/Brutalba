@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Brutalba. - Hidden places of concrete Bratislava</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20fill=%22%230b0b0b%22/%3E%3Ctext%20x=%2216%22%20y=%2224%22%20font-family=%22Arial%20Black,sans-serif%22%20font-size=%2222%22%20font-weight=%22900%22%20fill=%22%23fff%22%20text-anchor=%22middle%22%3EB%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Three hidden places of brutalist Bratislava: a monumental sundial in Petržalka, a residential block on Medená street and the concrete vents behind Prior.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Unbounded:wght@900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="js/vendor/leaflet.css">
+  <link rel="preload" href="video/hero-poster.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/unbounded-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <script>try{if(localStorage.getItem("brutalba-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -16,6 +19,12 @@
 
 <header class="top">
   <a class="logo slab" href="index.html">Brutalba.</a>
+  <div class="site-switches">
+    <div class="lang-switch" role="group" aria-label="Language / Jazyk">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="sk" lang="sk">SK</button>
+    </div>
+    <button type="button" class="theme-switch" aria-label="Dark mode" aria-pressed="false"><span class="ts-dot" aria-hidden="true"></span></button>
+  </div>
   <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
     <span></span><span></span><span></span>
   </button>
@@ -38,15 +47,13 @@
       <a class="arrow" href="#places">explore</a>
     </div>
     <div class="hero-video" aria-hidden="true">
-      <video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg">
-        <source src="video/hero-vents.mp4" type="video/mp4">
-      </video>
+      <video muted loop playsinline preload="none" poster="video/hero-poster.webp" data-src="video/hero-vents.mp4" data-src-portrait="video/hero-vents-portrait.mp4"></video>
     </div>
   </section>
 
   <section class="places" id="places" aria-label="The three hidden places">
     <a class="place panel" href="sundial.html">
-      <figure class="strip"><img src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" alt="The concrete sundial by Štefan Prokop on Dolnozemská cesta, Petržalka" loading="lazy"><figcaption class="credit">Photo: Matej Hakár, 2024, umeniemesta.sk</figcaption></figure>
+      <figure class="strip"><img src="img/sundial-ring-160.webp" data-srcset="img/sundial-ring-400.webp 400w, img/sundial-ring-800.webp 800w, img/sundial-ring-1600.webp 1201w" data-sizes="(min-width: 900px) 34vw, 100vw" alt="The concrete sundial by Štefan Prokop on Dolnozemská cesta, Petržalka" loading="lazy"><figcaption class="credit">Photo: Matej Hakár, 2024, umeniemesta.sk</figcaption></figure>
       <div class="body">
         <div class="head"><span class="tiny grey">(01)</span><h2 class="slab">The Sundial.</h2></div>
         <p class="spaced">A giant concrete sundial by the road next to Prístavný most - often called the largest in Slovakia. It still tells the time, if the sun is out.</p>
@@ -56,7 +63,7 @@
     </a>
 
     <a class="place panel" href="medena.html">
-      <figure class="strip"><img src="img/medena-street.jpg" alt="The stepped residential building on Medená street with terraces, fins and yellow pillars" loading="lazy"></figure>
+      <figure class="strip"><img src="img/medena-street-160.webp" data-srcset="img/medena-street-400.webp 400w, img/medena-street-800.webp 800w, img/medena-street-1600.webp 1084w" data-sizes="(min-width: 900px) 34vw, 100vw" alt="The stepped residential building on Medená street with terraces, fins and yellow pillars" loading="lazy"></figure>
       <div class="body">
         <div class="head"><span class="tiny grey">(02)</span><h2 class="slab">The Block on Medená.</h2></div>
         <p class="spaced">A stepped residential building with hanging gardens from 1969 - 1974, squeezed into a narrow Old Town street - by an architect of the upside-down pyramid.</p>
@@ -66,7 +73,7 @@
     </a>
 
     <a class="place panel" href="vents.html">
-      <figure class="strip"><img src="img/vents-card.jpg" alt="Three vents with T-shaped heads in front of the travertine wall of the former Prior" loading="lazy"></figure>
+      <figure class="strip"><img src="img/vents-card-160.webp" data-srcset="img/vents-card-400.webp 400w, img/vents-card-800.webp 800w, img/vents-card-1600.webp 1200w" data-sizes="(min-width: 900px) 34vw, 100vw" alt="Three vents with T-shaped heads in front of the travertine wall of the former Prior" loading="lazy"></figure>
       <div class="body">
         <div class="head"><span class="tiny grey">(03)</span><h2 class="slab">The Vents.</h2></div>
         <p class="spaced">Monumental concrete air vents in the car park behind the old Prior department store. Pure function that looks like sculpture.</p>
@@ -112,7 +119,6 @@
 </footer>
 </main>
 
-<script src="js/vendor/leaflet.js"></script>
 <script src="js/main.js"></script>
 <script src="js/i18n.js"></script>
 </body>

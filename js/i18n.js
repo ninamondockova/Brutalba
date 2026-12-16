@@ -329,21 +329,7 @@
     busy = false;
   }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
 
-  const top = document.querySelector(".top");
-  const box = document.createElement("div");
-  box.className = "site-switches";
-  box.innerHTML = `
-    <div class="lang-switch" role="group" aria-label="Language / Jazyk">
-      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="sk" lang="sk">SK</button>
-    </div>
-    <button type="button" class="theme-switch" aria-label="Dark mode" aria-pressed="false"><span class="ts-dot" aria-hidden="true"></span></button>`;
-  if (top) {
-    const logo = top.querySelector(".logo");
-    top.insertBefore(box, logo ? logo.nextSibling : top.firstChild);
-    const sound = top.querySelector(".sound-btn"), count = top.querySelector(".count");
-    if (sound) box.insertBefore(sound, box.firstChild);
-    if (count) box.appendChild(count);
-  }
+  const box = document.querySelector(".site-switches");
   box.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
     lang = b.dataset.lang;
     try { localStorage.setItem(KEY_LANG, lang); } catch (e) {}

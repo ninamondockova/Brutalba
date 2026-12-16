@@ -4,9 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Sundial, Petržalka - Brutalba.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20fill=%22%230b0b0b%22/%3E%3Ctext%20x=%2216%22%20y=%2224%22%20font-family=%22Arial%20Black,sans-serif%22%20font-size=%2222%22%20font-weight=%22900%22%20fill=%22%23fff%22%20text-anchor=%22middle%22%3EB%3C/text%3E%3C/svg%3E">
   <meta name="description" content="A monumental concrete sundial on Dolnozemská cesta in Petržalka - a hidden place of brutalist Bratislava.">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/unbounded-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="js/vendor/leaflet.css">
   <script>try{if(localStorage.getItem("brutalba-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/redesign.css">
@@ -15,6 +20,13 @@
 
 <header class="top">
   <a class="logo slab" href="index.html">Brutalba.</a>
+  <div class="site-switches">
+    <button class="sound-btn tiny" data-sound aria-pressed="false">Sound: off</button>
+    <div class="lang-switch" role="group" aria-label="Language / Jazyk">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="sk" lang="sk">SK</button>
+    </div>
+    <button type="button" class="theme-switch" aria-label="Dark mode" aria-pressed="false"><span class="ts-dot" aria-hidden="true"></span></button>
+  </div>
   <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
     <span></span><span></span><span></span>
   </button>
@@ -27,7 +39,6 @@
       <li><a href="index.html#archive">Archive.</a></li>
     </ul>
   </nav>
-  <button class="sound-btn tiny" data-sound aria-pressed="false">Sound: off</button>
 </header>
 
 <main class="hscroll" id="track">
@@ -48,7 +59,7 @@
       <a class="map-btn" href="#map">Map.</a>
       <p class="tiny grey"><span class="audio-status"></span></p>
     </div>
-    <figure class="strip d-strip parallax d-strip--low"><img src="https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" alt="The curved concrete dial and steel gnomon of the Petržalka sundial"><div class="drawing blueprint" data-draw="tech" data-model="sundial" aria-hidden="true"></div><button class="map-btn bp-btn" data-blueprint aria-pressed="false">Blueprint mode</button><figcaption class="credit">Photo: Matej Hakár, 2024, <a href="https://umeniemesta.sk/diela/recODrbae3QmdVL6T" target="_blank" rel="noopener">umeniemesta.sk</a></figcaption></figure>
+    <figure class="strip d-strip parallax d-strip--low"><img fetchpriority="high" src="img/sundial-relief-strip-800.webp" srcset="img/sundial-relief-strip-400.webp 400w, img/sundial-relief-strip-800.webp 800w, img/sundial-relief-strip-1600.webp 1201w" sizes="88vw" alt="The curved concrete dial and steel gnomon of the Petržalka sundial"><div class="drawing blueprint" data-draw="tech" data-model="sundial" aria-hidden="true"></div><button class="map-btn bp-btn" data-blueprint aria-pressed="false">Blueprint mode</button><figcaption class="credit">Photo: Matej Hakár, 2024, <a href="https://umeniemesta.sk/diela/recODrbae3QmdVL6T" target="_blank" rel="noopener">umeniemesta.sk</a></figcaption></figure>
     </section>
 
     <section class="d-body panel" aria-label="Facts and story">
@@ -73,17 +84,17 @@
         </div>
         <div class="gal-stage">
           <figure class="gal-main">
-            <img src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" alt="The concrete half-ring of the sundial among the trees">
+            <img loading="lazy" src="img/sundial-ring-160.webp" width="240" height="160" alt="The concrete half-ring of the sundial among the trees">
           </figure>
           <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button type="button" class="gal-arrow gal-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <button type="button" class="map-btn gal-full">Full screen ⤢</button>
         </div>
         <ol class="gal-thumbs">
-          <li><button type="button" data-i="0" data-src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" data-alt="The concrete half-ring of the sundial among the trees" aria-label="Photo 1: The concrete half-ring of the sundial among the trees"><img src="https://umeniemesta.sk/storage/media/1329/DgdEVt-MXhxwKz3Jss25cL035RZYCFEI9Y4nWnX056I.jpeg" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-i="1" data-src="https://umeniemesta.sk/storage/media/1330/2O4HyQMrqgndAJLCLzQemXxQR_zstFbchnIxpz-la2s.jpeg" data-alt="The sundial seen from the other side, with the climbing holds" aria-label="Photo 2: The sundial seen from the other side, with the climbing holds"><img src="https://umeniemesta.sk/storage/media/1330/2O4HyQMrqgndAJLCLzQemXxQR_zstFbchnIxpz-la2s.jpeg" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-i="2" data-src="https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" data-alt="The round relief in the middle of the dial and the three-rod stylus" aria-label="Photo 3: The round relief in the middle of the dial and the three-rod stylus"><img src="https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-i="3" data-src="https://umeniemesta.sk/storage/media/1332/1TmxJQvsL1icut_plE57xskDRhEoYva1y_cL0RXOeAE.jpeg" data-alt="The whole sundial from the side" aria-label="Photo 4: The whole sundial from the side"><img src="https://umeniemesta.sk/storage/media/1332/1TmxJQvsL1icut_plE57xskDRhEoYva1y_cL0RXOeAE.jpeg" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="0" data-src="img/sundial-ring-800.webp" data-alt="The concrete half-ring of the sundial among the trees" aria-label="Photo 1: The concrete half-ring of the sundial among the trees"><img src="img/sundial-ring-160.webp" srcset="img/sundial-ring-160.webp 160w, img/sundial-ring-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="1" data-src="img/sundial-back-800.webp" data-alt="The sundial seen from the other side, with the climbing holds" aria-label="Photo 2: The sundial seen from the other side, with the climbing holds"><img src="img/sundial-back-160.webp" srcset="img/sundial-back-160.webp 160w, img/sundial-back-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="2" data-src="img/sundial-relief-800.webp" data-alt="The round relief in the middle of the dial and the three-rod stylus" aria-label="Photo 3: The round relief in the middle of the dial and the three-rod stylus"><img src="img/sundial-relief-160.webp" srcset="img/sundial-relief-160.webp 160w, img/sundial-relief-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="3" data-src="img/sundial-side-800.webp" data-alt="The whole sundial from the side" aria-label="Photo 4: The whole sundial from the side"><img src="img/sundial-side-160.webp" srcset="img/sundial-side-160.webp 160w, img/sundial-side-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
         </ol>
       </div>
     </section>
@@ -166,9 +177,6 @@
 </footer>
 </main>
 
-<script src="js/vendor/leaflet.js"></script>
-<script src="js/vendor/three.min.js"></script>
-<script src="js/vendor/OrbitControls.js"></script>
 <script src="js/main.js"></script>
 <script src="js/place.js"></script>
 <script src="js/i18n.js"></script>

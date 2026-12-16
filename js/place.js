@@ -196,10 +196,13 @@ document.querySelectorAll("[data-draw]").forEach((box, i) => {
 
 const modelBox = document.querySelector("[data-model3d]");
 if (modelBox) {
-  const T = THREE;
   let started = false;
   const start = () => {
     if (started) return; started = true;
+    loadScripts(["js/vendor/three.min.js", "js/vendor/OrbitControls.js"]).then(build);
+  };
+  const build = () => {
+    const T = THREE;
     const w = () => modelBox.clientWidth, h = () => modelBox.clientHeight;
     const scene = new T.Scene();
     scene.background = new T.Color("#f2f2f2");
@@ -420,19 +423,23 @@ document.querySelectorAll("[data-gallery]").forEach(gal => {
   const thumbs = [...gal.querySelectorAll(".gal-thumbs button")];
   const img = gal.querySelector(".gal-main img");
   const count = gal.querySelector(".gal-count b");
+  const full = () => { if (img.src.endsWith("-160.webp")) img.src = thumbs[cur].dataset.src; };
+  afterLoad(() => whenNear(gal, full, "300px"));
   const pad2 = n => String(n).padStart(2, "0");
   let cur = 0;
 
-  function show(i) {
+  function show(i, init) {
     cur = (i + thumbs.length) % thumbs.length;
     const t = thumbs[cur].dataset;
-    img.classList.add("swap");
-    const next = new Image();
-    next.onload = next.onerror = () => {
-      img.src = t.src; img.alt = t.alt;
-      img.classList.remove("swap");
-    };
-    next.src = t.src;
+    if (!init) {
+      img.classList.add("swap");
+      const next = new Image();
+      next.onload = next.onerror = () => {
+        img.src = t.src; img.alt = t.alt;
+        img.classList.remove("swap");
+      };
+      next.src = t.src;
+    }
     count.textContent = pad2(cur + 1);
     thumbs.forEach((b, j) => { b.classList.toggle("on", j === cur); b.setAttribute("aria-current", j === cur ? "true" : "false"); });
     if (box.open) fillBox();
@@ -467,7 +474,7 @@ document.querySelectorAll("[data-gallery]").forEach(gal => {
   const box = document.createElement("dialog");
   box.className = "gal-box";
   box.setAttribute("aria-label", "Photo gallery, full screen");
-  box.innerHTML = `<img alt="" src="${thumbs[0].dataset.src}"><p class="gal-box-cap tiny"></p>
+  box.innerHTML = `<img alt="" src="${thumbs[0].querySelector("img").src}"><p class="gal-box-cap tiny"></p>
     <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="gal-arrow gal-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" class="gal-close" aria-label="Close">×</button>`;
@@ -487,5 +494,5 @@ document.querySelectorAll("[data-gallery]").forEach(gal => {
   box.addEventListener("touchstart", onStart, { passive: true });
   box.addEventListener("touchend", onEnd);
 
-  show(0);
+  show(0, true);
 });

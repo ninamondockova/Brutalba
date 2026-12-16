@@ -1,5 +1,5 @@
 const buildings = [
-  { name: "Drinking Doves", lat: 48.1335422, lng: 17.1116180, img: "https://umeniemesta.sk/storage/media/1514/YFDUXGlJY03EF00qHUo9anU4ttYqv_lUpOBEK3K-nTc.jpeg",
+  { name: "Drinking Doves", lat: 48.1335422, lng: 17.1116180, img: "img/a-doves.webp",
     years: "1981 - 1982", arch: "Ambróz Balážik, Alfonz Torma",
     material: "Hydronalium, concrete, white concrete, travertine",
     size: "Basin 14.9 m wide, sculpture 3 m high",
@@ -7,7 +7,7 @@ const buildings = [
     state: "Preserved, but the fountain no longer runs. Sprayed with graffiti.",
     text: "Three stylised doves drink from a chalice in the middle of a round basin. The water once shot up to 5 m and ran down a white concrete relief on the bottom of the pool. Made during the 1977 - 1983 renovation of the oldest public park in Central Europe.",
     url: "https://umeniemesta.sk/en/artworks/recG2OMbPn9XsoxRk" },
-  { name: "Columbarium", lat: 48.2117610, lng: 17.0431900, img: "https://umeniemesta.sk/storage/media/1531/aiCHb5UbNmHI-1V2vjfjMPcLZW0Z4L6duKik8OBxbOo.jpeg",
+  { name: "Columbarium", lat: 48.2117610, lng: 17.0431900, img: "img/a-columbarium.webp",
     years: "1967", arch: "Ferdinand Milučký",
     material: "Concrete, cast and masonry",
     size: "Not documented",
@@ -15,7 +15,7 @@ const buildings = [
     state: "Intact, needs an expert assessment. National cultural monument.",
     text: "A long concrete wave where landscape, architecture and sculpture meet. It was planned for the urns of state officials and for memorial ceremonies, but it was never used that way. Milučký shaped it after the terrain and the forest instead of the other way round.",
     url: "https://umeniemesta.sk/diela/recIBaXYBXXvrSM7w" },
-  { name: "Clock with Chimes", lat: 48.1448580, lng: 17.1143200, img: "https://umeniemesta.sk/storage/media/1280/QXCnTOP3RKmwn32y9w05sIbvq51cmHatP0_ttLEr-_g.jpeg",
+  { name: "Clock with Chimes", lat: 48.1448580, lng: 17.1143200, img: "img/a-clock.webp",
     years: "1968 - 1969", arch: "Jaroslav Kočiš, Ivan Matušík",
     material: "Spiš travertine, copper sheet",
     size: "12 bells in 3 rows of 4",
@@ -23,7 +23,7 @@ const buildings = [
     state: "Preserved, good condition. The copper hands were painted later.",
     text: "Twelve bells hang above a clock face made of a circle inside a square, set in polished and rough travertine. The chimes were finished in January 1969 and bring sound into the strict modernist facade of Prior. Right next to our third hidden place, the Vents.",
     url: "https://umeniemesta.sk/en/artworks/recdytWR06dMAo4Wt" },
-  { name: "Set of four reliefs", lat: 48.1586810, lng: 17.1056650, img: "https://umeniemesta.sk/storage/media/1471/ejcW6X6eHRo2kMKh9IGo1lWv7Y3C1lcQvHOyr8uUMgE.jpeg",
+  { name: "Set of four reliefs", lat: 48.1586810, lng: 17.1056650, img: "img/a-reliefs.webp",
     years: "1969 - 1971", arch: "Juraj Rusňák, Ladislav Prümmer",
     material: "White concrete (artificial stone), cast",
     size: "1 × 200 × 390 cm, 3 × 200 × 200 cm",
@@ -31,7 +31,7 @@ const buildings = [
     state: "Restored and cleaned, good condition.",
     text: "Four abstract reliefs placed in an irregular rhythm along a concrete wall. Their patterns look like labyrinths or insect tunnels, half strict geometry, half chance. They also lead the way towards the post office building.",
     url: "https://umeniemesta.sk/en/artworks/recLEtCKEyzKfZ0as" },
-  { name: "Earth", lat: 48.1695770, lng: 17.0707940, img: "https://umeniemesta.sk/storage/media/1588/JqfCUz9aU3JAeIk0MYxBJzo3VuxNePmJ5Tv3il5sY2Q.jpeg",
+  { name: "Earth", lat: 48.1695770, lng: 17.0707940, img: "img/a-earth.webp",
     years: "1965 - 1972", arch: "Juraj Hovorka, Jaroslav Kočiš",
     material: "Hydronalium, stainless steel, concrete",
     size: "Over 5 m high, the sphere weighs about 1.3 t",
@@ -39,7 +39,7 @@ const buildings = [
     state: "Preserved.",
     text: "A perforated metal sphere with relief details on a slim steel and concrete column. It came out of a competition for the 20th anniversary of the liberation of Czechoslovakia. At first it was meant to stand in a pond.",
     url: "https://umeniemesta.sk/en/artworks/recLze7qv3kQikqRb" },
-  { name: "Family", lat: 48.1559400, lng: 17.1209140, img: "https://umeniemesta.sk/storage/media/1046/6Rlt8ABYblWaF6rT4VYdwVZHEBqOB6tQtPKg7dLiTx4.jpeg",
+  { name: "Family", lat: 48.1559400, lng: 17.1209140, img: "img/a-family.webp",
     years: "1967", arch: "Rudolf Uher",
     material: "Travertine, carved",
     size: "191 × 286 × 158 cm, on a 60 cm pedestal",
@@ -47,7 +47,7 @@ const buildings = [
     state: "Preserved, the stone is weathered and dirty.",
     text: "Three cube-like, almost abstract shapes on a travertine pedestal, next to the bust of Jur Hronec. Since the car park grew, the sculpture stands on a small island between parked cars and is hard to see. (The source also gives 1976 as the year.)",
     url: "https://umeniemesta.sk/en/artworks/recNuwyZyuY1CAEmf" },
-  { name: "Fountain", lat: 48.1547240, lng: 17.0914070, img: "https://umeniemesta.sk/storage/media/1439/R90JnGVJPjR8lO8uVUdRIaPEkC25Xn1cPae4AwinNHg.jpeg",
+  { name: "Fountain", lat: 48.1547240, lng: 17.0914070, img: "img/a-fountain.webp",
     years: "1980", arch: "Juraj Gavula, Peter Csellágh",
     material: "Travertine, andesite, metal",
     size: "Not documented",
@@ -55,7 +55,7 @@ const buildings = [
     state: "Working. Renovated in 2021, runs every summer.",
     text: "A travertine sphere, a symbol of the Earth and the cosmos, sits on an andesite platform above a rectangular pool. The emblem of the Socialist Youth Union was taken off the sphere in the 1990s, only its frame is left.",
     url: "https://umeniemesta.sk/en/artworks/recaXYPxMmX8Mv8xW" },
-  { name: "Springs", lat: 48.1488290, lng: 17.0831920, img: "https://umeniemesta.sk/storage/media/1246/gbnaHYepZl3f4gI3LCP8we4Sz-K7C3ltAhSCTbG3qqU.jpeg",
+  { name: "Springs", lat: 48.1488290, lng: 17.0831920, img: "img/a-springs.webp",
     years: "1974", arch: "Juraj Hovorka",
     material: "Black syenite, cut and polished",
     size: "2 stelae of 3 stone segments",
@@ -77,6 +77,40 @@ const pad2 = n => String(n).padStart(2, "0");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const loaded = {};
+const loadScript = src => loaded[src] || (loaded[src] = new Promise((res, rej) => {
+  const s = document.createElement("script");
+  s.src = src; s.onload = res; s.onerror = rej;
+  document.head.appendChild(s);
+}));
+const loadScripts = list => list.reduce((p, src) => p.then(() => loadScript(src)), Promise.resolve());
+const loadCss = href => loaded[href] || (loaded[href] = new Promise(res => {
+  const l = document.createElement("link");
+  l.rel = "stylesheet"; l.href = href; l.onload = l.onerror = res;
+  document.head.insertBefore(l, document.querySelector('link[rel="stylesheet"]'));
+}));
+const whenNear = (el, fn, margin = "600px") => {
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: margin });
+  io.observe(el);
+};
+
+const afterLoad = (fn, delay = 300) => {
+  const run = () => setTimeout(fn, delay);
+  document.readyState === "complete" ? run() : addEventListener("load", run);
+};
+
+const heroVideo = document.querySelector(".hero-video video[data-src]");
+if (heroVideo) afterLoad(() => {
+  heroVideo.src = matchMedia("(orientation: portrait)").matches ? heroVideo.dataset.srcPortrait : heroVideo.dataset.src;
+  heroVideo.play().catch(() => {});
+}, 2000);
+
+afterLoad(() => document.querySelectorAll("img[data-srcset]").forEach(img => whenNear(img, () => {
+  img.sizes = img.dataset.sizes;
+  img.srcset = img.dataset.srcset;
+  img.removeAttribute("data-srcset");
+}, "400px")));
 
 const burger = document.querySelector(".burger");
 const nav = document.querySelector(".main-nav");
@@ -203,15 +237,16 @@ if (rows) {
 
 const places = [
   { name: "The Sundial.", where: "Dolnozemská cesta, Petržalka", page: "sundial.html", lat: 48.1294870, lng: 17.1308640,
-    img: "https://umeniemesta.sk/storage/media/1331/eZBzXLOk41Q4HqdoQVsYIATTMlkYjURo-rBfcRNlTzM.jpeg" },
+    img: "img/sundial-relief-400.webp" },
   { name: "The Block on Medená.", where: "Medená 21 - 29, Old Town", page: "medena.html", lat: 48.1418473, lng: 17.1124993,
-    img: "img/medena-street.jpg" },
+    img: "img/medena-street-400.webp" },
   { name: "The Vents.", where: "Behind Prior, Kamenné námestie", page: "vents.html", lat: 48.1452410, lng: 17.1151858,
-    img: "img/vents-card.jpg" }
+    img: "img/vents-card-400.webp" }
 ];
 
 const mapBox = document.getElementById("mapBox");
-if (mapBox && window.L) {
+if (mapBox) whenNear(mapBox, () => Promise.all([loadCss("js/vendor/leaflet.css"), loadScripts(["js/vendor/leaflet.js"])]).then(initMap));
+function initMap() {
   const focus = mapBox.dataset.focus !== undefined ? Number(mapBox.dataset.focus) : null;
   const mapMsg = document.querySelector(".map-msg");
   const say = t => { if (mapMsg) mapMsg.textContent = t; };
@@ -396,7 +431,7 @@ if (mapBox && window.L) {
     });
 
     go.classList.toggle("off", !s.length);
-    if (!s.length) { go.removeAttribute("href"); return; }
+    if (!s.length) { go.href = "https://www.google.com/maps"; return; }
     const ll = p => `${p.lat},${p.lng}`;
     let url = "https://www.google.com/maps/dir/?api=1&travelmode=walking";
     if (s.length === 1) url += "&destination=" + ll(s[0]);

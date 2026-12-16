@@ -4,9 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Vents behind Prior, Kamenné námestie - Brutalba.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20fill=%22%230b0b0b%22/%3E%3Ctext%20x=%2216%22%20y=%2224%22%20font-family=%22Arial%20Black,sans-serif%22%20font-size=%2222%22%20font-weight=%22900%22%20fill=%22%23fff%22%20text-anchor=%22middle%22%3EB%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Monumental concrete vents in the car park behind the former Prior department store on Kamenné námestie, Bratislava.">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/unbounded-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="js/vendor/leaflet.css">
   <script>try{if(localStorage.getItem("brutalba-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/redesign.css">
@@ -15,6 +20,13 @@
 
 <header class="top">
   <a class="logo slab" href="index.html">Brutalba.</a>
+  <div class="site-switches">
+    <button class="sound-btn tiny" data-sound aria-pressed="false">Sound: off</button>
+    <div class="lang-switch" role="group" aria-label="Language / Jazyk">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="sk" lang="sk">SK</button>
+    </div>
+    <button type="button" class="theme-switch" aria-label="Dark mode" aria-pressed="false"><span class="ts-dot" aria-hidden="true"></span></button>
+  </div>
   <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
     <span></span><span></span><span></span>
   </button>
@@ -27,7 +39,6 @@
       <li><a href="index.html#archive">Archive.</a></li>
     </ul>
   </nav>
-  <button class="sound-btn tiny" data-sound aria-pressed="false">Sound: off</button>
 </header>
 
 <main class="hscroll" id="track">
@@ -48,7 +59,7 @@
       <a class="map-btn" href="#map">Map.</a>
       <p class="tiny grey"><span class="audio-status"></span></p>
     </div>
-    <figure class="strip d-strip parallax"><img src="img/vents-wide.jpg" alt="The three vents by Ivan Matušík behind the former Prior, with graffiti and parked cars"><div class="drawing blueprint" data-draw="tech" data-model="vents" aria-hidden="true"></div><button class="map-btn bp-btn" data-blueprint aria-pressed="false">Blueprint mode</button></figure>
+    <figure class="strip d-strip parallax"><img fetchpriority="high" src="img/vents-wide-800.webp" srcset="img/vents-wide-400.webp 400w, img/vents-wide-800.webp 800w, img/vents-wide-1600.webp 1600w" sizes="88vw" alt="The three vents by Ivan Matušík behind the former Prior, with graffiti and parked cars"><div class="drawing blueprint" data-draw="tech" data-model="vents" aria-hidden="true"></div><button class="map-btn bp-btn" data-blueprint aria-pressed="false">Blueprint mode</button></figure>
     </section>
 
     <section class="d-body panel" aria-label="Facts and story">
@@ -74,18 +85,18 @@
         </div>
         <div class="gal-stage">
           <figure class="gal-main">
-            <img src="img/vents-wide.jpg" alt="The three vents in the car park behind Prior">
+            <img loading="lazy" src="img/vents-wide-160.webp" width="240" height="160" alt="The three vents in the car park behind Prior">
           </figure>
           <button type="button" class="gal-arrow gal-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button type="button" class="gal-arrow gal-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <button type="button" class="map-btn gal-full">Full screen ⤢</button>
         </div>
         <ol class="gal-thumbs">
-          <li><button type="button" data-i="0" data-src="img/vents-wide.jpg" data-alt="The three vents in the car park behind Prior" aria-label="Photo 1: The three vents in the car park behind Prior"><img src="img/vents-wide.jpg" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-i="1" data-src="img/vents-card.jpg" data-alt="The vents with their T-shaped heads in front of the travertine wall" aria-label="Photo 2: The vents with their T-shaped heads in front of the travertine wall"><img src="img/vents-card.jpg" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-i="2" data-src="img/vents-night.jpg" data-alt="The vents lit by the street lamps at night" aria-label="Photo 3: The vents lit by the street lamps at night"><img src="img/vents-night.jpg" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-i="3" data-src="img/vents-rain.jpg" data-alt="The vents in the rain, the hotel Kyjev and a crane behind them" aria-label="Photo 4: The vents in the rain, the hotel Kyjev and a crane behind them"><img src="img/vents-rain.jpg" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-i="4" data-src="img/vents-street.jpg" data-alt="Wide view of the wet car park with the vents and the graffiti wall" aria-label="Photo 5: Wide view of the wet car park with the vents and the graffiti wall"><img src="img/vents-street.jpg" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="0" data-src="img/vents-wide-800.webp" data-alt="The three vents in the car park behind Prior" aria-label="Photo 1: The three vents in the car park behind Prior"><img src="img/vents-wide-160.webp" srcset="img/vents-wide-160.webp 160w, img/vents-wide-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="1" data-src="img/vents-card-800.webp" data-alt="The vents with their T-shaped heads in front of the travertine wall" aria-label="Photo 2: The vents with their T-shaped heads in front of the travertine wall"><img src="img/vents-card-160.webp" srcset="img/vents-card-160.webp 160w, img/vents-card-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="2" data-src="img/vents-night-800.webp" data-alt="The vents lit by the street lamps at night" aria-label="Photo 3: The vents lit by the street lamps at night"><img src="img/vents-night-160.webp" srcset="img/vents-night-160.webp 160w, img/vents-night-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="3" data-src="img/vents-rain-800.webp" data-alt="The vents in the rain, the hotel Kyjev and a crane behind them" aria-label="Photo 4: The vents in the rain, the hotel Kyjev and a crane behind them"><img src="img/vents-rain-160.webp" srcset="img/vents-rain-160.webp 160w, img/vents-rain-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-i="4" data-src="img/vents-street-800.webp" data-alt="Wide view of the wet car park with the vents and the graffiti wall" aria-label="Photo 5: Wide view of the wet car park with the vents and the graffiti wall"><img src="img/vents-street-160.webp" srcset="img/vents-street-160.webp 160w, img/vents-street-240.webp 240w" sizes="(min-width: 900px) 120px, 58px" width="240" height="160" alt="" loading="lazy"></button></li>
         </ol>
       </div>
     </section>
@@ -155,9 +166,6 @@
 </footer>
 </main>
 
-<script src="js/vendor/leaflet.js"></script>
-<script src="js/vendor/three.min.js"></script>
-<script src="js/vendor/OrbitControls.js"></script>
 <script src="js/main.js"></script>
 <script src="js/place.js"></script>
 <script src="js/i18n.js"></script>
